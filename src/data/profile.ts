@@ -181,13 +181,6 @@ export const experience = [
     description: 'Led brand and marketing work for a local company, including a company rebrand and early adoption of generative AI tools.',
     bullets: ['Led rebranding and brand-system work', 'Owned marketing direction and execution', 'Introduced the team to practical ChatGPT workflows shortly after launch'],
   },
-  {
-    year: '2020 — 2021',
-    role: 'Founder / Product & Creator Operations',
-    company: 'ALV',
-    description: 'Founded and operated an influencer platform connecting creators, content and commercial opportunities.',
-    bullets: ['Built the platform concept and coordinated creator operations', 'Worked across product, branding, partnerships and execution'],
-  },
 ];
 
 export const experienceEs = [
@@ -231,13 +224,6 @@ export const experienceEs = [
     company: 'Eco Innovación · Ciudad Juárez',
     description: 'Lideré marca y marketing para una empresa local, incluyendo un rebranding y adopción temprana de herramientas de IA generativa.',
     bullets: ['Lideré el rebranding y trabajo de sistema de marca', 'Responsabilidad sobre dirección y ejecución de marketing', 'Capacité al equipo en workflows prácticos con ChatGPT poco después de su lanzamiento'],
-  },
-  {
-    year: '2020 — 2021',
-    role: 'Fundador / Producto y Operación de Creadores',
-    company: 'ALV',
-    description: 'Fundé y operé una plataforma de influencers conectando creadores, contenido y oportunidades comerciales.',
-    bullets: ['Construí el concepto de plataforma y coordiné la operación de creadores', 'Trabajé entre producto, branding, alianzas y ejecución'],
   },
 ];
 
