@@ -74,6 +74,7 @@ const notes: { title: Copy; body: Copy; topic: Copy; target: string }[] = [
   {title:['Context before content','Contexto antes que contenido'],body:['The marketing assistant pilot explores a simple premise: business research and brand context should inform the work before content is generated.','El piloto del asistente de marketing explora una premisa: investigar el negocio y entender la marca antes de generar contenido.'],topic:['AI product','Producto IA'],target:'ai-marketing'},
 ];
 
+const projectPath = (id:string) => '/work/project/'+(id==='crobi'?'agent-control-plane':id);
 const film = { src: import.meta.env.VITE_INTRO_VIDEO_URL as string | undefined, poster: import.meta.env.VITE_INTRO_VIDEO_POSTER as string | undefined, captions: import.meta.env.VITE_INTRO_VIDEO_CAPTIONS as string | undefined };
 
 export default function PortfolioV2({language,setLanguage}:Props) {
@@ -83,7 +84,7 @@ export default function PortfolioV2({language,setLanguage}:Props) {
   const location = useLocation();
   const pathname = location.pathname.replace(/\/$/, '') || '/';
   const group = groups.find(g=>pathname==='/work/'+g.id);
-  const project = projects.find(p=>pathname==='/work/project/'+p.id);
+  const project = projects.find(p=>pathname===projectPath(p.id));
   const projectGroup = project && groups.find(g=>g.items.includes(project.id));
   const home = pathname === '/';
   const workIndex = pathname === '/work';
@@ -108,13 +109,13 @@ export default function PortfolioV2({language,setLanguage}:Props) {
       </section>}
       {(home || workIndex) && <section id="work" className="ed-section ed-work" aria-labelledby="work-title">
         <div className="ed-section-heading"><div><span className="ed-kicker">01 / {es?'PORTAFOLIO':'PORTFOLIO'}</span><h2 id="work-title">{es?'Lo que estoy construyendo':'What I’m building'}<span>.</span></h2><p className="ed-work-intro">{es?'Productos propios, implementaciones empresariales y la experiencia comercial que los respalda. Cada iniciativa tiene un propósito, alcance y estado diferente.':'Independent products, enterprise implementation, and the commercial experience behind them. Each initiative has a distinct purpose, scope and status.'}</p></div></div>
-        <div className="ed-area-cards">{groups.map((g,i)=><article key={g.id} className="ed-area-card"><span className="ed-kicker">0{i+1} / {g.items.length} {es?'iniciativas':'initiatives'}</span><h3><Link to={'/work/'+g.id}>{t(g.title)} <ArrowUpRight size={22}/></Link></h3><p>{t(g.description)}</p><ul>{g.items.map(id=>{const p=projects.find(p=>p.id===id)!;return <li key={id}><Link to={'/work/project/'+id}>{t(p.name)} <ArrowUpRight size={13}/></Link></li>})}</ul><Link className="ed-secondary" to={'/work/'+g.id}>{es?'Explorar área':'Explore area'} <ArrowUpRight size={15}/></Link></article>)}</div>
+        <div className="ed-area-cards">{groups.map((g,i)=><article key={g.id} className="ed-area-card"><span className="ed-kicker">0{i+1} / {g.items.length} {es?'iniciativas':'initiatives'}</span><h3><Link to={'/work/'+g.id}>{t(g.title)} <ArrowUpRight size={22}/></Link></h3><p>{t(g.description)}</p><ul>{g.items.map(id=>{const p=projects.find(p=>p.id===id)!;return <li key={id}><Link to={projectPath(id)}>{t(p.name)} <ArrowUpRight size={13}/></Link></li>})}</ul><Link className="ed-secondary" to={'/work/'+g.id}>{es?'Explorar área':'Explore area'} <ArrowUpRight size={15}/></Link></article>)}</div>
       </section>}
       {(group||project) && <section className="ed-section ed-detail-page">
         <div className="ed-breadcrumb"><Link to="/">{es?'Inicio':'Home'}</Link><span>/</span><Link to="/work">{es?'Proyectos':'Work'}</Link>{projectGroup&&<><span>/</span><Link to={'/work/'+projectGroup.id}>{t(projectGroup.title)}</Link></>}</div>
         <header className="ed-page-heading"><span className="ed-kicker">{project? t(project.label):es?'ÁREA DE TRABAJO':'WORK AREA'}</span><h1>{project?t(project.name):t(group!.title)}<span>.</span></h1><p>{project?t(project.summary):t(group!.description)}</p></header>
           <div className="ed-project-list">{(project ? [project] : group!.items.map(id=>projects.find(p=>p.id===id)!)).map(p=><article key={p.id} id={p.id} className={'ed-project ed-project-wide'+(p.id==='ai-marketing'?' ed-featured-project':'')}>
-            <div className="ed-project-overview"><div className="ed-project-top"><span className="ed-kicker">{t(p.label)}</span><span className="ed-year">{p.year==='Ongoing'?(es?'En curso':'Ongoing'):p.year}</span></div><h3>{project ? t(p.name) : <Link to={'/work/project/'+p.id}>{t(p.name)} <ArrowUpRight size={18}/></Link>}</h3><p className="ed-project-summary">{t(p.summary)}</p><div className="ed-evidence">{t(p.metric)}</div><span className="ed-status">{t(p.status)}</span>{!project && <Link className="ed-textlink" to={'/work/project/'+p.id}>{es?'Ver proyecto completo':'View full project'} <ArrowUpRight size={14}/></Link>}<div className="ed-role"><span className="ed-kicker">{es?'MI RESPONSABILIDAD':'MY RESPONSIBILITY'}</span><p>{t(p.role)}</p></div></div>
+            <div className="ed-project-overview"><div className="ed-project-top"><span className="ed-kicker">{t(p.label)}</span><span className="ed-year">{p.year==='Ongoing'?(es?'En curso':'Ongoing'):p.year}</span></div><h3>{project ? (es?'Descripción del proyecto':'Project overview') : <Link to={projectPath(p.id)}>{t(p.name)} <ArrowUpRight size={18}/></Link>}</h3><p className="ed-project-summary">{t(p.summary)}</p><div className="ed-evidence">{t(p.metric)}</div><span className="ed-status">{t(p.status)}</span>{!project && <Link className="ed-textlink" to={projectPath(p.id)}>{es?'Ver proyecto completo':'View full project'} <ArrowUpRight size={14}/></Link>}<div className="ed-role"><span className="ed-kicker">{es?'MI RESPONSABILIDAD':'MY RESPONSIBILITY'}</span><p>{t(p.role)}</p></div></div>
             <div className="ed-project-scope"><span className="ed-kicker">{es?'ALCANCE ACTUAL':'CURRENT SCOPE'}</span><ul>{scope[p.id].current.map(c=><li key={c[0]}>{t(c)}</li>)}</ul><span className="ed-kicker">{es?'DIRECCIÓN Y ALCANCE FUTURO':'DIRECTION & FUTURE SCOPE'}</span><p>{t(scope[p.id].direction)}</p></div>
             <details open={project ? true : undefined}><summary>{es?'Decisiones y evidencia':'Decisions & evidence'} <ArrowUpRight size={15}/></summary><dl><dt>{es?'Decisiones':'Decisions'}</dt><dd>{t(p.decisions)}</dd><dt>{es?'Evidencia':'Evidence'}</dt><dd>{t(p.evidence)}</dd></dl></details>
           </article>)}</div>
@@ -126,7 +127,7 @@ export default function PortfolioV2({language,setLanguage}:Props) {
       </section>}
       {(home||isNotes) && <section id="notes" className="ed-section" aria-labelledby="notes-title">
         <div className="ed-section-heading"><div><span className="ed-kicker">02 / {es?'APRENDIZAJES':'FIELD NOTES'}</span><h2 id="notes-title">{es?'Notas y experimentos':'Notes & experiments'}<span>.</span></h2></div></div>
-        <div className="ed-notes">{notes.map((n,i)=><article key={n.target}><span className="ed-kicker">0{i+1} / {t(n.topic)}</span><h3>{t(n.title)}</h3><p>{t(n.body)}</p><Link className="ed-textlink" to={'/work/project/'+n.target}>{es?'Proyecto relacionado':'Related project'} <ArrowUpRight size={14}/></Link></article>)}</div>
+        <div className="ed-notes">{notes.map((n,i)=><article key={n.target}><span className="ed-kicker">0{i+1} / {t(n.topic)}</span><h3>{t(n.title)}</h3><p>{t(n.body)}</p><Link className="ed-textlink" to={projectPath(n.target)}>{es?'Proyecto relacionado':'Related project'} <ArrowUpRight size={14}/></Link></article>)}</div>
       </section>}
       {isAbout && <section id="about" className="ed-section ed-about" aria-labelledby="about-title">
         <div className="ed-section-heading"><div><span className="ed-kicker">03 / {es?'TRAYECTORIA':'BACKGROUND'}</span><h2 id="about-title">{es?'Acerca de mí':'About me'}<span>.</span></h2></div></div>
