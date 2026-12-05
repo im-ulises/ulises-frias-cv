@@ -408,7 +408,7 @@ function Resume() {
         <div className="resume-contact">
           {es ? 'México · Inglés / Español' : 'Mexico · English / Spanish'}<br/>
           <a href={`mailto:${profile.email}`}>{profile.email}</a><br/>
-          <a href={profile.portfolio}>ulises-frias-cv.pages.dev</a><br/>
+          <a href={profile.portfolio}>ulisesfrias.com</a><br/>
           <a href={profile.linkedin}>LinkedIn · Ulises Frías</a><br/>
           <a href={profile.github}>github.com/im-ulises</a>
         </div>
