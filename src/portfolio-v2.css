@@ -262,32 +262,53 @@
 .ed-about-grid+.ed-history{margin-top:48px}
 @media(max-width:760px){.ed-about-grid{grid-template-columns:1fr;gap:28px}.ed-about-copy h2{margin-bottom:18px}}
 
-/* Frosted editorial cards: warm neutral glass, restrained depth, no typography changes. */
+/* Visible frosted glass: optical highlights and translucent panels over a local colored backdrop. */
 .editorial-site{
-  --ed-glass:linear-gradient(145deg,rgba(255,255,255,.74),rgba(255,255,255,.27));
-  --ed-glass-border:rgba(255,255,255,.82);
-  --ed-glass-shadow:0 1px 2px rgba(45,43,36,.04),0 10px 32px rgba(45,43,36,.065),inset 0 1px 0 rgba(255,255,255,.8);
-  --ed-glass-radius:24px;
-  background:radial-gradient(ellipse 64% 24% at 96% 33%,rgba(214,220,198,.38),transparent 78%),radial-gradient(ellipse 60% 26% at 2% 53%,rgba(229,216,198,.35),transparent 76%),radial-gradient(ellipse 55% 23% at 90% 83%,rgba(218,223,205,.27),transparent 80%),var(--ed-bg);
+  --ed-glass-radius:28px;
+  --ed-glass:linear-gradient(135deg,rgba(255,255,255,.65),rgba(255,255,255,.19) 48%,rgba(255,255,255,.34));
+  --ed-glass-shadow:0 20px 44px -22px rgba(48,53,40,.36),0 3px 8px rgba(45,43,36,.08),inset 0 1.5px 1px rgba(255,255,255,.98),inset 1px 0 1px rgba(255,255,255,.85),inset 0 -1px 2px rgba(82,90,66,.12);
+  background:var(--ed-bg);
+}
+.editorial-site :is(.ed-area-cards,.ed-project-list,.ed-notes,.ed-history,.ed-about-film){
+  position:relative;isolation:isolate;
+}
+.editorial-site :is(.ed-area-cards,.ed-project-list,.ed-notes,.ed-history,.ed-about-film)::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:-22px -14px;border-radius:44px;
+  background:
+    radial-gradient(ellipse 43% 76% at 14% 25%,rgba(166,187,151,.80),transparent 100%),
+    radial-gradient(ellipse 47% 78% at 83% 77%,rgba(213,181,151,.71),transparent 100%),
+    radial-gradient(ellipse 33% 60% at 58% 8%,rgba(191,198,222,.58),transparent 100%),
+    linear-gradient(125deg,#e8e8dc,#f3e6d9 52%,#e0e7da);
+  filter:blur(14px);opacity:.88;
 }
 .editorial-site .ed-area-card,.editorial-site .ed-project,.editorial-site .ed-notes article,.editorial-site .ed-history article,.editorial-site .ed-work-index a,.editorial-site .ed-film,.editorial-site .ed-about-film-placeholder{
+  position:relative;
   background:var(--ed-glass);
-  border:1px solid var(--ed-glass-border);
+  border:1px solid rgba(255,255,255,.88);
   border-radius:var(--ed-glass-radius);
   box-shadow:var(--ed-glass-shadow);
-  -webkit-backdrop-filter:blur(18px) saturate(120%);
-  backdrop-filter:blur(18px) saturate(120%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
 }
-.editorial-site .ed-featured-project{border-color:rgba(155,164,135,.35);background:linear-gradient(145deg,rgba(255,255,255,.79),rgba(226,231,213,.34))}
-.editorial-site .ed-area-card:hover{background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.44));border-color:rgba(155,164,135,.45);box-shadow:0 12px 32px rgba(45,43,36,.09),inset 0 1px 0 rgba(255,255,255,.9)}
-.editorial-site .ed-area-card{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder)::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(89,99,72,.11),inset 0 8px 16px -14px white;
+  background:linear-gradient(120deg,rgba(255,255,255,.14),transparent 35%,transparent 70%,rgba(255,255,255,.12));
+}
+.editorial-site .ed-featured-project{border-color:rgba(255,255,255,.96);background:linear-gradient(140deg,rgba(255,255,255,.72),rgba(219,234,209,.22))}
+.editorial-site .ed-area-card{transition:background .2s ease,box-shadow .2s ease,transform .2s ease}
+.editorial-site .ed-area-card:hover{background:linear-gradient(135deg,rgba(255,255,255,.77),rgba(255,255,255,.33));box-shadow:0 22px 46px -18px rgba(48,53,40,.4),inset 0 2px 1px rgba(255,255,255,.95);transform:translateY(-3px)}
 .editorial-site .ed-notes article{padding:26px}
-.editorial-site .ed-history{display:grid;gap:12px}
+.editorial-site .ed-history{display:grid;gap:14px}
 .editorial-site .ed-history article{padding:24px}
 .editorial-site .ed-about-film video,.editorial-site .ed-film video{border-radius:var(--ed-glass-radius);box-shadow:var(--ed-glass-shadow);overflow:hidden}
 @media(max-width:760px){
-  .editorial-site{--ed-glass-radius:20px}
-  .editorial-site .ed-notes article,.editorial-site .ed-history article{padding:20px}
+ .editorial-site{--ed-glass-radius:24px}
+ .editorial-site .ed-notes article,.editorial-site .ed-history article{padding:20px}
+ .editorial-site :is(.ed-area-cards,.ed-project-list,.ed-notes,.ed-history,.ed-about-film)::before{inset:-12px -6px}
 }
-@media(prefers-reduced-motion:reduce){.editorial-site .ed-area-card{transition:none}}
-@media print{.editorial-site .ed-area-card,.editorial-site .ed-project,.editorial-site .ed-notes article,.editorial-site .ed-history article{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;background:white;border-color:var(--ed-line)}}
+@media(prefers-reduced-motion:reduce){.editorial-site .ed-area-card{transition:none}.editorial-site .ed-area-card:hover{transform:none}}
+@media print{
+ .editorial-site :is(.ed-area-cards,.ed-project-list,.ed-notes,.ed-history,.ed-about-film)::before{display:none}
+ .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article){background:white;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:var(--ed-line)}
+}
