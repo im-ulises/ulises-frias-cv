@@ -421,3 +421,26 @@
     .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder)::before,.editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder)::after{animation:none!important;transition:none}
   }
 }
+
+
+/* Recruiter-facing media: optional showreel and project evidence. */
+.ed-media-section{padding-top:32px}
+.ed-media-section .ed-section-heading{margin-bottom:24px}
+.ed-media-reel{margin:0 0 24px}
+.ed-media-player{margin:0;min-width:0}
+.ed-media-player video,.ed-media-placeholder{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--ed-card-radius,20px);background:#1c2425;border:1px solid var(--ed-line);object-fit:contain}
+.ed-media-placeholder{display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:20px;color:#f8f6f2;background:radial-gradient(ellipse at 75% 25%,#586551,transparent 65%),radial-gradient(ellipse at 20% 90%,#4d536a,transparent 65%),#262d31}
+.ed-media-placeholder small{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ed-media-player figcaption{color:var(--ed-muted);font-size:13px;line-height:1.55;margin:10px 0 0}
+.ed-media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ed-media-card{min-width:0;padding:20px;display:flex;flex-direction:column;gap:12px}
+.ed-media-card h3{font-size:clamp(23px,2.4vw,32px);line-height:1.15;margin:0}
+.ed-media-card>p{font-size:14px;line-height:1.6;margin:0;color:var(--ed-muted)}
+.ed-media-card .ed-textlink{margin-top:auto;align-self:flex-start}
+.ed-project-media{grid-column:1/-1;display:grid;gap:16px;margin:10px 0 18px}
+.ed-project-media .ed-media-player{max-width:900px}
+.ed-about-grid.ed-about-no-film{grid-template-columns:minmax(0,1fr)}
+.ed-about-no-film .ed-about-copy>p{max-width:760px}
+@media(max-width:960px){.ed-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ed-media-grid{grid-template-columns:minmax(0,1fr)}.ed-media-card{padding:18px}.ed-media-section{padding-top:24px}}
+@media print{.ed-media-player,.ed-project-media,.ed-media-reel{display:none}}
