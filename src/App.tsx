@@ -14,8 +14,8 @@ function Header() {
   const location = useLocation();
   const onHome = location.pathname === '/';
   const links = onHome
-    ? [['#work', language === 'en' ? 'Work' : 'Trabajo'], ['#crobi', 'Private AI Systems'], ['#experience', language === 'en' ? 'Experience' : 'Experiencia']]
-    : [['/', language === 'en' ? 'Home' : 'Inicio'], ['/#work', language === 'en' ? 'Work' : 'Trabajo'], ['/#crobi', 'Private AI Systems']];
+    ? [['/work', language === 'en' ? 'Work' : 'Trabajo'], ['/work/products', language === 'en' ? 'AI Products' : 'Productos IA'], ['/about', language === 'en' ? 'Experience' : 'Experiencia']]
+    : [['/', language === 'en' ? 'Home' : 'Inicio'], ['/work', language === 'en' ? 'Work' : 'Trabajo'], ['/about', language === 'en' ? 'About' : 'Acerca de']];
 
   return <>
     <style>{`
@@ -489,9 +489,10 @@ export default function App() {
   }, [language]);
 
   useEffect(() => {
-    if (location.pathname !== '/' || !location.hash) return;
     const frame = window.requestAnimationFrame(() => {
-      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'smooth' });
+      if (location.hash) {
+        try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'auto' }); } catch { window.scrollTo(0,0); }
+      } else { window.scrollTo(0,0); }
     });
     return () => window.cancelAnimationFrame(frame);
   }, [location.pathname, location.hash]);
