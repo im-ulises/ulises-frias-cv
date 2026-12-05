@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Download, Film, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { experience, experienceEs, profile } from './data/profile';
 import './portfolio-v2.css';
@@ -77,12 +77,36 @@ const notes: { title: Copy; body: Copy; topic: Copy; target: string }[] = [
 const projectPath = (id:string) => '/work/project/'+(id==='crobi'?'agent-control-plane':id);
 const film = { src: import.meta.env.VITE_INTRO_VIDEO_URL as string | undefined, poster: import.meta.env.VITE_INTRO_VIDEO_POSTER as string | undefined, captions: import.meta.env.VITE_INTRO_VIDEO_CAPTIONS as string | undefined };
 
+type MediaAsset = { id:string; title:Copy; description:Copy; src?:string; poster?:string; captions?:string };
+const asset = (id:string,title:Copy,description:Copy,src?:string,poster?:string,captions?:string):MediaAsset => ({id,title,description,src,poster,captions});
+const reel = asset('showreel',['Selected work showreel','Showreel de proyectos'],['Creative production, AI workflows and product development.','Producción creativa, flujos de IA y desarrollo de producto.'],import.meta.env.VITE_SHOWREEL_URL,import.meta.env.VITE_SHOWREEL_POSTER,import.meta.env.VITE_SHOWREEL_CAPTIONS);
+const projectMedia:Record<string,MediaAsset[]> = {
+  evo:[asset('evo-reel',['Creative AI & cinematic production','IA creativa y producción cinematográfica'],['Approved commercial work and AI-assisted production.','Trabajo comercial autorizado y producción asistida por IA.'],import.meta.env.VITE_EVO_VIDEO_URL,import.meta.env.VITE_EVO_VIDEO_POSTER,import.meta.env.VITE_EVO_VIDEO_CAPTIONS)],
+  'ai-marketing':[asset('marketing-demo',['AI marketing product demo','Demo del producto de marketing con IA'],['Research, onboarding, brand context and strategy in the private pilot.','Investigación, onboarding, contexto de marca y estrategia del piloto privado.'],import.meta.env.VITE_CROBI_MARKETING_VIDEO_URL,import.meta.env.VITE_CROBI_MARKETING_VIDEO_POSTER,import.meta.env.VITE_CROBI_MARKETING_VIDEO_CAPTIONS)],
+  forge:[asset('forge-demo',['Agent orchestration demo','Demo de orquestación de agentes'],['Private development infrastructure, job coordination and review checkpoints.','Infraestructura privada de desarrollo, coordinación de trabajos y puntos de revisión.'],import.meta.env.VITE_FORGE_VIDEO_URL,import.meta.env.VITE_FORGE_VIDEO_POSTER,import.meta.env.VITE_FORGE_VIDEO_CAPTIONS)],
+  crobi:[asset('agent-demo',['Agent control plane walkthrough','Recorrido del control de agentes'],['Authorized execution and traceability.','Ejecución autorizada y trazabilidad.'],import.meta.env.VITE_AGENT_VIDEO_URL,import.meta.env.VITE_AGENT_VIDEO_POSTER,import.meta.env.VITE_AGENT_VIDEO_CAPTIONS)],
+  bosur:[asset('bosur-demo',['Enterprise workflow case study','Caso de procesos empresariales'],['Approved, redacted workflow and implementation demonstration.','Demostración autorizada y anonimizada de procesos e implementación.'],import.meta.env.VITE_BOSUR_VIDEO_URL,import.meta.env.VITE_BOSUR_VIDEO_POSTER,import.meta.env.VITE_BOSUR_VIDEO_CAPTIONS)],
+  'big-media':[asset('campaign-demo',['Commercial AI production','Producción comercial con IA'],['Approved campaign work and production process.','Trabajo de campaña autorizado y proceso de producción.'],import.meta.env.VITE_BIG_MEDIA_VIDEO_URL,import.meta.env.VITE_BIG_MEDIA_VIDEO_POSTER,import.meta.env.VITE_BIG_MEDIA_VIDEO_CAPTIONS)],
+  campus:[asset('campus-demo',['Applied AI workshop','Taller de IA aplicada'],['Approved footage of practical AI education.','Material autorizado de formación práctica en IA.'],import.meta.env.VITE_CAMPUS_VIDEO_URL,import.meta.env.VITE_CAMPUS_VIDEO_POSTER,import.meta.env.VITE_CAMPUS_VIDEO_CAPTIONS)],
+};
+const featuredMedia = ['evo','ai-marketing','forge'];
+function MediaPlayer({asset,es,preview=false}:{asset:MediaAsset;es:boolean;preview?:boolean}) {
+  const [failed,setFailed] = useState(false);
+  if(!asset.src&&!preview)return null;
+  const index=es?1:0;
+  return <figure className="ed-media-player">
+    {asset.src&&!failed?<video controls playsInline preload="none" src={asset.src} poster={asset.poster} aria-label={asset.title[index]} onError={()=>setFailed(true)}>{asset.captions&&<track kind="captions" src={asset.captions} srcLang="en" label="English"/>}{es?'Tu navegador no admite video.':'Your browser does not support video.'}</video>:<div className="ed-media-placeholder"><Film size={30} aria-hidden="true"/><small>{failed?(es?'Video no disponible':'Video unavailable'):(es?'Vista previa · material pendiente':'Preview · footage pending')}</small><span>{asset.title[index]}</span></div>}
+    <figcaption>{asset.description[index]}</figcaption>
+  </figure>;
+}
+
 export default function PortfolioV2({language,setLanguage}:Props) {
   const es = language === 'es';
   const t = (c: Copy) => c[es ? 1 : 0];
   const [menu,setMenu] = useState(false);
   const location = useLocation();
   const pathname = location.pathname.replace(/\/$/, '') || '/';
+  const mediaPreview = new URLSearchParams(location.search).get('media-preview') === '1';
   const group = groups.find(g=>pathname==='/work/'+g.id || (pathname==='/work/enterprise' && g.id==='products'));
   const project = projects.find(p=>pathname===projectPath(p.id));
   const projectGroup = project && groups.find(g=>g.items.includes(project.id));
@@ -107,8 +131,13 @@ export default function PortfolioV2({language,setLanguage}:Props) {
         <div className="ed-hero-bottom"><p className="ed-intro">{es?'Combino desarrollo de producto, implementación de IA y tecnología creativa para convertir necesidades de clientes en soluciones útiles.':'I combine product development, AI deployment and creative technology to turn customer needs into useful solutions.'}</p>
         <div className="ed-hero-links"><Link to="/work" className="ed-primary">{es?'Ver casos de estudio':'Explore case studies'} <ArrowUpRight size={17}/></Link><Link to="/resume" className="ed-secondary">{es?'Ver CV':'View résumé'} <ArrowUpRight size={17}/></Link></div></div>
       </section>}
+      {(home||workIndex)&&<section id="media" className="ed-section ed-media-section" aria-labelledby="media-title">
+        <div className="ed-section-heading"><div><span className="ed-kicker">{es?'EVIDENCIA DE TRABAJO':'WORK IN PRACTICE'}</span><h2 id="media-title">{es?'Del concepto a la ejecución.':'From concept to execution.'}</h2><p className="ed-work-intro">{es?'Casos de producción creativa, producto y sistemas de IA.':'Creative production, product development and AI systems case studies.'}</p></div></div>
+        {(reel.src||mediaPreview)&&<div className="ed-media-reel"><MediaPlayer asset={reel} es={es} preview={mediaPreview}/></div>}
+        <div className="ed-media-grid">{featuredMedia.map(id=>{const a=projectMedia[id][0];const p=projects.find(item=>item.id===id)!;return <article key={id} className="ed-area-card ed-media-card"><span className="ed-kicker">{t(p.label)}</span><MediaPlayer asset={a} es={es} preview={mediaPreview}/><h3>{t(a.title)}</h3><p>{t(p.role)}</p><Link className="ed-textlink" to={projectPath(id)+(mediaPreview?'?media-preview=1':'')}>{es?'Ver caso de estudio':'Explore case study'} <ArrowUpRight size={15}/></Link></article>})}</div>
+      </section>}
       {(home||isAbout) && <section id="about" className="ed-section ed-about ed-home-about" aria-labelledby="about-title">
-        <div className="ed-about-grid">
+        <div className={'ed-about-grid'+(!film.src&&!mediaPreview?' ed-about-no-film':'')}>
           <div className="ed-about-copy">
             <h2 id="about-title">{es?'Acerca de mí':'About me'}<span>.</span></h2>
             <p className="ed-about-lead">{es?'Me gusta entender cómo funcionan las cosas y descubrir cómo podrían funcionar mejor. Mi trayectoria abarca el desarrollo de productos, la estrategia comercial, la producción creativa y la inteligencia artificial.':'I like understanding how things work and exploring how they could work better. My background spans product development, business strategy, creative production and artificial intelligence.'}</p>
@@ -116,10 +145,10 @@ export default function PortfolioV2({language,setLanguage}:Props) {
             <p>{es?'Busco contribuir a equipos de tecnología que construyen productos de IA, implementan soluciones con clientes o transforman procesos creativos. Me motiva seguir aprendiendo y aportar desde la estrategia hasta la entrega.':'I am looking to contribute to technology teams building AI products, deploying solutions with customers or transforming creative workflows. I value continuous learning and contributing from strategy through delivery.'}</p>
             {home&&<Link className="ed-secondary" to="/about">{es?'Conoce mi trayectoria':'Explore my background'} <ArrowUpRight size={16}/></Link>}
           </div>
-          <figure className="ed-about-film">
+          {(film.src||mediaPreview)&&<figure className="ed-about-film">
             {film.src ? <video controls preload="metadata" playsInline poster={film.poster} src={film.src}>{film.captions&&<track kind="captions" src={film.captions} srcLang="en" label="English"/>}{es?'Tu navegador no admite video.':'Your browser does not support video.'}</video> : <div className="ed-about-film-placeholder"><span>{es?'VIDEO PERSONAL':'PERSONAL FILM'}</span><p>{es?'Próximamente':'Coming soon'}</p></div>}
             <figcaption>{es?'Una mirada a mi trayectoria, mi curiosidad y mi forma de trabajar.':'A closer look at my background, curiosity and approach to work.'}</figcaption>
-          </figure>
+          </figure>}
         </div>
         {isAbout&&<><div id="experience" className="ed-history">{history.map((item,i)=><article key={i}><span className="ed-year">{item.year}</span><div><h3>{item.company}</h3><p>{item.role}</p><p>{item.description}</p></div></article>)}</div><Link className="ed-secondary" to="/resume">{es?'Experiencia completa y CV':'Full experience and résumé'} <Download size={16}/></Link></>}
       </section>}
@@ -133,6 +162,7 @@ export default function PortfolioV2({language,setLanguage}:Props) {
           <div className="ed-project-list">{(project ? [project] : group!.items.map(id=>projects.find(p=>p.id===id)!)).map(p=><article key={p.id} id={p.id} className={'ed-project ed-project-wide'+(p.id==='ai-marketing'?' ed-featured-project':'')}>
             <div className="ed-project-overview"><div className="ed-project-top"><span className="ed-kicker">{t(p.label)}</span><span className="ed-year">{p.year==='Ongoing'?(es?'En curso':'Ongoing'):p.year}</span></div><h3>{project ? (es?'Descripción del proyecto':'Project overview') : <Link to={projectPath(p.id)}>{t(p.name)} <ArrowUpRight size={18}/></Link>}</h3><p className="ed-project-summary">{t(p.summary)}</p><div className="ed-evidence">{t(p.metric)}</div><span className="ed-status">{t(p.status)}</span>{!project && <Link className="ed-textlink" to={projectPath(p.id)}>{es?'Ver proyecto completo':'View full project'} <ArrowUpRight size={14}/></Link>}<div className="ed-role"><span className="ed-kicker">{es?'MI RESPONSABILIDAD':'MY RESPONSIBILITY'}</span><p>{t(p.role)}</p></div></div>
             <div className="ed-project-scope"><span className="ed-kicker">{es?'ALCANCE ACTUAL':'CURRENT SCOPE'}</span><ul>{scope[p.id].current.map(c=><li key={c[0]}>{t(c)}</li>)}</ul><span className="ed-kicker">{es?'DIRECCIÓN Y ALCANCE FUTURO':'DIRECTION & FUTURE SCOPE'}</span><p>{t(scope[p.id].direction)}</p></div>
+            {project && (projectMedia[p.id]||[]).some(a=>a.src||mediaPreview)&&<div className="ed-project-media"><span className="ed-kicker">{es?'DEMOSTRACIONES Y EVIDENCIA VISUAL':'DEMOS & VISUAL EVIDENCE'}</span>{(projectMedia[p.id]||[]).map(a=><MediaPlayer key={a.id} asset={a} es={es} preview={mediaPreview}/>)}</div>}
             <details open={project ? true : undefined}><summary>{es?'Decisiones y evidencia':'Decisions & evidence'} <ArrowUpRight size={15}/></summary><dl><dt>{es?'Decisiones':'Decisions'}</dt><dd>{t(p.decisions)}</dd><dt>{es?'Evidencia':'Evidence'}</dt><dd>{t(p.evidence)}</dd></dl></details>
           </article>)}</div>
         <nav className="ed-other-areas" aria-label={es?'Más proyectos':'More work'}><span className="ed-kicker">{es?'EXPLORAR MÁS':'EXPLORE MORE'}</span>{groups.filter(g=>g.id!==group?.id&&g.id!==projectGroup?.id).map(g=><Link key={g.id} to={'/work/'+g.id}>{t(g.title)} <ArrowUpRight size={16}/></Link>)}</nav>
