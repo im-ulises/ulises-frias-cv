@@ -146,7 +146,7 @@ function Home() {
           <div className="hero-aside">
             <figure className="hero-portrait"><img src="/ulises-portrait.jpg" alt="Ulises Frías" loading="eager" width="1600" height="900" /><figcaption>{es ? 'ULISES FRÍAS / AI DEPLOYMENT' : 'ULISES FRÍAS / AI DEPLOYMENT'}</figcaption></figure>
             <p className="hero-kicker">{es ? <>Estrategia · Producto<br/>Tecnología</> : <>Strategy · Product<br/>Technology</>}</p>
-            <p className="hero-copy">{es ? 'Cofundador de EVO Studios. Combino estrategia creativa, venta a empresas, desarrollo de producto e implementación de IA.' : 'EVO Studios co-founder combining creative strategy, enterprise sales, product development and applied AI.'}</p>
+            <p className="hero-copy">{es ? 'Cofundador de Evo Studios. Combino estrategia creativa, venta a empresas, desarrollo de producto e implementación de IA.' : 'Evo Studios co-founder combining creative strategy, enterprise sales, product development and applied AI.'}</p>
             <p className="hero-copy">{es ? 'De campañas y clientes a software empresarial y agentes: identifico el problema, diseño la solución, coordino su construcción y respondo por la entrega.' : 'From client campaigns to enterprise software and AI agents, I identify the problem, shape the solution, coordinate the build and own delivery.'}</p>
           </div>
         </div>
@@ -162,7 +162,7 @@ function Home() {
       <section className="proof-strip section-pad" aria-label={es ? 'Resumen de experiencia verificable' : 'Experience highlights'}>
         <div className="proof-tile"><strong>33</strong><span>{es ? 'formatos operativos analizados y clasificados para BOSUR' : 'operational forms analyzed and classified for BOSUR'}</span></div>
         <div className="proof-tile"><strong>40</strong><span>{es ? 'dueños de negocio capacitados en una sesión de IA' : 'business owners taught practical AI workflows in a live session'}</span></div>
-        <div className="proof-tile"><strong>2017</strong><span>{es ? 'año en que cofundé EVO Studios' : 'year I co-founded EVO Studios'}</span></div>
+        <div className="proof-tile"><strong>2017</strong><span>{es ? 'año en que cofundé Evo Studios' : 'year I co-founded Evo Studios'}</span></div>
       </section>
 
       <section id="work" className="signals section-pad section-rule" aria-labelledby="signals-title">
@@ -269,7 +269,7 @@ function Home() {
           <div className="split-title"><h2 id="founder-title">{es ? 'Hacerse cargo del cliente.' : 'Own the customer.'}</h2></div>
           <div className="split-copy">
             <p className="lead">{es ? 'Antes de AI deployment, hubo años de discovery, scoping, conversaciones comerciales y entrega.' : 'Before AI deployment, there were years of discovery, scoping, commercial conversations and delivery.'}</p>
-            <p>{es ? 'Cofundé EVO Studios como una productora y empresa de publicidad. Durante años trabajé directamente con clientes desde el brief y la conversación comercial hasta el alcance, la ejecución y la entrega. Más adelante, la empresa evolucionó hacia workflows impulsados por IA, implementación y educación.' : 'I co-founded EVO Studios as a production and advertising company. For years I worked directly with customers from brief and commercial conversation through scoping, execution and delivery. The company later evolved toward AI-powered workflows, implementation and education.'}</p>
+            <p>{es ? 'Cofundé Evo Studios como una productora y empresa de publicidad. Durante años trabajé directamente con clientes desde el brief y la conversación comercial hasta el alcance, la ejecución y la entrega. Más adelante, la empresa evolucionó hacia workflows impulsados por IA, implementación y educación.' : 'I co-founded Evo Studios as a production and advertising company. For years I worked directly with customers from brief and commercial conversation through scoping, execution and delivery. The company later evolved toward AI-powered workflows, implementation and education.'}</p>
             <div className="mini-list">
               <span>{es ? 'Discovery con clientes' : 'Customer discovery'}</span>
               <span>{es ? 'Conversaciones comerciales' : 'Commercial conversations'}</span>
@@ -369,10 +369,10 @@ function Resume() {
   };
   const title = (titles[track] || titles.general)[es ? 1 : 0];
   const summaries: Record<string, [string,string]> = {
-    creative: ['EVO Studios co-founder with experience in brand strategy, client-facing advertising, creative production and applied AI. From client briefs and commercial scoping to creative direction and delivery.','Cofundador de EVO Studios con experiencia en estrategia de marca, publicidad, producción creativa e IA aplicada. Desde briefs y alcance comercial hasta dirección creativa y entrega.'],
+    creative: ['Evo Studios co-founder with experience in brand strategy, client-facing advertising, creative production and applied AI. From client briefs and commercial scoping to creative direction and delivery.','Cofundador de Evo Studios con experiencia en estrategia de marca, publicidad, producción creativa e IA aplicada. Desde briefs y alcance comercial hasta dirección creativa y entrega.'],
     deployment: ['Customer-facing experience in enterprise software discovery, workflow mapping, solution design and AI-assisted implementation. Coordinates delivery, technical prototypes and user enablement.','Experiencia en discovery empresarial, mapeo de procesos, diseño de soluciones e implementación asistida por IA. Coordina entregas, prototipos técnicos y capacitación.'],
     product: ['Experience in product discovery, commercial scoping, creative strategy and AI product development. Translates customer problems into scoped products and coordinates execution.','Experiencia en discovery de producto, alcance comercial, estrategia creativa y desarrollo de productos con IA. Convierte necesidades de clientes en productos y coordina su ejecución.'],
-    general: ['EVO Studios co-founder combining creative strategy, enterprise sales, product development and applied AI.','Cofundador de EVO Studios: estrategia creativa, venta empresarial, desarrollo de producto e IA aplicada.'],
+    general: ['Evo Studios co-founder combining creative strategy, enterprise sales, product development and applied AI.','Cofundador de Evo Studios: estrategia creativa, venta empresarial, desarrollo de producto e IA aplicada.'],
   };
   const summary = (summaries[track] || summaries.general)[es ? 1 : 0];
   const order = track === 'creative' ? [1,0,3,2] : track === 'product' ? [1,2,0,3] : track === 'deployment' ? [2,1,0,3] : [1,0,2,3];

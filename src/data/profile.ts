@@ -50,7 +50,7 @@ export const signals = [
   },
   {
     number: '04',
-    name: 'EVO Studios',
+    name: 'Evo Studios',
     label: 'CUSTOMER OWNERSHIP',
     title: 'Owning the customer from discovery through delivery.',
     body: 'Co-founded a production and advertising company and spent years working directly with clients across discovery, commercial conversations, scoping and delivery. The company later evolved toward AI-powered workflows, implementation and education.',
@@ -115,7 +115,7 @@ export const signalsEs = [
   },
   {
     number: '04',
-    name: 'EVO Studios',
+    name: 'Evo Studios',
     label: 'RESPONSABILIDAD CON EL CLIENTE',
     title: 'Responsabilidad sobre el cliente desde discovery hasta entrega.',
     body: 'Cofundé una productora y empresa de publicidad y durante años trabajé directamente con clientes en discovery, conversaciones comerciales, scoping y entrega. Posteriormente la empresa evolucionó hacia workflows impulsados por IA, implementación y educación.',
@@ -143,7 +143,7 @@ export const experience = [
   {
     year: 'Present',
     role: 'AI & Creative Technology',
-    company: 'Big Media · Client engagement through EVO Studios',
+    company: 'Big Media · Client engagement through Evo Studios',
     description: 'Customer-facing AI delivery across commercial, creative and production requirements in a real media environment.',
     bullets: [
       'Collaborate across commercial, creative, production and stakeholder requirements',
@@ -154,7 +154,7 @@ export const experience = [
   {
     year: '2017 — Present',
     role: 'Co-Founder · Creative Strategy & Client Delivery',
-    company: 'EVO Studios',
+    company: 'Evo Studios',
     description: 'Co-founded and operated a production and advertising company; the business later evolved toward AI-powered workflows, implementation and education.',
     bullets: [
       'Owned customer discovery, commercial conversations, scoping and delivery',
@@ -187,7 +187,7 @@ export const experienceEs = [
   {
     year: 'Presente',
     role: 'IA y Tecnología Creativa',
-    company: 'Big Media · Cliente de EVO Studios',
+    company: 'Big Media · Cliente de Evo Studios',
     description: 'Entrega de IA customer-facing entre requerimientos comerciales, creativos y de producción dentro de un entorno real de medios.',
     bullets: [
       'Colaboración entre requerimientos comerciales, creativos, de producción y stakeholders',
@@ -198,7 +198,7 @@ export const experienceEs = [
   {
     year: '2017 — Presente',
     role: 'Cofundador · Estrategia creativa y entrega a clientes',
-    company: 'EVO Studios',
+    company: 'Evo Studios',
     description: 'Cofundé y operé una productora y empresa de publicidad; posteriormente el negocio evolucionó hacia workflows impulsados por IA, implementación y educación.',
     bullets: [
       'Responsabilidad sobre discovery, conversaciones comerciales, scoping y entrega',
