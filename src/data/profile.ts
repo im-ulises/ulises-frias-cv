@@ -6,18 +6,18 @@ export const profile = {
   portfolio: 'https://ulises-frias-cv.pages.dev',
   evoAiCampus: 'https://evo-ai-campus.pages.dev/',
   location: 'Mexico · English / Spanish',
-  status: 'Open to global AI deployment roles',
+  status: 'Open to global roles in AI product, enterprise deployment, brand strategy and growth',
 };
 
 export const signals = [
   {
     number: '01',
     name: 'BOSUR',
-    label: 'PAID DEPLOYMENT DISCOVERY',
-    title: 'Diagnosing an operation before implementation.',
-    body: 'Paid Phase 0 for an industrial food-service operator: customer discovery, workflow mapping, solution architecture and implementation scope. Reviewed and functionally classified 33 operational and compliance forms, consolidating them into approximately 8 modules and 18–20 workflows. The proposed tablet-first architecture covers structured data, audit evidence, alerts, IoT temperature sensing and an agentic layer. Implementation is not yet claimed.',
+    label: 'CONTRACTED ENTERPRISE IMPLEMENTATION',
+    title: 'From discovery and deal-making to an enterprise software rollout.',
+    body: 'Contracted enterprise software project for an industrial food-service operator: customer discovery, workflow mapping, solution architecture and delivery planning. Reviewed and functionally classified 33 operational and compliance forms, consolidating them into approximately 8 modules and 18–20 workflows. The proposed tablet-first architecture covers structured data, audit evidence, alerts, IoT temperature sensing and an agentic layer. Implementation is in progress; the AI layer remains planned.',
     proof: [
-      'Paid Phase 0 focused on discovery and implementation scope',
+      'Contracted enterprise software project; implementation in progress',
       '33 operational/compliance forms → ~8 modules and ~18–20 workflows',
       'Tablet-first architecture with structured data, audit evidence, alerts, IoT temperature sensing and an agentic layer',
       'Implementation is not yet claimed',
@@ -37,9 +37,9 @@ export const signals = [
   },
   {
     number: '03',
-    name: 'Independent Agentic Systems R&D',
-    label: 'AI SYSTEMS BUILDER · INDEPENDENT R&D',
-    title: 'Building a controlled agent execution system.',
+    name: 'Private AI Product & Agent Workflows',
+    label: 'AI PRODUCTS · PRIVATE R&D',
+    title: 'Building an AI marketing product and controlled agent workflows.',
     body: 'Independent R&D project built with Python, FastAPI and REST APIs. The system coordinates agent workflows and worker execution, connects tools through APIs and MCP, maintains memory, and adds human approvals, permissions and traceable execution for controlled autonomous work.',
     proof: [
       'Python, FastAPI and REST APIs',
@@ -78,11 +78,11 @@ export const signalsEs = [
   {
     number: '01',
     name: 'BOSUR',
-    label: 'DISCOVERY DE DEPLOYMENT PAGADO',
-    title: 'Diagnosticar la operación antes de implementar.',
-    body: 'Fase 0 pagada para un operador de comedores industriales: discovery con cliente, mapeo de workflows, arquitectura de solución y alcance de implementación. Revisé y clasifiqué funcionalmente 33 formatos operativos y de cumplimiento, consolidándolos en aproximadamente 8 módulos y 18–20 workflows. La arquitectura propuesta es tablet-first e incluye datos estructurados, evidencia para auditoría, alertas, sensores IoT de temperatura y una capa agéntica. La implementación todavía no se presenta como completada.',
+    label: 'IMPLEMENTACIÓN EMPRESARIAL CONTRATADA',
+    title: 'Del diagnóstico y la venta a una plataforma empresarial en implementación.',
+    body: 'Proyecto de software empresarial contratado para un operador de comedores industriales: discovery, mapeo de procesos, arquitectura de solución y planeación de entrega. Revisé y clasifiqué funcionalmente 33 formatos operativos y de cumplimiento, consolidándolos en aproximadamente 8 módulos y 18–20 workflows. La arquitectura propuesta es tablet-first e incluye datos estructurados, evidencia para auditoría, alertas, sensores IoT de temperatura y una capa agéntica. La implementación está en curso; la capa de IA sigue planeada.',
     proof: [
-      'Fase 0 pagada enfocada en discovery y alcance de implementación',
+      'Proyecto de software empresarial contratado; implementación en curso',
       '33 formatos operativos/compliance → ~8 módulos y ~18–20 workflows',
       'Arquitectura tablet-first con datos estructurados, evidencia de auditoría, alertas, IoT de temperatura y capa agéntica',
       'La implementación todavía no se presenta como completada',
@@ -102,9 +102,9 @@ export const signalsEs = [
   },
   {
     number: '03',
-    name: 'I+D independiente · Sistemas agénticos',
-    label: 'CONSTRUCTOR DE SISTEMAS DE IA · I+D INDEPENDIENTE',
-    title: 'Construyendo un sistema de ejecución controlada para agentes.',
+    name: 'Private AI Product & Agent Workflows',
+    label: 'PRODUCTOS DE IA · I+D PRIVADA',
+    title: 'Construyendo un producto de marketing con IA y flujos de agentes gobernados.',
     body: 'Proyecto independiente de I+D construido con Python, FastAPI y APIs REST. El sistema coordina workflows de agentes y ejecución de workers, conecta herramientas mediante APIs y MCP, mantiene memoria y agrega aprobaciones humanas, permisos y ejecución trazable para trabajo autónomo controlado.',
     proof: [
       'Python, FastAPI y APIs REST',
@@ -166,7 +166,7 @@ export const experience = [
   {
     year: '2026 — Present',
     role: 'AI Systems Builder · Independent R&D',
-    company: 'Independent Agentic Systems R&D',
+    company: 'Crobi OS · Independent R&D',
     description: 'Building a controlled agent execution system with Python, FastAPI and REST APIs.',
     bullets: [
       'Agent orchestration and worker execution',
@@ -217,7 +217,7 @@ export const experienceEs = [
   {
     year: '2026 — Presente',
     role: 'Constructor de sistemas de IA · I+D independiente',
-    company: 'I+D independiente · Sistemas agénticos',
+    company: 'Crobi OS · I+D independiente',
     description: 'Construyo un sistema de ejecución controlada para agentes con Python, FastAPI y APIs REST.',
     bullets: [
       'Orquestación de agentes y ejecución de workers',
@@ -245,12 +245,12 @@ export const skills = {
   'AI SYSTEMS': ['LLMs', 'Agent Orchestration', 'Tool Calling', 'MCP', 'Memory', 'Human-in-the-Loop Systems', 'Agent Workflows'],
   ENGINEERING: ['Python', 'FastAPI', 'REST APIs', 'API Integrations', 'OpenAPI', 'Git', 'TypeScript', 'Next.js'],
   DEPLOYMENT: ['Customer Discovery', 'Workflow Mapping', 'Solution Architecture', 'Technical Prototyping', 'Implementation Planning', 'Production Delivery', 'Technical Demos'],
-  BUSINESS: ['Product Strategy', 'Customer Communication', 'Technical Sales', 'AI Enablement', 'Workshops', 'Commercial Strategy'],
+  BUSINESS: ['Product Strategy', 'Brand & Creative Strategy', 'Customer Communication', 'Technical Sales', 'AI Enablement', 'Workshops', 'Commercial Strategy'],
 };
 
 export const skillsEs = {
   'SISTEMAS DE IA': ['LLMs', 'Orquestación de agentes', 'Tool calling', 'MCP', 'Memoria', 'Sistemas human-in-the-loop', 'Workflows de agentes'],
   INGENIERÍA: ['Python', 'FastAPI', 'APIs REST', 'Integraciones de API', 'OpenAPI', 'Git', 'TypeScript', 'Next.js'],
   DEPLOYMENT: ['Discovery con clientes', 'Mapeo de workflows', 'Arquitectura de soluciones', 'Prototipado técnico', 'Planeación de implementación', 'Entrega en producción', 'Demos técnicas'],
-  NEGOCIO: ['Estrategia de producto', 'Comunicación con clientes', 'Ventas técnicas', 'Enablement de IA', 'Talleres', 'Estrategia comercial'],
+  NEGOCIO: ['Estrategia de producto', 'Estrategia de marca y creatividad', 'Comunicación con clientes', 'Ventas técnicas', 'Enablement de IA', 'Talleres', 'Estrategia comercial'],
 };
