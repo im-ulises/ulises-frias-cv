@@ -6,7 +6,7 @@ export const profile = {
   portfolio: 'https://ulisesfrias.com',
   evoAiCampus: 'https://evo-ai-campus.pages.dev/',
   location: 'English / Spanish',
-  status: 'Open to global roles in AI product, enterprise deployment, brand strategy and growth',
+  status: 'Open to global roles in applied AI, product, enterprise deployment and creative technology',
 };
 
 export const signals = [

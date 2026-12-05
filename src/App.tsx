@@ -362,17 +362,17 @@ function Resume() {
   const focus = track === 'creative' ? [3,1,4] : track === 'product' ? [0,2,3] : track === 'deployment' ? [0,2,4] : [3,0,2];
   const primaryWork = focus.map(i => displayedSignals[i]);
   const titles: Record<string, [string,string]> = {
-    general: ['Product · Strategy · Technology','Producto · Estrategia · Tecnología'],
-    creative: ['Brand & Creative Strategy','Estrategia de marca y creatividad'],
+    general: ['Applied AI & Product Specialist','Especialista en IA aplicada y producto'],
+    creative: ['Creative Technology & Applied AI','Tecnología creativa e IA aplicada'],
     deployment: ['AI Deployment & Enterprise Solutions','Implementación de IA y soluciones empresariales'],
-    product: ['Product & Growth','Producto y crecimiento'],
+    product: ['AI Product & Strategy','Producto y estrategia de IA'],
   };
   const title = (titles[track] || titles.general)[es ? 1 : 0];
   const summaries: Record<string, [string,string]> = {
     creative: ['Evo Studios co-founder with experience in brand strategy, client-facing advertising, creative production and applied AI. From client briefs and commercial scoping to creative direction and delivery.','Cofundador de Evo Studios con experiencia en estrategia de marca, publicidad, producción creativa e IA aplicada. Desde briefs y alcance comercial hasta dirección creativa y entrega.'],
     deployment: ['Customer-facing experience in enterprise software discovery, workflow mapping, solution design and AI-assisted implementation. Coordinates delivery, technical prototypes and user enablement.','Experiencia en discovery empresarial, mapeo de procesos, diseño de soluciones e implementación asistida por IA. Coordina entregas, prototipos técnicos y capacitación.'],
     product: ['Experience in product discovery, commercial scoping, creative strategy and AI product development. Translates customer problems into scoped products and coordinates execution.','Experiencia en discovery de producto, alcance comercial, estrategia creativa y desarrollo de productos con IA. Convierte necesidades de clientes en productos y coordina su ejecución.'],
-    general: ['Evo Studios co-founder combining creative strategy, enterprise sales, product development and applied AI.','Cofundador de Evo Studios: estrategia creativa, venta empresarial, desarrollo de producto e IA aplicada.'],
+    general: ['Customer-facing product and applied AI specialist with a background in enterprise discovery, AI-assisted prototyping, creative production and end-to-end client delivery. Co-founder of Evo Studios.','Especialista en producto e IA aplicada con experiencia en discovery empresarial, prototipado asistido por IA, producción creativa y entrega integral a clientes. Cofundador de Evo Studios.'],
   };
   const summary = (summaries[track] || summaries.general)[es ? 1 : 0];
   const order = track === 'creative' ? [1,0,3,2] : track === 'product' ? [1,2,0,3] : track === 'deployment' ? [2,1,0,3] : [1,0,2,3];
@@ -397,13 +397,13 @@ function Resume() {
     <main className="resume-page">
       <div className="resume-actions">
         <Link to="/">← {es ? 'Volver al sitio' : 'Back to site'}</Link>
-        <div className="resume-downloads"><Link to="/resume/creative">{es?'Marca':'Brand'}</Link><Link to="/resume/product">{es?'Producto':'Product'}</Link><Link to="/resume/deployment">{es?'IA':'AI'}</Link><button type="button" onClick={downloadATS}>{es ? 'Descargar texto ATS' : 'Download ATS text'}</button><button onClick={() => window.print()} title={es ? 'Abrir el diálogo de impresión para guardar como PDF' : 'Open the print dialog to save as PDF'}><Download size={14}/> {es ? 'Imprimir / Guardar PDF' : 'Print / Save PDF'}</button></div>
+        <div className="resume-downloads"><Link to="/resume/creative">{es?'Creatividad':'Creative'}</Link><Link to="/resume/product">{es?'Producto':'Product'}</Link><Link to="/resume/deployment">{es?'IA':'AI'}</Link><button type="button" onClick={downloadATS}>{es ? 'Descargar texto ATS' : 'Download ATS text'}</button><button onClick={() => window.print()} title={es ? 'Abrir el diálogo de impresión para guardar como PDF' : 'Open the print dialog to save as PDF'}><Download size={14}/> {es ? 'Imprimir / Guardar PDF' : 'Print / Save PDF'}</button></div>
       </div>
       <section className="resume-header">
         <div>
           <p className="eyebrow">{title}</p>
           <h1>Ulises Frías</h1>
-          <p className="resume-position">{es ? 'Producto · Estrategia · Tecnología' : 'Product · Strategy · Technology'}</p>
+          <p className="resume-position">{es ? 'IA aplicada · Producto · Tecnología creativa' : 'Applied AI · Product · Creative Technology'}</p>
         </div>
         <div className="resume-contact">
           {es ? 'Inglés / Español' : 'English / Spanish'}<br/>
@@ -501,10 +501,10 @@ export default function App() {
     const onResume = /^\/resume(?:\/|$)/.test(location.pathname);
     const title = onResume
       ? `Ulises Frías — ${language === 'es' ? 'CV' : 'Résumé'}`
-      : 'Ulises Frías — Product · Strategy · Technology';
+      : 'Ulises Frías — Applied AI & Product Specialist';
     const description = language === 'es'
-      ? 'Estrategia creativa, producto, venta empresarial e implementación de IA.'
-      : 'Creative strategy, AI product, enterprise sales and customer-facing delivery.';
+      ? 'IA aplicada, desarrollo de producto, implementación empresarial y tecnología creativa.'
+      : 'Applied AI, product development, enterprise deployment and creative technology.';
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   }, [language, location.pathname]);
