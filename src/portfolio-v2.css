@@ -1,6 +1,6 @@
-@import url('https://api.fontshare.com/v2/css?f[]=boska@400,500,600&f[]=switzer@400,500,600,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap');
-/* Personal brand: warm white, deep ink and restrained olive. Type system: Boska, Switzer and Pinyon Script. */
+@import url('https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Pinyon+Script&display=swap');
+/* Personal brand: warm white, deep ink and restrained olive. Type system: Fraunces, Switzer and Pinyon Script. */
 /* Editorial personal archive. All selectors are scoped to the portfolio, not the printable CV. */
 .editorial-site{--ed-bg:#f8f6f2;--ed-panel:#efede8;--ed-line:#d7d3ca;--ed-text:#161e2e;--ed-muted:#55534f;--ed-accent:#596348;background:var(--ed-bg);color:var(--ed-text);min-height:100vh;font-family:Switzer,Arial,sans-serif;line-height:1.6;letter-spacing:-.012em}
 .editorial-site *{box-sizing:border-box}
@@ -142,7 +142,7 @@
 @media(max-width:900px){.ed-area-cards{grid-template-columns:1fr}.ed-area-card{padding:21px}.ed-detail-page{padding-top:32px}}
 
 /* Personal brand / editorial type system. */
-.editorial-site{--ed-bg:#f8f6f2;--ed-panel:#efede8;--ed-line:#d7d3ca;--ed-text:#161e2e;--ed-muted:#55534f;--ed-accent:#596348;--ed-display:"Boska",Georgia,serif;--ed-script:"Pinyon Script","Apple Chancery",cursive;background:var(--ed-bg);color:var(--ed-text);font-family:Switzer,Arial,sans-serif;letter-spacing:0}
+.editorial-site{--ed-bg:#f8f6f2;--ed-panel:#efede8;--ed-line:#d7d3ca;--ed-text:#161e2e;--ed-muted:#55534f;--ed-accent:#596348;--ed-display:"Fraunces",Georgia,serif;--ed-script:"Pinyon Script","Apple Chancery",cursive;background:var(--ed-bg);color:var(--ed-text);font-family:Switzer,Arial,sans-serif;letter-spacing:0}
 .ed-header{background:rgba(248,246,242,.96);padding:0 max(5vw,calc((100vw - 1280px)/2));min-height:74px;backdrop-filter:blur(16px);border-color:var(--ed-line)}
 .ed-brand{font-family:var(--ed-display);font-weight:400;font-size:32px;letter-spacing:-.045em}
 .ed-header nav{gap:28px;font-size:12px}
@@ -194,7 +194,7 @@
 @media(max-width:760px){.ed-main,.ed-footer{padding-left:20px;padding-right:20px}.ed-header{min-height:66px;padding:0 20px;gap:14px}.ed-brand{font-size:28px}.ed-hero h1{font-size:clamp(44px,10.5vw,76px);margin:22px 0 24px}.ed-hero h1 em{font-size:1.04em}.ed-intro{font-size:15px}.ed-hero-links{gap:9px}.ed-film,.ed-project-wide{padding:22px}.ed-section h2{font-size:clamp(40px,10vw,57px)}}
 @media(prefers-reduced-motion:reduce){.ed-area-card{transition:none}}
 
-/* Fontshare: medium editorial display with stronger contrast. */
+/* Rounded editorial display with stronger contrast. */
 .ed-hero h1,.ed-section h2,.ed-page-heading h1,.ed-film h2{font-weight:500;letter-spacing:-.045em}
 .ed-hero h1 em,.ed-film h2 em,.ed-section h2 em{font-weight:400;letter-spacing:0}
 .ed-brand,.ed-area-card h3,.ed-project h3,.ed-notes h3,.ed-history h3,.ed-project-wide .ed-evidence{font-weight:500}
@@ -223,3 +223,9 @@
 .ed-header nav a,.ed-primary,.ed-secondary,.ed-kicker,.ed-project summary,.ed-textlink{font-weight:600}
 .ed-intro,.ed-work-intro,.ed-page-heading p,.ed-about-lead{font-weight:500}
 .ed-area-card li a{font-weight:500}
+
+/* Fraunces: gentle rounded contours rather than high-contrast Didone serifs.
+   Moderate softness and normalized glyphs keep the editorial look refined. */
+.ed-brand,.ed-hero h1,.ed-section h2,.ed-page-heading h1,.ed-film h2,.ed-area-card h3,.ed-project h3,.ed-notes h3,.ed-history h3,.ed-project-wide .ed-evidence{font-optical-sizing:auto;font-variation-settings:"SOFT" 65,"WONK" 0;letter-spacing:-.035em}
+.ed-hero h1,.ed-page-heading h1{font-weight:600;line-height:1.04}
+.ed-hero h1 em,.ed-film h2 em,.ed-section h2 em{font-variation-settings:normal;letter-spacing:0;font-weight:400}
