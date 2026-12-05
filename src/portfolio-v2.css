@@ -320,3 +320,64 @@
 }
 @media(prefers-reduced-motion:reduce){.editorial-site .ed-hero::before,.editorial-site .ed-hero::after{animation:none}}
 @media print{.editorial-site .ed-hero::before,.editorial-site .ed-hero::after{display:none}}
+
+/* Siri-inspired edge light: the existing sage, sand and cool-blue palette,
+   with independent breathing light fields rather than a rotating gradient. */
+.editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder){
+  position:relative;
+  isolation:isolate;
+}
+.editorial-site .ed-area-card:hover{background:rgba(255,253,249,.72);border-color:var(--ed-line)}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+  .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder)::before,
+  .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder)::after{
+    content:"";
+    position:absolute;
+    pointer-events:none;
+    z-index:2;
+    border-radius:inherit;
+    opacity:0;
+    transition:opacity .42s cubic-bezier(.2,.65,.3,1);
+    background:
+      radial-gradient(ellipse at center,rgba(133,159,112,.95),transparent 70%) 0% 8% / 125% 140%,
+      radial-gradient(ellipse at center,rgba(213,181,151,.95),transparent 68%) 95% 90% / 135% 150%,
+      radial-gradient(ellipse at center,rgba(151,165,207,.95),transparent 72%) 90% 4% / 130% 145%,
+      linear-gradient(115deg,rgba(166,187,151,.55),rgba(213,181,151,.55),rgba(191,198,222,.65));
+    background-repeat:no-repeat;
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite:exclude;
+  }
+  .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder)::before{
+    inset:-3px;
+    border-radius:calc(var(--ed-card-radius) + 3px);
+    padding:6px;
+    filter:blur(6px);
+  }
+  .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder)::after{
+    inset:-1px;
+    border-radius:calc(var(--ed-card-radius) + 1px);
+    padding:2px;
+  }
+  @media (hover:hover) and (pointer:fine){
+    .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder):hover::before{opacity:.64;animation:ed-card-edge-breathe 6.8s ease-in-out infinite alternate}
+    .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder):hover::after{opacity:.92;animation:ed-card-edge-breathe 6.8s ease-in-out infinite alternate}
+  }
+  .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder):is(:focus-visible,:has(:focus-visible))::before{opacity:.55}
+  .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder):is(:focus-visible,:has(:focus-visible))::after{opacity:.9}
+  @keyframes ed-card-edge-breathe{
+    0%{background-position:0% 8%,95% 90%,90% 4%,0% 0%;background-size:125% 140%,135% 150%,130% 145%,100% 100%}
+    37%{background-position:67% 93%,8% 18%,42% 100%,0% 0%;background-size:160% 115%,108% 165%,155% 125%,100% 100%}
+    73%{background-position:95% 35%,65% 100%,2% 10%,0% 0%;background-size:112% 155%,165% 115%,115% 170%,100% 100%}
+    100%{background-position:20% 85%,100% 22%,70% 65%,0% 0%;background-size:145% 125%,115% 160%,160% 115%,100% 100%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder)::before,
+    .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder)::after{animation:none!important;transition:none}
+  }
+  @media print{
+    .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder)::before,
+    .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder)::after{display:none}
+  }
+}
