@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUpRight, Download, Menu, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import { experience, experienceEs, profile } from './data/profile';
 import './portfolio-v2.css';
 
@@ -80,53 +80,62 @@ export default function PortfolioV2({language,setLanguage}:Props) {
   const es = language === 'es';
   const t = (c: Copy) => c[es ? 1 : 0];
   const [menu,setMenu] = useState(false);
-  const [expanded,setExpanded] = useState<string[]>([]);
-  const links = [['work',es?'Proyectos':'Work'],['notes',es?'Notas':'Notes'],['about',es?'Acerca de':'About'],['contact',es?'Contacto':'Contact']];
-  const showProject = (id:string) => {
-    setExpanded(prev=>prev.includes(id)?prev:[...prev,id]);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})));
-  };
+  const location = useLocation();
+  const pathname = location.pathname.replace(/\/$/, '') || '/';
+  const group = groups.find(g=>pathname==='/work/'+g.id);
+  const project = projects.find(p=>pathname==='/work/project/'+p.id);
+  const projectGroup = project && groups.find(g=>g.items.includes(project.id));
+  const home = pathname === '/';
+  const workIndex = pathname === '/work';
+  const isNotes = pathname === '/notes';
+  const isAbout = pathname === '/about';
+  const unknown = !home && !workIndex && !group && !project && !isNotes && !isAbout;
+  const links = [['/work',es?'Proyectos':'Work'],['/notes',es?'Notas':'Notes'],['/about',es?'Acerca de':'About'],['/#contact',es?'Contacto':'Contact']];
   const history = es ? experienceEs : experience;
   return <div className="editorial-site" id="top">
     <header className="ed-header">
-      <a href="#top" className="ed-brand">Ulises Frías<span>.</span></a>
+      <Link to="/" className="ed-brand" onClick={()=>setMenu(false)}>Ulises Frías<span>.</span></Link>
       <button type="button" className="ed-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-controls="ed-nav" aria-label={es?'Menú':'Menu'}>{menu?<X size={21}/>:<Menu size={21}/>}</button>
-      <nav id="ed-nav" className={menu?'is-open':''} aria-label={es?'Navegación principal':'Main navigation'}>{links.map(([id,label])=><a key={id} href={'#'+id} onClick={()=>setMenu(false)}>{label}</a>)}<Link to="/resume" onClick={()=>setMenu(false)}>{es?'CV':'Résumé'} <ArrowUpRight size={13}/></Link></nav>
+      <nav id="ed-nav" className={menu?'is-open':''} aria-label={es?'Navegación principal':'Main navigation'}>{links.map(([id,label])=><Link key={id} to={id} aria-current={pathname===id||(id==='/work'&&pathname.startsWith('/work/'))?'page':undefined} onClick={()=>setMenu(false)}>{label}</Link>)}<Link to="/resume" onClick={()=>setMenu(false)}>{es?'CV':'Résumé'} <ArrowUpRight size={13}/></Link></nav>
       <div className="ed-language" aria-label={es?'Idioma':'Language'}><button type="button" aria-pressed={!es} onClick={()=>setLanguage('en')}>EN</button><span>/</span><button type="button" aria-pressed={es} onClick={()=>setLanguage('es')}>ES</button></div>
     </header>
     <main className="ed-main">
-      <section className="ed-hero" aria-labelledby="hero-title">
+      {home && <section className="ed-hero" aria-labelledby="hero-title">
         <div className="ed-kicker"><span className="ed-dot"/> {es?'MÉXICO / EMPRENDEDOR':'MEXICO / ENTREPRENEUR'}</div>
         <h1 id="hero-title">{es?'Fundador.':'Founder.'}<br/>{es?'Estratega.':'Strategist.'}<br/><em>{es?'Constructor.':'Builder.'}</em></h1>
         <p className="ed-intro">{es?'Emprendedor desde los 15 años y cofundador de EVO Studios. Hoy dirijo el desarrollo de productos de IA, coordino implementación de software empresarial y entrego trabajo creativo para clientes.':'Entrepreneur since 15 and co-founder of EVO Studios. Today I lead product development for AI systems, coordinate enterprise software implementation and deliver creative work for clients.'}</p>
-        <div className="ed-hero-links"><a href="#work" className="ed-primary">{es?'Explorar proyectos':'Explore my work'} <ArrowDown size={17}/></a><Link to="/resume" className="ed-secondary">{es?'Ver CV':'View résumé'} <ArrowUpRight size={17}/></Link></div>
-      </section>
-      <section id="work" className="ed-section ed-work" aria-labelledby="work-title">
+        <div className="ed-hero-links"><Link to="/work" className="ed-primary">{es?'Explorar proyectos':'Explore my work'} <ArrowUpRight size={17}/></Link><Link to="/resume" className="ed-secondary">{es?'Ver CV':'View résumé'} <ArrowUpRight size={17}/></Link></div>
+      </section>}
+      {(home || workIndex) && <section id="work" className="ed-section ed-work" aria-labelledby="work-title">
         <div className="ed-section-heading"><div><span className="ed-kicker">01 / {es?'PORTAFOLIO':'PORTFOLIO'}</span><h2 id="work-title">{es?'Lo que estoy construyendo':'What I’m building'}<span>.</span></h2><p className="ed-work-intro">{es?'Productos propios, implementaciones empresariales y la experiencia comercial que los respalda. Cada iniciativa tiene un propósito, alcance y estado diferente.':'Independent products, enterprise implementation, and the commercial experience behind them. Each initiative has a distinct purpose, scope and status.'}</p></div></div>
-        <nav className="ed-work-index" aria-label={es?'Áreas de trabajo':'Work areas'}>{groups.map((g,i)=><a key={g.id} href={'#'+g.id}><span className="ed-kicker">0{i+1}</span><strong>{t(g.title)}</strong><ArrowDown size={15}/></a>)}</nav>
-        {groups.map((g,i)=><section key={g.id} id={g.id} className="ed-work-group" aria-labelledby={g.id+'-title'}>
-          <header className="ed-group-heading"><span className="ed-kicker">0{i+1} / {es?'ÁREA':'AREA'}</span><h3 id={g.id+'-title'}>{t(g.title)}</h3><p>{t(g.description)}</p></header>
-          <div className="ed-project-list">{g.items.map(id=>projects.find(p=>p.id===id)!).map(p=><article key={p.id} id={p.id} className={'ed-project ed-project-wide'+(p.id==='ai-marketing'?' ed-featured-project':'')}>
-            <div className="ed-project-overview"><div className="ed-project-top"><span className="ed-kicker">{t(p.label)}</span><span className="ed-year">{p.year==='Ongoing'?(es?'En curso':'Ongoing'):p.year}</span></div><h3>{t(p.name)}</h3><p className="ed-project-summary">{t(p.summary)}</p><div className="ed-evidence">{t(p.metric)}</div><span className="ed-status">{t(p.status)}</span><div className="ed-role"><span className="ed-kicker">{es?'MI RESPONSABILIDAD':'MY RESPONSIBILITY'}</span><p>{t(p.role)}</p></div></div>
+        <div className="ed-area-cards">{groups.map((g,i)=><article key={g.id} className="ed-area-card"><span className="ed-kicker">0{i+1} / {g.items.length} {es?'iniciativas':'initiatives'}</span><h3><Link to={'/work/'+g.id}>{t(g.title)} <ArrowUpRight size={22}/></Link></h3><p>{t(g.description)}</p><ul>{g.items.map(id=>{const p=projects.find(p=>p.id===id)!;return <li key={id}><Link to={'/work/project/'+id}>{t(p.name)} <ArrowUpRight size={13}/></Link></li>})}</ul><Link className="ed-secondary" to={'/work/'+g.id}>{es?'Explorar área':'Explore area'} <ArrowUpRight size={15}/></Link></article>)}</div>
+      </section>}
+      {(group||project) && <section className="ed-section ed-detail-page">
+        <div className="ed-breadcrumb"><Link to="/">{es?'Inicio':'Home'}</Link><span>/</span><Link to="/work">{es?'Proyectos':'Work'}</Link>{projectGroup&&<><span>/</span><Link to={'/work/'+projectGroup.id}>{t(projectGroup.title)}</Link></>}</div>
+        <header className="ed-page-heading"><span className="ed-kicker">{project? t(project.label):es?'ÁREA DE TRABAJO':'WORK AREA'}</span><h1>{project?t(project.name):t(group!.title)}<span>.</span></h1><p>{project?t(project.summary):t(group!.description)}</p></header>
+          <div className="ed-project-list">{(project ? [project] : group!.items.map(id=>projects.find(p=>p.id===id)!)).map(p=><article key={p.id} id={p.id} className={'ed-project ed-project-wide'+(p.id==='ai-marketing'?' ed-featured-project':'')}>
+            <div className="ed-project-overview"><div className="ed-project-top"><span className="ed-kicker">{t(p.label)}</span><span className="ed-year">{p.year==='Ongoing'?(es?'En curso':'Ongoing'):p.year}</span></div><h3>{project ? t(p.name) : <Link to={'/work/project/'+p.id}>{t(p.name)} <ArrowUpRight size={18}/></Link>}</h3><p className="ed-project-summary">{t(p.summary)}</p><div className="ed-evidence">{t(p.metric)}</div><span className="ed-status">{t(p.status)}</span>{!project && <Link className="ed-textlink" to={'/work/project/'+p.id}>{es?'Ver proyecto completo':'View full project'} <ArrowUpRight size={14}/></Link>}<div className="ed-role"><span className="ed-kicker">{es?'MI RESPONSABILIDAD':'MY RESPONSIBILITY'}</span><p>{t(p.role)}</p></div></div>
             <div className="ed-project-scope"><span className="ed-kicker">{es?'ALCANCE ACTUAL':'CURRENT SCOPE'}</span><ul>{scope[p.id].current.map(c=><li key={c[0]}>{t(c)}</li>)}</ul><span className="ed-kicker">{es?'DIRECCIÓN Y ALCANCE FUTURO':'DIRECTION & FUTURE SCOPE'}</span><p>{t(scope[p.id].direction)}</p></div>
-            <details open={expanded.includes(p.id)} onToggle={e=>{const open=e.currentTarget.open;setExpanded(prev=>open?(prev.includes(p.id)?prev:[...prev,p.id]):prev.filter(id=>id!==p.id));}}><summary>{es?'Decisiones y evidencia':'Decisions & evidence'} <ArrowUpRight size={15}/></summary><dl><dt>{es?'Decisiones':'Decisions'}</dt><dd>{t(p.decisions)}</dd><dt>{es?'Evidencia':'Evidence'}</dt><dd>{t(p.evidence)}</dd></dl></details>
+            <details open={project ? true : undefined}><summary>{es?'Decisiones y evidencia':'Decisions & evidence'} <ArrowUpRight size={15}/></summary><dl><dt>{es?'Decisiones':'Decisions'}</dt><dd>{t(p.decisions)}</dd><dt>{es?'Evidencia':'Evidence'}</dt><dd>{t(p.evidence)}</dd></dl></details>
           </article>)}</div>
-        </section>)}
-      </section>
-      <section className="ed-film" aria-labelledby="film-title">
+        <nav className="ed-other-areas" aria-label={es?'Más proyectos':'More work'}><span className="ed-kicker">{es?'EXPLORAR MÁS':'EXPLORE MORE'}</span>{groups.filter(g=>g.id!==group?.id&&g.id!==projectGroup?.id).map(g=><Link key={g.id} to={'/work/'+g.id}>{t(g.title)} <ArrowUpRight size={16}/></Link>)}</nav>
+      </section>}
+      {(home||isAbout) && <section className="ed-film" aria-labelledby="film-title">
         <div className="ed-film-meta"><span className="ed-kicker">{es?'PELÍCULA PERSONAL':'PERSONAL FILM'}</span><h2 id="film-title">Always Building<span>.</span></h2><p>{es?'Una breve historia sobre construir empresas, crear y trabajar con IA.':'A short story about building businesses, creating and working with AI.'}</p></div>
         {film.src ? <video controls preload="metadata" playsInline poster={film.poster} src={film.src}>{film.captions&&<track kind="captions" src={film.captions} srcLang="en" label="English"/>}{es?'Tu navegador no admite video.':'Your browser does not support video.'}</video> : <div className="ed-film-pending"><span>{es?'EN PREPARACIÓN':'IN PREPARATION'}</span><span>{es?'El cortometraje se publicará aquí cuando esté terminado.':'The short film will be added here when it is finished.'}</span></div>}
-      </section>
-      <section id="notes" className="ed-section" aria-labelledby="notes-title">
+      </section>}
+      {(home||isNotes) && <section id="notes" className="ed-section" aria-labelledby="notes-title">
         <div className="ed-section-heading"><div><span className="ed-kicker">02 / {es?'APRENDIZAJES':'FIELD NOTES'}</span><h2 id="notes-title">{es?'Notas y experimentos':'Notes & experiments'}<span>.</span></h2></div></div>
-        <div className="ed-notes">{notes.map((n,i)=><article key={n.target}><span className="ed-kicker">0{i+1} / {t(n.topic)}</span><h3>{t(n.title)}</h3><p>{t(n.body)}</p><button className="ed-textlink" type="button" onClick={()=>showProject(n.target)}>{es?'Proyecto relacionado':'Related project'} <ArrowUpRight size={14}/></button></article>)}</div>
-      </section>
-      <section id="about" className="ed-section ed-about" aria-labelledby="about-title">
+        <div className="ed-notes">{notes.map((n,i)=><article key={n.target}><span className="ed-kicker">0{i+1} / {t(n.topic)}</span><h3>{t(n.title)}</h3><p>{t(n.body)}</p><Link className="ed-textlink" to={'/work/project/'+n.target}>{es?'Proyecto relacionado':'Related project'} <ArrowUpRight size={14}/></Link></article>)}</div>
+      </section>}
+      {isAbout && <section id="about" className="ed-section ed-about" aria-labelledby="about-title">
         <div className="ed-section-heading"><div><span className="ed-kicker">03 / {es?'TRAYECTORIA':'BACKGROUND'}</span><h2 id="about-title">{es?'Acerca de mí':'About me'}<span>.</span></h2></div></div>
         <p className="ed-about-lead">{es?'Mi trayectoria empezó en la producción creativa y el emprendimiento. Hoy conecto las necesidades de clientes y negocios con la estrategia, el desarrollo de productos y la IA aplicada.':'My background started in creative production and entrepreneurship. Today I connect customer and business needs with strategy, product development and applied AI.'}</p>
         <div id="experience" className="ed-history">{history.map((item,i)=><article key={i}><span className="ed-year">{item.year}</span><div><h3>{item.company}</h3><p>{item.role}</p><p>{item.description}</p></div></article>)}</div>
         <Link className="ed-secondary" to="/resume">{es?'Experiencia completa y CV':'Full experience and résumé'} <Download size={16}/></Link>
-      </section>
+      </section>}
+      {home && <section className="ed-section ed-about ed-home-about"><span className="ed-kicker">{es?'TRAYECTORIA':'BACKGROUND'}</span><h2>{es?'Acerca de mí':'About me'}<span>.</span></h2><p className="ed-work-intro">{es?'De la producción creativa y el emprendimiento al desarrollo de productos y la IA aplicada.':'From creative production and entrepreneurship to product development and applied AI.'}</p><Link className="ed-secondary" to="/about">{es?'Ver trayectoria':'Explore my background'} <ArrowUpRight size={16}/></Link></section>}
+      {unknown && <section className="ed-section"><h2>{es?'Página no encontrada':'Page not found'}</h2><Link to="/work" className="ed-secondary">{es?'Ver proyectos':'Explore work'}</Link></section>}
       <section className="ed-section ed-contact" id="contact" aria-labelledby="contact-title"><span className="ed-kicker">04 / {es?'CONTACTO':'CONTACT'}</span><h2 id="contact-title">{es?'Hablemos':'Let’s talk'}<span>.</span></h2><p>{es?'Abierto a conversar sobre productos, negocios, creatividad e IA.':'Open to conversations about products, business, creativity and AI.'}</p><div className="ed-contact-links"><a href={'mailto:'+profile.email}>{profile.email} <ArrowUpRight size={16}/></a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16}/></a><a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a></div></section>
     </main>
     <footer className="ed-footer"><span>© 2026 Ulises Frías</span><a href="#top">{es?'Volver arriba':'Back to top'} ↑</a></footer>
