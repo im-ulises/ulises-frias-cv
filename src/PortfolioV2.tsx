@@ -1,303 +1,109 @@
-import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Download, Code2, BriefcaseBusiness, Mail, Menu, ShieldCheck, X } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowDown, ArrowUpRight, Download, Menu, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { experience, experienceEs, profile } from './data/profile';
 import './portfolio-v2.css';
 
 type Language = 'en' | 'es';
 type Props = { language: Language; setLanguage: (language: Language) => void };
+type Category = 'all' | 'creative' | 'product' | 'ai';
+type Copy = [string, string];
+type Project = { id: string; name: Copy; label: Copy; tags: Category[]; year: string; summary: Copy; role: Copy; decisions: Copy; evidence: Copy; status: Copy; metric: Copy };
+const projects: Project[] = [
+  {id:'evo', name:['EVO Studios / Big Media','EVO Studios / Big Media'],label:['Creative business · client work','Negocio creativo · clientes'],tags:['creative','ai'],year:'2017–present',
+    summary:['Building a creative business and delivering advertising, production and AI-assisted workflows for clients.','Construir un negocio creativo y entregar publicidad, producción y flujos asistidos por IA para clientes.'],
+    role:['Co-founder at EVO Studios; client discovery, commercial scoping, creative direction and delivery. AI and creative technology work for Big Media.','Cofundador de EVO Studios: descubrimiento, alcance comercial, dirección creativa y entrega. Trabajo de IA y tecnología creativa para Big Media.'],
+    decisions:['Start with the client brief and production constraints; use AI where it improves the workflow, not as a substitute for creative judgment.','Partir del brief y las restricciones de producción; usar IA donde mejora el flujo, no como sustituto del criterio creativo.'],
+    evidence:['Client-facing commercial production and creative delivery. Campaign visuals will be added when approved for public use.','Producción comercial y entrega creativa para clientes. Se añadirán materiales de campañas autorizados para publicación.'],
+    status:['Ongoing client work','Trabajo con clientes en curso'],metric:['2017 · EVO co-founded','2017 · Cofundación de EVO']},
+  {id:'bosur',name:['BOSUR','BOSUR'],label:['Enterprise software · implementation','Software empresarial · implementación'],tags:['product','ai'],year:'2026',
+    summary:['Turning a distributed industrial food-service operation into a structured, tablet-first software platform.','Convertir una operación de comedores industriales distribuida en una plataforma estructurada para tablets.'],
+    role:['Customer discovery, commercial scoping, workflow mapping, product definition and implementation coordination.','Descubrimiento con clientes, alcance comercial, mapeo de procesos, definición de producto y coordinación de implementación.'],
+    decisions:['Consolidate paper-based and compliance workflows into modules; plan structured data, audit evidence, alerts, temperature monitoring and a future AI layer.','Consolidar procesos documentales y de cumplimiento en módulos; planear datos estructurados, evidencia de auditoría, alertas, monitoreo de temperatura y una futura capa de IA.'],
+    evidence:['33 operational and compliance forms mapped into approximately 8 modules and 18–20 workflows. These are scope figures, not measured customer ROI.','33 formatos operativos y de cumplimiento mapeados en aproximadamente 8 módulos y 18–20 flujos. Son cifras de alcance, no de ROI medido.'],
+    status:['Contracted implementation in progress; AI layer planned','Implementación contratada en curso; capa de IA planeada'],metric:['33 forms · ~8 modules','33 formatos · ~8 módulos']},
+  {id:'ai-marketing',name:['AI marketing assistant','Asistente de marketing con IA'],label:['Product · private pilot','Producto · piloto privado'],tags:['product','ai','creative'],year:'2026',
+    summary:['An agent-based marketing product for small businesses, connecting business research, brand context and marketing workflows.','Un producto de marketing basado en agentes para pymes, que conecta investigación, contexto de marca y flujos de marketing.'],
+    role:['Founder-led product strategy, onboarding design, prioritization and AI-assisted development coordination.','Estrategia de producto, diseño de onboarding, priorización y coordinación de desarrollo asistido por IA.'],
+    decisions:['Ground marketing recommendations in business and brand context; keep research, strategy and execution connected in a single product experience.','Fundamentar recomendaciones en el contexto del negocio y la marca; conectar investigación, estrategia y ejecución en una sola experiencia.'],
+    evidence:['Private pilot and product iteration. No confirmed paid adoption or customer growth metrics are claimed.','Piloto privado e iteración de producto. No se afirma adopción pagada ni métricas de crecimiento de clientes.'],
+    status:['Private pilot','Piloto privado'],metric:['Private pilot · product discovery','Piloto privado · discovery']},
+  {id:'crobi',name:['Governed AI agent systems','Sistemas agénticos con controles'],label:['Independent R&D · automation','I+D independiente · automatización'],tags:['ai','product'],year:'2026',
+    summary:['Exploring how multiple AI agents can coordinate development and tool execution while preserving human control.','Explorar cómo múltiples agentes de IA coordinan desarrollo y ejecución de herramientas conservando el control humano.'],
+    role:['System direction, workflow design, prioritization and AI-assisted development of prototypes and integrations.','Dirección del sistema, diseño de flujos, priorización y desarrollo asistido por IA de prototipos e integraciones.'],
+    decisions:['Use explicit permissions, approval boundaries and traceable execution; separate agent proposals from authorized actions.','Usar permisos explícitos, límites de aprobación y ejecución trazable; separar las propuestas de agentes de las acciones autorizadas.'],
+    evidence:['Research in orchestration, APIs, MCP and human approvals. Private technical details and source code are not disclosed here.','Investigación en orquestación, APIs, MCP y aprobaciones humanas. No se publican detalles técnicos privados ni código fuente.'],
+    status:['Independent R&D · not a commercial deployment','I+D independiente · no es implementación comercial'],metric:['APIs · MCP · human oversight','APIs · MCP · control humano']},
+  {id:'campus',name:['EVO AI Campus','EVO AI Campus'],label:['Education · AI adoption','Educación · adopción de IA'],tags:['ai','creative'],year:'2026',
+    summary:['Making generative AI workflows accessible to business owners through a paid live workshop, Cinematic AI.','Hacer accesibles los flujos de IA generativa a dueños de negocio mediante un taller presencial pagado, Cinematic AI.'],
+    role:['Workshop design and practical AI enablement through EVO Studios.','Diseño de talleres y capacitación aplicada en IA mediante EVO Studios.'],
+    decisions:['Focus on usable workflows and examples rather than abstract descriptions of technology.','Priorizar flujos utilizables y ejemplos en lugar de descripciones abstractas de tecnología.'],
+    evidence:['40 business owners attended the session in Ciudad Juárez.','40 dueños de negocio asistieron a la sesión en Ciudad Juárez.'],
+    status:['Workshop delivered','Taller impartido'],metric:['40 business owners','40 dueños de negocio']},
+];
 
-const translations = {
-  en: {
-    navWork: 'Work', navApproach: 'Approach', navExperience: 'Experience', navContact: 'Contact',
-    availability: 'OPEN TO GLOBAL ROLES', cv: 'Résumé',
-    eyebrow: 'FOUNDER / AI PRODUCT / CREATIVE STRATEGY',
-    leadFirst: 'Build products.', leadSecond: 'Grow businesses.', leadThird: 'Make AI useful.',
-    heroBody: 'Entrepreneur since 15 and EVO Studios co-founder. I bring creative strategy, customer discovery, commercial ownership and AI product development together to solve real business problems.',
-    heroButton: 'Explore my work', heroSecondary: 'View résumé',
-    heroSide: 'FOUNDER · STRATEGIST · PRODUCT BUILDER', portrait: 'FOUNDER / MEXICO',
-    signalOne: 'Operational forms mapped', signalTwo: 'Business owners trained', signalThree: 'Co-founding EVO Studios since',
-    workEyebrow: '01 / SELECTED WORK', workTitleA: 'Ideas are easy.', workTitleB: 'Proof is harder.',
-    workIntro: 'Selected projects across creative strategy, product, enterprise delivery and applied AI. One approach: understand the customer, shape the solution and own the outcome.',
-    crobiCategory: 'PRIVATE R&D  /  AGENT SYSTEMS',
-    crobiTitle: 'Governed AI agents', crobiDescription: 'Independent R&D on agent execution, with AI-assisted development, tool integrations, memory, permissions, human approvals and traceable execution.',
-    crobiFoot: 'Independent R&D · Not presented as a commercial deployment',
-    crobiLink: 'Request technical walkthrough',
-    bosurCategory: 'CONTRACTED PROJECT / ENTERPRISE SOFTWARE',
-    bosurTitle: 'BOSUR', bosurDescription: 'Turning 33 operational and compliance forms into a scoped tablet-first platform, with approximately 8 modules and 18–20 workflows.',
-    bosurFoot: 'Contracted software implementation in progress · AI layer planned',
-    evoCategory: 'BRAND STRATEGY / CREATIVE DELIVERY',
-    evoTitle: 'EVO Studios × Big Media', evoDescription: 'Client-facing advertising and creative production: translating campaign objectives into concepts, production workflows and deliverables with applied AI.',
-    evoFoot: 'Client briefs, creative direction and delivery',
-    concept: 'CONCEPTUAL SYSTEM VISUALIZATION',
-    systemTitle: 'Agent Control Center', systemSubtitle: 'Execution overview', mockOverview: 'Overview', mockWorkflows: 'Workflows',
-    mockPermissions: 'Approvals', mockMemory: 'Memory', mockTasks: 'Tasks today', mockActive: 'Active agents',
-    mockApproval: 'Approval required', mockAllow: 'Human decision', mockPipeline: 'Execution pipeline',
-    mockInput: 'Request received', mockPlan: 'Plan created', mockGate: 'Permission gate', mockExecution: 'Tool execution',
-    opsTitle: 'Operations / Field forms', opsSubtitle: 'Illustrative implementation scope', opsForms: 'Source forms', opsModules: 'Proposed modules', opsWorkflow: 'Workflows mapped', opsAudit: 'Audit evidence', opsTemp: 'IoT temperature', opsAlerts: 'Alerts & reporting',
-    methodEyebrow: '02 / HOW I WORK', methodTitleA: 'From unclear', methodTitleB: 'to executable.',
-    methodIntro: 'A useful AI solution starts with understanding what actually breaks in the operation.',
-    methodOne: 'Understand the business', methodOneBody: 'Work with stakeholders, map what people do today and identify where friction costs time or money.',
-    methodTwo: 'Make the system real', methodTwoBody: 'Define architecture, integrations, constraints and a concrete prototype before overselling a vision.',
-    methodThree: 'Own the delivery', methodThreeBody: 'Translate decisions into work, handle feedback and make sure users can operate what was built.',
-    expEyebrow: '03 / EXPERIENCE', expTitle: 'Built across disciplines.', expIntro: 'Founder experience spanning brand strategy, commercial delivery, AI product development and enterprise implementation.',
-    skillsEyebrow: 'CORE TOOLKIT', skills: ['Brand strategy', 'Creative direction', 'Customer discovery', 'Enterprise sales', 'Product delivery', 'AI-assisted development', 'REST APIs / MCP', 'Agent orchestration'],
-    contactEyebrow: '04 / LET’S WORK', contactTitleA: 'Have a difficult', contactTitleB: 'problem?', contactText: 'Open to roles in brand and creative strategy, AI product, growth, enterprise solutions and AI deployment.',
-    emailButton: 'Start a conversation', contactGithub: 'Explore GitHub',
-    footLocation: 'Based in Mexico · English / Spanish', footTop: 'Back to top',
-  },
-  es: {
-    navWork: 'Proyectos', navApproach: 'Método', navExperience: 'Experiencia', navContact: 'Contacto',
-    availability: 'ABIERTO A ROLES GLOBALES', cv: 'CV',
-    eyebrow: 'FUNDADOR / PRODUCTO IA / ESTRATEGIA CREATIVA',
-    leadFirst: 'Construir productos.', leadSecond: 'Impulsar negocios.', leadThird: 'Aplicar IA.',
-    heroBody: 'Emprendedor desde los 15 años y cofundador de EVO Studios. Combino estrategia creativa, discovery con clientes, responsabilidad comercial y desarrollo de productos con IA.',
-    heroButton: 'Explorar proyectos', heroSecondary: 'Ver currículum',
-    heroSide: 'FUNDADOR · ESTRATEGA · CONSTRUCTOR DE PRODUCTO', portrait: 'FUNDADOR / MÉXICO',
-    signalOne: 'Formatos operativos analizados', signalTwo: 'Dueños de negocio capacitados', signalThree: 'Cofundador de EVO Studios desde',
-    workEyebrow: '01 / PROYECTOS', workTitleA: 'Las ideas sobran.', workTitleB: 'La evidencia importa.',
-    workIntro: 'Proyectos de estrategia creativa, producto, implementación empresarial e IA aplicada. Un mismo enfoque: entender al cliente, definir la solución y responder por el resultado.',
-    crobiCategory: 'I+D PRIVADA  /  SISTEMAS AGÉNTICOS',
-    crobiTitle: 'Agentes de IA con controles', crobiDescription: 'I+D independiente de ejecución de agentes con desarrollo asistido por IA, integraciones, memoria, permisos, aprobaciones humanas y trazabilidad.',
-    crobiFoot: 'I+D independiente · No se presenta como implementación comercial',
-    crobiLink: 'Solicitar explicación técnica',
-    bosurCategory: 'PROYECTO CONTRATADO / SOFTWARE EMPRESARIAL',
-    bosurTitle: 'BOSUR', bosurDescription: 'Convertir 33 formatos operativos y de cumplimiento en el alcance de una plataforma tablet-first con ~8 módulos y 18–20 workflows.',
-    bosurFoot: 'Implementación de software contratada en curso · capa de IA planeada',
-    evoCategory: 'ESTRATEGIA DE MARCA / ENTREGA CREATIVA',
-    evoTitle: 'EVO Studios × Big Media', evoDescription: 'Publicidad y producción creativa para clientes: convertir objetivos de campaña en conceptos, flujos de producción y entregables con IA aplicada.',
-    evoFoot: 'Briefs, dirección creativa y entrega',
-    concept: 'VISUALIZACIÓN CONCEPTUAL DEL SISTEMA',
-    systemTitle: 'Centro de control de agentes', systemSubtitle: 'Resumen de ejecución', mockOverview: 'Resumen', mockWorkflows: 'Procesos',
-    mockPermissions: 'Aprobaciones', mockMemory: 'Memoria', mockTasks: 'Tareas hoy', mockActive: 'Agentes activos',
-    mockApproval: 'Requiere aprobación', mockAllow: 'Decisión humana', mockPipeline: 'Flujo de ejecución',
-    mockInput: 'Solicitud recibida', mockPlan: 'Plan generado', mockGate: 'Control de permisos', mockExecution: 'Ejecutar herramienta',
-    opsTitle: 'Operaciones / Formularios', opsSubtitle: 'Alcance ilustrativo de implementación', opsForms: 'Formatos fuente', opsModules: 'Módulos propuestos', opsWorkflow: 'Workflows mapeados', opsAudit: 'Evidencia de auditoría', opsTemp: 'Temperatura IoT', opsAlerts: 'Alertas y reportes',
-    methodEyebrow: '02 / MI MÉTODO', methodTitleA: 'De la ambigüedad', methodTitleB: 'a la ejecución.',
-    methodIntro: 'La solución de IA empieza entendiendo dónde se rompe realmente la operación.',
-    methodOne: 'Entender el negocio', methodOneBody: 'Hablar con responsables, mapear procesos actuales y encontrar dónde se pierde tiempo o dinero.',
-    methodTwo: 'Aterrizar el sistema', methodTwoBody: 'Definir arquitectura, integraciones, restricciones y un prototipo concreto antes de vender una visión.',
-    methodThree: 'Responsabilizarme de la entrega', methodThreeBody: 'Convertir decisiones en ejecución, responder al feedback y lograr que el usuario pueda operar el sistema.',
-    expEyebrow: '03 / EXPERIENCIA', expTitle: 'Experiencia multidisciplinaria.', expIntro: 'Trayectoria emprendedora que conecta estrategia de marca, trabajo comercial, producto con IA e implementación empresarial.',
-    skillsEyebrow: 'HERRAMIENTAS Y CAPACIDADES', skills: ['Estrategia de marca', 'Dirección creativa', 'Discovery con clientes', 'Venta empresarial', 'Entrega de producto', 'Desarrollo asistido por IA', 'REST APIs / MCP', 'Orquestación de agentes'],
-    contactEyebrow: '04 / HABLEMOS', contactTitleA: '¿Tienes un problema', contactTitleB: 'difícil?', contactText: 'Abierto a roles de estrategia creativa y de marca, producto con IA, crecimiento, soluciones empresariales e implementación de IA.',
-    emailButton: 'Iniciar conversación', contactGithub: 'Ver GitHub',
-    footLocation: 'México · Inglés / Español', footTop: 'Volver arriba',
-  },
-};
+const notes: { title: Copy; body: Copy; topic: Copy; target: string }[] = [
+  {title:['Scope before automation','Definir el alcance antes de automatizar'],body:['The BOSUR project began with mapping 33 forms, not choosing an AI model. Understanding the operation makes it possible to decide what should be digitized, automated or left under human control.','BOSUR comenzó con el mapeo de 33 formatos, no con la elección de un modelo de IA. Entender la operación permite decidir qué digitalizar, automatizar o mantener bajo control humano.'],topic:['Enterprise product','Producto empresarial'],target:'bosur'},
+  {title:['Control is a product feature','El control es una función del producto'],body:['In agent workflows, proposing an action and authorizing it are distinct steps. Permissions, human approval and traceability belong in the workflow itself.','En flujos de agentes, proponer una acción y autorizarla son pasos distintos. Los permisos, la aprobación humana y la trazabilidad forman parte del propio flujo.'],topic:['Agent systems','Sistemas agénticos'],target:'crobi'},
+  {title:['Context before content','Contexto antes que contenido'],body:['The marketing assistant pilot explores a simple premise: business research and brand context should inform the work before content is generated.','El piloto del asistente de marketing explora una premisa: investigar el negocio y entender la marca antes de generar contenido.'],topic:['AI product','Producto IA'],target:'ai-marketing'},
+];
 
-function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return <a className="p2-text-link" href={href}>{children}<ArrowUpRight size={16} aria-hidden="true" /></a>;
-}
+const film = { src: import.meta.env.VITE_INTRO_VIDEO_URL as string | undefined, poster: import.meta.env.VITE_INTRO_VIDEO_POSTER as string | undefined, captions: import.meta.env.VITE_INTRO_VIDEO_CAPTIONS as string | undefined };
 
-export default function PortfolioV2({ language, setLanguage }: Props) {
-  const t = translations[language];
+export default function PortfolioV2({language,setLanguage}:Props) {
   const es = language === 'es';
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [workFilter, setWorkFilter] = useState<'all' | 'ai' | 'product' | 'creative'>('all');
-  const visible = (...tags: string[]) => workFilter === 'all' || tags.includes(workFilter);
-  const filters = es ? ['Todos', 'IA', 'Producto', 'Creatividad'] : ['All', 'AI', 'Product', 'Creative'];
-  const [activeSection, setActiveSection] = useState<string | null>(null);
-  const sections = [
-    { id: 'work', label: t.navWork },
-    { id: 'approach', label: t.navApproach },
-    { id: 'experience', label: t.navExperience },
-    { id: 'contact', label: t.navContact },
-  ];
-
-  // Highlight the section that has reached the reading position below the sticky header.
-  // At the top/hero, keep every navigation pill neutral.
-  useEffect(() => {
-    let frame = 0;
-    const updateActiveSection = () => {
-      frame = 0;
-      const readingLine = 190;
-      let current: string | null = null;
-      for (const id of ['work', 'approach', 'experience', 'contact']) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= readingLine) current = id;
-      }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 36) {
-        current = 'contact';
-      }
-      setActiveSection(previous => previous === current ? previous : current);
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateActiveSection);
-    };
-    updateActiveSection();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false);
-    };
-    window.addEventListener('keydown', onEscape);
-    return () => window.removeEventListener('keydown', onEscape);
-  }, [menuOpen]);
-
-  const history = (es ? experienceEs : experience);
-  return <div className="portfolio-v2" id="top">
-    <header className="p2-header">
-      <a href="#top" className="p2-monogram" aria-label="Ulises Frías — Home">UF<span className="p2-monogram-point">.</span></a>
-      <nav id="portfolio-pill-navigation" className={'p2-navigation' + (menuOpen ? ' is-open' : '')} aria-label={es ? 'Navegación principal' : 'Main navigation'}>
-        {sections.map(section => (
-          <a
-            href={'#' + section.id}
-            key={section.id}
-            className={'p2-nav-pill' + (activeSection === section.id ? ' is-active' : '')}
-            aria-current={activeSection === section.id ? 'location' : undefined}
-            onClick={() => { setActiveSection(section.id); setMenuOpen(false); }}
-          >
-            {section.label}
-          </a>
-        ))}
-      </nav>
-      <div className="p2-header-actions">
-        <div className="p2-language"><button type="button" className={es ? '' : 'active'} onClick={() => setLanguage('en')} aria-pressed={!es}>EN</button><span>/</span><button type="button" className={es ? 'active' : ''} onClick={() => setLanguage('es')} aria-pressed={es}>ES</button></div>
-        <Link to="/resume" className="p2-resume-button">{t.cv} <ArrowUpRight size={16}/></Link>
-        <button type="button" className="p2-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (es ? 'Cerrar menú' : 'Close menu') : (es ? 'Abrir menú' : 'Open menu')} aria-expanded={menuOpen} aria-controls="portfolio-pill-navigation">{menuOpen ? <X size={23}/> : <Menu size={23}/>}</button>
-      </div>
+  const t = (c: Copy) => c[es ? 1 : 0];
+  const [menu,setMenu] = useState(false);
+  const [filter,setFilter] = useState<Category>('all');
+  const [expanded,setExpanded] = useState<string[]>([]);
+  const links = [['work',es?'Proyectos':'Work'],['notes',es?'Notas':'Notes'],['about',es?'Acerca de':'About'],['contact',es?'Contacto':'Contact']];
+  const filters: [Category,string][] = [['all',es?'Todos':'All'],['creative',es?'Creatividad':'Creative'],['product',es?'Producto':'Product'],['ai','AI']];
+  const showProject = (id:string) => {
+    setFilter('all'); setExpanded(prev=>prev.includes(id)?prev:[...prev,id]);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})));
+  };
+  const history = es ? experienceEs : experience;
+  return <div className="editorial-site" id="top">
+    <header className="ed-header">
+      <a href="#top" className="ed-brand">Ulises Frías<span>.</span></a>
+      <button type="button" className="ed-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-controls="ed-nav" aria-label={es?'Menú':'Menu'}>{menu?<X size={21}/>:<Menu size={21}/>}</button>
+      <nav id="ed-nav" className={menu?'is-open':''} aria-label={es?'Navegación principal':'Main navigation'}>{links.map(([id,label])=><a key={id} href={'#'+id} onClick={()=>setMenu(false)}>{label}</a>)}<Link to="/resume" onClick={()=>setMenu(false)}>{es?'CV':'Résumé'} <ArrowUpRight size={13}/></Link></nav>
+      <div className="ed-language" aria-label={es?'Idioma':'Language'}><button type="button" aria-pressed={!es} onClick={()=>setLanguage('en')}>EN</button><span>/</span><button type="button" aria-pressed={es} onClick={()=>setLanguage('es')}>ES</button></div>
     </header>
-
-    <main>
-      <section className="p2-hero" aria-labelledby="p2-hero-heading">
-        <div className="p2-hero-content">
-          <div className="p2-hero-eyebrow"><span className="p2-live-dot"/> {t.eyebrow}</div>
-          <h1 id="p2-hero-heading">{t.leadFirst}<br/>{t.leadSecond}<br/><em>{t.leadThird}</em></h1>
-          <p className="p2-hero-description">{t.heroBody}</p>
-          <div className="p2-hero-actions">
-            <a className="p2-cta-primary" href="#work">{t.heroButton}<ArrowUpRight size={19}/></a>
-            <Link className="p2-cta-secondary" to="/resume">{t.heroSecondary}<Download size={16}/></Link>
-          </div>
-          <div className="p2-hero-availability"><span className="p2-live-dot"/>{t.availability}<span className="p2-availability-arrow">↗</span></div>
-        </div>
-        <div className="p2-hero-image">
-          <div className="p2-photo-top"><span>U / F — 2026</span><span>01 / 04</span></div>
-          <div className="p2-hero-sculpture" aria-label={es ? 'Composición gráfica abstracta sobre sistemas de IA' : 'Abstract visual composition about AI systems'}>
-            <div className="p2-sculpture-glow"/>
-            <div className="p2-sculpture-ring p2-sculpture-ring-a"/>
-            <div className="p2-sculpture-ring p2-sculpture-ring-b"/>
-            <div className="p2-sculpture-core"><span>UF<span className="p2-sculpture-dot">.</span></span></div>
-            <div className="p2-sculpture-pill p2-sculpture-pill-a">HUMAN / INTENT</div>
-            <div className="p2-sculpture-pill p2-sculpture-pill-b">SYSTEM / ACTION ↗</div>
-            <div className="p2-sculpture-index">001<br/>/OS</div>
-          </div>
-          <div className="p2-photo-bottom"><span>ULISES FRÍAS</span><span>{t.portrait}</span></div>
-        </div>
-        <div className="p2-hero-bottom"><span>{t.heroSide}</span><a href="#work"><ArrowDown size={17}/> SCROLL TO EXPLORE</a></div>
+    <main className="ed-main">
+      <section className="ed-hero" aria-labelledby="hero-title">
+        <div className="ed-kicker"><span className="ed-dot"/> {es?'MÉXICO / EMPRENDEDOR':'MEXICO / ENTREPRENEUR'}</div>
+        <h1 id="hero-title">{es?'Fundador.':'Founder.'}<br/>{es?'Estratega.':'Strategist.'}<br/><em>{es?'Constructor.':'Builder.'}</em></h1>
+        <p className="ed-intro">{es?'Construyo en la intersección de la inteligencia artificial, los negocios y la creatividad. Emprendedor desde los 15 años y cofundador de EVO Studios.':'I build at the intersection of artificial intelligence, business and creativity. Entrepreneur since 15 and co-founder of EVO Studios.'}</p>
+        <div className="ed-hero-links"><a href="#work" className="ed-primary">{es?'Explorar proyectos':'Explore my work'} <ArrowDown size={17}/></a><Link to="/resume" className="ed-secondary">{es?'Ver CV':'View résumé'} <ArrowUpRight size={17}/></Link></div>
       </section>
-
-      <section className="p2-numbers" aria-label={es ? 'Resultados relevantes' : 'Relevant evidence'}>
-        <div><span className="p2-number">33<span className="p2-number-star">✳</span></span><p>{t.signalOne}</p></div>
-        <div><span className="p2-number">40<span className="p2-number-star">✳</span></span><p>{t.signalTwo}</p></div>
-        <div><span className="p2-number">2017<span className="p2-number-star">↗</span></span><p>{t.signalThree}</p></div>
+      <section className="ed-film" aria-labelledby="film-title">
+        <div className="ed-film-meta"><span className="ed-kicker">{es?'PELÍCULA PERSONAL':'PERSONAL FILM'}</span><h2 id="film-title">Always Building<span>.</span></h2><p>{es?'Una breve historia sobre construir empresas, crear y trabajar con IA.':'A short story about building businesses, creating and working with AI.'}</p></div>
+        {film.src ? <video controls preload="metadata" playsInline poster={film.poster} src={film.src}>{film.captions&&<track kind="captions" src={film.captions} srcLang="en" label="English"/>}{es?'Tu navegador no admite video.':'Your browser does not support video.'}</video> : <div className="ed-film-pending"><span>{es?'EN PREPARACIÓN':'IN PREPARATION'}</span><span>{es?'El cortometraje se publicará aquí cuando esté terminado.':'The short film will be added here when it is finished.'}</span></div>}
       </section>
-
-      <section id="work" className="p2-work p2-container" aria-labelledby="p2-work-title">
-        <div className="p2-section-intro">
-          <div className="p2-kicker"><span className="p2-kicker-square"/> {t.workEyebrow}</div>
-          <div><h2 id="p2-work-title">{t.workTitleA}<br/><em>{t.workTitleB}</em></h2><p>{t.workIntro}</p></div>
-        </div>
-
-        <div role="group" aria-label={es ? 'Filtrar proyectos' : 'Filter selected work'} style={{display:'flex',flexWrap:'wrap',gap:8,marginBottom:24}}>{(['all','ai','product','creative'] as const).map((filter,i) => <button key={filter} type="button" aria-pressed={workFilter === filter} onClick={() => setWorkFilter(filter)} style={{cursor:'pointer',padding:'9px 16px',border:'1px solid #4F7CFF',borderRadius:99,background:workFilter === filter ? '#121820' : 'transparent',color:workFilter === filter ? '#fff' : '#121820',font: 'inherit'}}>{filters[i]}</button>)}</div>
-        <article className="p2-crobi-card" id="crobi" style={{display:visible('ai','product') ? undefined : 'none'}}>
-          <div className="p2-crobi-art">
-            <div className="p2-art-noise"/>
-            <div className="p2-concept-label">{t.concept}</div>
-            <div className="p2-dashboard" role="img" aria-label={es ? 'Ilustración conceptual de arquitectura de agentes' : 'Conceptual agent architecture illustration'}>
-              <div className="p2-dashboard-top"><span className="p2-dash-brand"><span className="p2-brand-symbol">✳</span> AGENT <span className="p2-dash-os">LAB</span></span><span className="p2-dash-top-status"><span/> DESIGN CONCEPT</span><span className="p2-dash-avatar">UF</span></div>
-              <div className="p2-dashboard-body">
-                <div className="p2-dashboard-side">
-                  <div className="p2-side-row active"><span>▦</span>{t.mockOverview}</div>
-                  <div className="p2-side-row"><span>⤷</span>{t.mockWorkflows}</div>
-                  <div className="p2-side-row"><span>◈</span>{t.mockPermissions}</div>
-                  <div className="p2-side-row"><span>◷</span>{t.mockMemory}</div>
-                  <div className="p2-side-foot">WORKSPACE<br/><strong>Personal / R&D</strong></div>
-                </div>
-                <div className="p2-dashboard-main">
-                  <div className="p2-dash-heading"><span><small>WORKSPACE  /  OVERVIEW</small><strong>{t.systemTitle}</strong></span><span className="p2-dash-pill">{t.systemSubtitle}</span></div>
-                  <div className="p2-dash-metrics">
-                    <div><small>{t.mockTasks}</small><strong>—</strong><span>↗ WORKFLOW</span></div>
-                    <div><small>{t.mockActive}</small><strong>—</strong><span>● MONITORED</span></div>
-                  </div>
-                  <div className="p2-dash-approval"><div className="p2-approval-icon"><ShieldCheck size={22}/></div><div><small>PERMISSION GATE</small><strong>{t.mockApproval}</strong><span>Outbound tool execution</span></div><b>{t.mockAllow} ↗</b></div>
-                  <div className="p2-dash-pipeline"><small>{t.mockPipeline}</small><div><span><Check size={11}/>{t.mockInput}</span><i/><span><Check size={11}/>{t.mockPlan}</span><i/><span className="is-gated">● {t.mockGate}</span><i/><span>{t.mockExecution}</span></div></div>
-                </div>
-              </div>
-            </div>
-            <div className="p2-art-floating"><span className="p2-floating-icon">◈</span><span>PERMISSION LAYER<strong>Human in control</strong></span></div>
-          </div>
-          <div className="p2-crobi-details">
-            <div className="p2-card-index"><span>01 — FEATURED CASE</span><span>2026</span></div>
-            <div className="p2-category">{t.crobiCategory}</div>
-            <h3>{t.crobiTitle}<span className="p2-title-asterisk">✳</span></h3>
-            <p>{t.crobiDescription}</p>
-            <div className="p2-tags"><span>PYTHON</span><span>FASTAPI</span><span>MCP</span><span>AGENT CONTROL</span></div>
-            <div className="p2-card-footer"><span>{t.crobiFoot}</span><ArrowLink href={'mailto:' + profile.email + '?subject=Agent%20systems%20technical%20walkthrough'}>{t.crobiLink}</ArrowLink></div>
-          </div>
-        </article>
-
-        <div className="p2-secondary-grid">
-          <article className="p2-secondary-card p2-bosur-card" style={{display:visible('ai','product') ? undefined : 'none'}}>
-            <div className="p2-secondary-art p2-bosur-art">
-              <div className="p2-concept-label">{t.concept}</div>
-              <div className="p2-tablet">
-                <div className="p2-tablet-top"><span className="p2-tablet-icon">B.</span><span>{t.opsTitle}</span><span>···</span></div>
-                <div className="p2-tablet-body">
-                  <small>{t.opsSubtitle}</small><div className="p2-tablet-head"><strong>Overview</strong><span>CONCEPT</span></div>
-                  <div className="p2-tablet-metrics"><div><strong>33</strong><span>{t.opsForms}</span></div><div><strong>~8</strong><span>{t.opsModules}</span></div><div><strong>18–20</strong><span>{t.opsWorkflow}</span></div></div>
-                  <div className="p2-tablet-list"><div><span>☑</span>{t.opsAudit}<i>↗</i></div><div><span>◷</span>{t.opsTemp}<i>↗</i></div><div><span>◈</span>{t.opsAlerts}<i>↗</i></div></div>
-                </div>
-              </div>
-              <div className="p2-bosur-stamp">33<span>→</span>08</div>
-            </div>
-            <div className="p2-secondary-content"><div className="p2-card-index"><span>02 — OPERATIONS</span><span>2026</span></div><div className="p2-category">{t.bosurCategory}</div><h3>{t.bosurTitle}</h3><p>{t.bosurDescription}</p><div className="p2-secondary-foot">{t.bosurFoot}</div></div>
-          </article>
-          <article className="p2-secondary-card p2-evo-card" style={{display:visible('ai','creative') ? undefined : 'none'}}>
-            <div className="p2-secondary-art p2-evo-art">
-              <div className="p2-evo-top"><span>STUDIO  /  AI WORKFLOWS</span><span>02 / 04</span></div>
-              <div className="p2-evo-orbit p2-evo-orbit-one"/><div className="p2-evo-orbit p2-evo-orbit-two"/>
-              <div className="p2-evo-display"><span>IDEA → SYSTEM → DELIVERY</span><strong>MAKE<br/><em>IT</em><br/>REAL<span>®</span></strong></div>
-              <div className="p2-evo-bottom">EVO STUDIOS × BIG MEDIA <span>EST. 2017</span></div>
-            </div>
-            <div className="p2-secondary-content"><div className="p2-card-index"><span>03 — CREATIVE TECH</span><span>2017—NOW</span></div><div className="p2-category">{t.evoCategory}</div><h3>{t.evoTitle}</h3><p>{t.evoDescription}</p><div className="p2-secondary-foot">{t.evoFoot}</div></div>
-          </article>
-          <article className="p2-secondary-card" style={{display:visible('ai','product') ? undefined : 'none'}}>
-            <div className="p2-secondary-content"><div className="p2-card-index"><span>04 — AI PRODUCT</span><span>2026</span></div><div className="p2-category">{es ? 'PRODUCTO / PILOTO PRIVADO' : 'PRODUCT / PRIVATE PILOT'}</div><h3>{es ? 'Asistente de marketing con IA' : 'AI marketing assistant'}</h3><p>{es ? 'Definición de producto y desarrollo de un asistente de marketing basado en agentes para pymes, desde investigación y onboarding de marca hasta flujos de contenido y estrategia.' : 'Product definition and development of an agent-based marketing assistant for small businesses, from research and brand onboarding to content and strategy workflows.'}</p><div className="p2-secondary-foot">{es ? 'Piloto privado · sin adopción comercial confirmada' : 'Private pilot · no confirmed commercial adoption'}</div></div>
-          </article>
-          <article className="p2-secondary-card" style={{display:visible('ai','creative') ? undefined : 'none'}}>
-            <div className="p2-secondary-content"><div className="p2-card-index"><span>05 — AI ENABLEMENT</span><span>2026</span></div><div className="p2-category">{es ? 'EDUCACIÓN / ADOPCIÓN' : 'EDUCATION / ADOPTION'}</div><h3>EVO AI Campus</h3><p>{es ? 'Cinematic AI reunió a 40 dueños de negocio en un taller presencial pagado sobre flujos prácticos de IA generativa.' : 'Cinematic AI brought 40 business owners together for a paid live workshop on practical generative AI workflows.'}</p><div className="p2-secondary-foot">{es ? '40 asistentes · capacitación aplicada' : '40 attendees · applied AI enablement'}</div></div>
-          </article>
-        </div>
+      <section id="work" className="ed-section" aria-labelledby="work-title">
+        <div className="ed-section-heading"><div><span className="ed-kicker">01 / {es?'PORTAFOLIO':'PORTFOLIO'}</span><h2 id="work-title">{es?'Proyectos seleccionados':'Selected work'}<span>.</span></h2></div><div className="ed-filters" role="group" aria-label={es?'Filtrar proyectos':'Filter work'}>{filters.map(([key,label])=><button key={key} type="button" onClick={()=>setFilter(key)} aria-pressed={filter===key}>{label}</button>)}</div></div>
+        <div className="ed-projects">{projects.filter(p=>filter==='all'||p.tags.includes(filter)).map((p)=><article key={p.id} id={p.id} className="ed-project">
+          <div className="ed-project-top"><span className="ed-kicker">{t(p.label)}</span><span className="ed-year">{p.year}</span></div>
+          <h3>{t(p.name)}</h3><p>{t(p.summary)}</p><div className="ed-evidence">{t(p.metric)}</div><span className="ed-status">{t(p.status)}</span>
+          <details open={expanded.includes(p.id)} onToggle={e=>{const open=e.currentTarget.open;setExpanded(prev=>open?(prev.includes(p.id)?prev:[...prev,p.id]):prev.filter(id=>id!==p.id));}}>
+            <summary>{es?'Ver caso de estudio':'Read case study'} <ArrowUpRight size={15}/></summary>
+            <dl><dt>{es?'Mi rol':'My role'}</dt><dd>{t(p.role)}</dd><dt>{es?'Decisiones':'Decisions'}</dt><dd>{t(p.decisions)}</dd><dt>{es?'Evidencia':'Evidence'}</dt><dd>{t(p.evidence)}</dd></dl>
+          </details>
+        </article>)}</div>
       </section>
-
-      <section id="approach" className="p2-approach" aria-labelledby="p2-approach-title">
-        <div className="p2-approach-inner p2-container">
-          <div className="p2-approach-heading"><div className="p2-kicker light"><span className="p2-kicker-square"/> {t.methodEyebrow}</div><h2 id="p2-approach-title">{t.methodTitleA}<br/><em>{t.methodTitleB}</em></h2><p>{t.methodIntro}</p></div>
-          <div className="p2-steps"><div><span className="p2-step-number">01</span><h3>{t.methodOne}</h3><p>{t.methodOneBody}</p><ArrowUpRight size={20}/></div><div><span className="p2-step-number">02</span><h3>{t.methodTwo}</h3><p>{t.methodTwoBody}</p><ArrowUpRight size={20}/></div><div><span className="p2-step-number">03</span><h3>{t.methodThree}</h3><p>{t.methodThreeBody}</p><ArrowUpRight size={20}/></div></div>
-        </div>
+      <section id="notes" className="ed-section" aria-labelledby="notes-title">
+        <div className="ed-section-heading"><div><span className="ed-kicker">02 / {es?'APRENDIZAJES':'FIELD NOTES'}</span><h2 id="notes-title">{es?'Notas y experimentos':'Notes & experiments'}<span>.</span></h2></div></div>
+        <div className="ed-notes">{notes.map((n,i)=><article key={n.target}><span className="ed-kicker">0{i+1} / {t(n.topic)}</span><h3>{t(n.title)}</h3><p>{t(n.body)}</p><button className="ed-textlink" type="button" onClick={()=>showProject(n.target)}>{es?'Proyecto relacionado':'Related project'} <ArrowUpRight size={14}/></button></article>)}</div>
       </section>
-
-      <section id="experience" className="p2-experience p2-container" aria-labelledby="p2-experience-title">
-        <div className="p2-section-intro"><div className="p2-kicker"><span className="p2-kicker-square"/> {t.expEyebrow}</div><div><h2 id="p2-experience-title">{t.expTitle}</h2><p>{t.expIntro}</p></div></div>
-        <div className="p2-timeline">{history.map((item, idx)=><div className="p2-timeline-row" key={item.company}><span>0{idx+1}</span><div><h3>{item.company}</h3><p>{item.role}</p></div><p>{item.description}</p><small>{item.year}</small></div>)}</div>
-        <div className="p2-toolkit"><span>{t.skillsEyebrow}</span><div>{t.skills.map(skill=><span key={skill}>{skill}</span>)}</div></div>
+      <section id="about" className="ed-section ed-about" aria-labelledby="about-title">
+        <div className="ed-section-heading"><div><span className="ed-kicker">03 / {es?'TRAYECTORIA':'BACKGROUND'}</span><h2 id="about-title">{es?'Acerca de mí':'About me'}<span>.</span></h2></div></div>
+        <p className="ed-about-lead">{es?'Mi trayectoria empezó en la producción creativa y el emprendimiento. Hoy conecto las necesidades de clientes y negocios con la estrategia, el desarrollo de productos y la IA aplicada.':'My background started in creative production and entrepreneurship. Today I connect customer and business needs with strategy, product development and applied AI.'}</p>
+        <div id="experience" className="ed-history">{history.map((item,i)=><article key={i}><span className="ed-year">{item.year}</span><div><h3>{item.company}</h3><p>{item.role}</p><p>{item.description}</p></div></article>)}</div>
+        <Link className="ed-secondary" to="/resume">{es?'Experiencia completa y CV':'Full experience and résumé'} <Download size={16}/></Link>
       </section>
-
-      <section className="p2-contact" id="contact">
-        <div className="p2-container"><div className="p2-kicker light"><span className="p2-kicker-square"/> {t.contactEyebrow}</div><h2>{t.contactTitleA}<br/><em>{t.contactTitleB}</em></h2><div className="p2-contact-bottom"><p>{t.contactText}</p><a href={'mailto:'+profile.email} className="p2-contact-button">{t.emailButton}<ArrowUpRight size={26}/></a></div><div className="p2-contact-links"><a href={profile.github} target="_blank" rel="noreferrer"><Code2 size={16}/>{t.contactGithub}<ArrowUpRight size={14}/></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><BriefcaseBusiness size={16}/>LinkedIn<ArrowUpRight size={14}/></a><Link to="/resume"><Download size={16}/>{t.cv}<ArrowUpRight size={14}/></Link></div></div>
-      </section>
+      <section className="ed-section ed-contact" id="contact" aria-labelledby="contact-title"><span className="ed-kicker">04 / {es?'CONTACTO':'CONTACT'}</span><h2 id="contact-title">{es?'Hablemos':'Let’s talk'}<span>.</span></h2><p>{es?'Abierto a conversar sobre productos, negocios, creatividad e IA.':'Open to conversations about products, business, creativity and AI.'}</p><div className="ed-contact-links"><a href={'mailto:'+profile.email}>{profile.email} <ArrowUpRight size={16}/></a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16}/></a><a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a></div></section>
     </main>
-
-    <footer className="p2-footer"><a href="#top" className="p2-footer-brand">ULISES FRÍAS<span>✳</span></a><span>{t.footLocation}</span><a href="#top">{t.footTop} <ArrowRight size={15}/></a><span>© 2026</span></footer>
+    <footer className="ed-footer"><span>© 2026 Ulises Frías</span><a href="#top">{es?'Volver arriba':'Back to top'} ↑</a></footer>
   </div>;
 }
