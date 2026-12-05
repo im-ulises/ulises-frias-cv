@@ -5,7 +5,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/ulises-fr%C3%ADas-8a7790172/',
   portfolio: 'https://ulisesfrias.com',
   evoAiCampus: 'https://evo-ai-campus.pages.dev/',
-  location: 'Mexico · English / Spanish',
+  location: 'English / Spanish',
   status: 'Open to global roles in AI product, enterprise deployment, brand strategy and growth',
 };
 
