@@ -262,34 +262,43 @@
 .ed-about-grid+.ed-history{margin-top:48px}
 @media(max-width:760px){.ed-about-grid{grid-template-columns:1fr;gap:28px}.ed-about-copy h2{margin-bottom:18px}}
 
-/* A single quiet ambient gradient, behind the page content. */
+/* Quiet editorial background with rounded cards. */
 .editorial-site{
   position:relative;
   isolation:isolate;
   background:var(--ed-bg);
   --ed-card-radius:24px;
 }
-.editorial-site::before{
-  content:"";
-  position:fixed;
-  z-index:-1;
-  pointer-events:none;
-  top:0;left:0;
-  width:45vw;height:45vh;
-  border-radius:50%;
-  background:
-    radial-gradient(ellipse at 31% 35%,rgba(166,187,151,.32),transparent 66%),
-    radial-gradient(ellipse at 67% 64%,rgba(213,181,151,.28),transparent 65%),
-    radial-gradient(ellipse at 64% 27%,rgba(191,198,222,.32),transparent 64%);
-  filter:blur(36px);
-  transform:translate3d(4vw,8vh,0);
-  animation:ed-ambient-drift 34s ease-in-out infinite;
+/* Organic light field, clipped to the hero only. Two soft lobes breathe at different speeds. */
+.editorial-site .ed-hero{isolation:isolate;overflow:hidden}
+.editorial-site .ed-hero::before,.editorial-site .ed-hero::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:62%;height:78%;left:19%;top:10%;
+  transform-origin:50% 50%;
+  filter:blur(42px);
+  will-change:transform,border-radius,opacity;
 }
-@keyframes ed-ambient-drift{
-  0%,100%{transform:translate3d(4vw,8vh,0)}
-  25%{transform:translate3d(51vw,4vh,0)}
-  50%{transform:translate3d(48vw,51vh,0)}
-  75%{transform:translate3d(7vw,47vh,0)}
+.editorial-site .ed-hero::before{
+  background:radial-gradient(ellipse at 38% 39%,rgba(166,187,151,.29),transparent 68%),radial-gradient(ellipse at 71% 65%,rgba(213,181,151,.24),transparent 69%);
+  border-radius:55% 45% 61% 39% / 41% 58% 42% 59%;
+  animation:ed-hero-bloom 26s cubic-bezier(.45,0,.55,1) infinite alternate;
+}
+.editorial-site .ed-hero::after{
+  width:53%;height:66%;left:27%;top:18%;
+  background:radial-gradient(ellipse at 60% 40%,rgba(191,198,222,.28),transparent 70%),radial-gradient(ellipse at 30% 69%,rgba(213,181,151,.15),transparent 65%);
+  border-radius:43% 57% 38% 62% / 62% 40% 60% 38%;
+  animation:ed-hero-current 33s cubic-bezier(.45,0,.55,1) infinite alternate;
+}
+@keyframes ed-hero-bloom{
+  0%{transform:translate(-9%,-5%) rotate(-12deg) scale(.84,1.08);border-radius:55% 45% 61% 39% / 41% 58% 42% 59%;opacity:.8}
+  36%{transform:translate(4%,5%) rotate(19deg) scale(1.11,.79);border-radius:38% 62% 47% 53% / 64% 42% 58% 36%;opacity:.95}
+  72%{transform:translate(-2%,-2%) rotate(7deg) scale(.93,1.13);border-radius:66% 34% 60% 40% / 39% 64% 36% 61%;opacity:.72}
+  100%{transform:translate(8%,-4%) rotate(-17deg) scale(1.02,.91);border-radius:48% 52% 35% 65% / 54% 33% 67% 46%;opacity:.9}
+}
+@keyframes ed-hero-current{
+  0%{transform:translate(11%,4%) rotate(14deg) scale(1.09,.87);border-radius:43% 57% 38% 62% / 62% 40% 60% 38%;opacity:.78}
+  43%{transform:translate(-10%,-7%) rotate(-22deg) scale(.8,1.16);border-radius:64% 36% 57% 43% / 40% 63% 37% 60%;opacity:.95}
+  100%{transform:translate(3%,7%) rotate(9deg) scale(1.13,.9);border-radius:34% 66% 48% 52% / 56% 37% 63% 44%;opacity:.7}
 }
 .editorial-site :is(.ed-area-card,.ed-project,.ed-notes article,.ed-history article,.ed-work-index a,.ed-film,.ed-about-film-placeholder){
   border-radius:var(--ed-card-radius);
@@ -306,8 +315,8 @@
 .editorial-site :is(.ed-about-film video,.ed-film video){border-radius:var(--ed-card-radius)}
 @media(max-width:760px){
  .editorial-site{--ed-card-radius:20px}
- .editorial-site::before{filter:blur(24px)}
+ .editorial-site .ed-hero::before,.editorial-site .ed-hero::after{filter:blur(25px);width:84%;left:8%}
  .editorial-site :is(.ed-notes article,.ed-history article){padding:20px}
 }
-@media(prefers-reduced-motion:reduce){.editorial-site::before{animation:none}}
-@media print{.editorial-site::before{display:none}}
+@media(prefers-reduced-motion:reduce){.editorial-site .ed-hero::before,.editorial-site .ed-hero::after{animation:none}}
+@media print{.editorial-site .ed-hero::before,.editorial-site .ed-hero::after{display:none}}
