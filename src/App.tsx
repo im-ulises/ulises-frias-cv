@@ -352,25 +352,56 @@ function Home() {
 }
 
 function Resume() {
+  const location = useLocation();
+  const track = location.pathname.split('/')[2] || 'general';
   const { language } = useLanguage();
   const es = language === 'es';
   const displayedSignals = es ? signalsEs : signals;
   const displayedExperience = es ? experienceEs : experience;
   const displayedSkills = es ? skillsEs : skills;
-  const primaryWork = displayedSignals.slice(0, 3);
-  const currentExperience = displayedExperience.slice(0, 3);
-  const earlierExperience = displayedExperience.slice(3);
+  const focus = track === 'creative' ? [3,1,4] : track === 'product' ? [2,0,3] : [0,1,2];
+  const primaryWork = focus.map(i => displayedSignals[i]);
+  const titles: Record<string, [string,string]> = {
+    general: ['Founder · AI Product · Creative Strategy','Fundador · Producto IA · Estrategia creativa'],
+    creative: ['Brand & Creative Strategy','Estrategia de marca y creatividad'],
+    deployment: ['AI Deployment & Enterprise Solutions','Implementación de IA y soluciones empresariales'],
+    product: ['Product & Growth','Producto y crecimiento'],
+  };
+  const title = (titles[track] || titles.general)[es ? 1 : 0];
+  const summaries: Record<string, [string,string]> = {
+    creative: ['EVO Studios co-founder with experience in brand strategy, client-facing advertising, creative production and applied AI. From client briefs and commercial scoping to creative direction and delivery.','Cofundador de EVO Studios con experiencia en estrategia de marca, publicidad, producción creativa e IA aplicada. Desde briefs y alcance comercial hasta dirección creativa y entrega.'],
+    deployment: ['Founder with customer-facing experience in enterprise software discovery, workflow mapping, solution design and AI-assisted implementation. Coordinates delivery, technical prototypes and user enablement.','Fundador con experiencia en discovery empresarial, mapeo de procesos, diseño de soluciones e implementación asistida por IA. Coordina entregas, prototipos técnicos y capacitación.'],
+    product: ['Founder with experience in product discovery, commercial scoping, creative strategy and AI product development. Translates customer problems into scoped products and coordinates execution.','Fundador con experiencia en discovery de producto, alcance comercial, estrategia creativa y desarrollo de productos con IA. Convierte necesidades de clientes en productos y coordina su ejecución.'],
+    general: ['EVO Studios co-founder combining creative strategy, enterprise sales, product development and applied AI.','Cofundador de EVO Studios: estrategia creativa, venta empresarial, desarrollo de producto e IA aplicada.'],
+  };
+  const summary = (summaries[track] || summaries.general)[es ? 1 : 0];
+  const order = track === 'creative' ? [1,0,3,4,2] : track === 'product' ? [1,2,4,0,3] : [0,1,2,3,4];
+  const orderedExperience = order.map(i => displayedExperience[i]);
+  const currentExperience = orderedExperience.slice(0, 3);
+  const earlierExperience = orderedExperience.slice(3);
+  const downloadATS = () => {
+    const sections = ['Ulises Frías', title, profile.email, profile.portfolio, profile.linkedin, profile.github, summary,
+      es ? 'TRABAJO SELECCIONADO' : 'SELECTED WORK',
+      ...primaryWork.flatMap(item => [item.name + ' — ' + item.title, item.body, ...item.proof.map(p => '- ' + p)]),
+      es ? 'EXPERIENCIA' : 'EXPERIENCE',
+      ...orderedExperience.flatMap(item => [item.company + ' | ' + item.role + ' | ' + item.year, item.description, ...item.bullets.map(b => '- ' + b)]),
+      es ? 'CAPACIDADES' : 'SKILLS',
+      ...Object.entries(displayedSkills).map(([group, items]) => group + ': ' + items.join(', '))];
+    const url = URL.createObjectURL(new Blob([sections.join('\n\n')], {type:'text/plain;charset=utf-8'}));
+    const a = document.createElement('a'); a.href = url; a.download = 'ulises-frias-' + track + '-' + language + '.txt'; a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
   return <>
     <Header/>
     <main className="resume-page">
       <div className="resume-actions">
         <Link to="/">← {es ? 'Volver al sitio' : 'Back to site'}</Link>
-        <div className="resume-downloads"><a href="/ulises-frias-cv-ats.txt" download>{es ? 'Descargar texto ATS' : 'Download ATS text'}</a><button onClick={() => window.print()} title={es ? 'Abrir el diálogo de impresión para guardar como PDF' : 'Open the print dialog to save as PDF'}><Download size={14}/> {es ? 'Imprimir / Guardar PDF' : 'Print / Save PDF'}</button></div>
+        <div className="resume-downloads"><button type="button" onClick={downloadATS}>{es ? 'Descargar texto ATS' : 'Download ATS text'}</button><button onClick={() => window.print()} title={es ? 'Abrir el diálogo de impresión para guardar como PDF' : 'Open the print dialog to save as PDF'}><Download size={14}/> {es ? 'Imprimir / Guardar PDF' : 'Print / Save PDF'}</button></div>
       </div>
       <section className="resume-header">
         <div>
-          <p className="eyebrow">{es ? 'FUNDADOR · PRODUCTO IA · ESTRATEGIA CREATIVA' : 'FOUNDER · AI PRODUCT · CREATIVE STRATEGY'}</p>
+          <p className="eyebrow">{title}</p>
           <h1>Ulises Frías</h1>
           <p className="resume-position">{es ? 'Constructor · Operador · Frente al cliente' : 'Builder · Operator · Customer-facing'}</p>
         </div>
@@ -385,7 +416,7 @@ function Resume() {
       <div className="resume-rule"/>
       <section className="resume-summary">
         <h2>{es ? 'Perfil' : 'Profile'}</h2>
-        <p>{es ? 'Cofundador de EVO Studios con experiencia en estrategia creativa, venta empresarial, entrega a clientes e IA aplicada. Trabajo desde discovery y alcance comercial hasta producto, implementación y ejecución multidisciplinaria.' : 'EVO Studios co-founder with experience in creative strategy, enterprise sales, client delivery and applied AI. I work from discovery and commercial scoping through product design, implementation and cross-functional execution.'}</p>
+        <p>{summary}</p>
       </section>
       <div className="resume-columns">
         <section className="resume-selected">
@@ -466,18 +497,18 @@ export default function App() {
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    const onResume = location.pathname === '/resume';
+    const onResume = /^\/resume(?:\/|$)/.test(location.pathname);
     const title = onResume
-      ? `Ulises Frías — ${language === 'es' ? 'CV · AI Deployment' : 'Résumé · AI Deployment'}`
-      : 'Ulises Frías — AI Deployment · Agentic Systems · Product';
+      ? `Ulises Frías — ${language === 'es' ? 'CV' : 'Résumé'}`
+      : 'Ulises Frías — Founder · AI Product · Creative Strategy';
     const description = language === 'es'
-      ? 'Constructor de AI deployment y fundador: customer discovery, workflow mapping, arquitectura de soluciones, sistemas agénticos y entrega customer-facing.'
-      : 'AI deployment builder and founder: customer discovery, workflow mapping, solution architecture, agentic systems and customer-facing delivery.';
+      ? 'Fundador: estrategia creativa, producto, venta empresarial e implementación de IA.'
+      : 'Founder: creative strategy, AI product, enterprise sales and customer-facing delivery.';
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   }, [language, location.pathname]);
 
   return <LanguageContext.Provider value={{ language, setLanguage }}>
-    {location.pathname === '/resume' ? <Resume/> : <PortfolioV2 language={language} setLanguage={setLanguage}/>}
+    {/^\/resume(?:\/|$)/.test(location.pathname) ? <Resume/> : <PortfolioV2 language={language} setLanguage={setLanguage}/>}
   </LanguageContext.Provider>;
 }
