@@ -375,7 +375,7 @@ function Resume() {
     general: ['EVO Studios co-founder combining creative strategy, enterprise sales, product development and applied AI.','Cofundador de EVO Studios: estrategia creativa, venta empresarial, desarrollo de producto e IA aplicada.'],
   };
   const summary = (summaries[track] || summaries.general)[es ? 1 : 0];
-  const order = track === 'creative' ? [1,0,3,4,2] : track === 'product' ? [1,2,4,0,3] : [0,1,2,3,4];
+  const order = track === 'creative' ? [1,0,3,2] : track === 'product' ? [1,2,0,3] : [0,1,2,3];
   const orderedExperience = order.map(i => displayedExperience[i]);
   const currentExperience = orderedExperience.slice(0, 3);
   const earlierExperience = orderedExperience.slice(3);
