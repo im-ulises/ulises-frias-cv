@@ -246,3 +246,18 @@
 .ed-hero-links{justify-content:center}
 @media(max-width:960px){.ed-hero{min-height:0;padding:64px 0 52px}.ed-hero h1{font-size:clamp(36px,8.2vw,82px);margin:20px 0 27px}.ed-hero .ed-intro{font-size:16px}}
 @media(max-width:480px){.ed-hero{padding:52px 0 42px}.ed-hero h1{font-size:clamp(28px,8.2vw,39px);letter-spacing:-.055em}.ed-hero h1 em{font-size:1.30em;line-height:1.06;max-width:100%}.ed-hero .ed-intro{font-size:15px}.ed-hero>.ed-kicker{font-size:10px}.ed-hero-bottom{gap:19px}}
+
+/* About: readable biography and dedicated landscape film slot. */
+.ed-about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ed-about-copy h2{margin:0 0 24px}
+.ed-about-copy .ed-about-lead,.ed-about-copy>p{font-size:clamp(15px,1.45vw,18px);line-height:1.65;font-weight:400;color:var(--ed-muted);margin:0 0 16px;max-width:580px}
+.ed-about-copy .ed-secondary{margin-top:8px}
+.ed-about-film{margin:0;min-width:0}
+.ed-about-film video,.ed-about-film-placeholder{width:100%;aspect-ratio:16/9;display:block;border:1px solid var(--ed-line);border-radius:4px;overflow:hidden;background:#e9e7e1}
+.ed-about-film video{background:#000;object-fit:contain}
+.ed-about-film-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--ed-muted);text-align:center;padding:20px}
+.ed-about-film-placeholder span{font-size:11px;letter-spacing:.09em;font-weight:500}
+.ed-about-film-placeholder p{margin:0;font-family:var(--ed-display);font-size:clamp(24px,4vw,42px);line-height:1.1;color:var(--ed-text)}
+.ed-about-film figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--ed-muted)}
+.ed-about-grid+.ed-history{margin-top:48px}
+@media(max-width:760px){.ed-about-grid{grid-template-columns:1fr;gap:28px}.ed-about-copy h2{margin-bottom:18px}}
