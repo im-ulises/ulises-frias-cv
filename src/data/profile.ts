@@ -3,7 +3,7 @@ export const profile = {
   email: 'hello@ulisesfrias.com',
   github: 'https://github.com/im-ulises',
   linkedin: 'https://www.linkedin.com/in/ulises-fr%C3%ADas-8a7790172/',
-  portfolio: 'https://ulises-frias-cv.pages.dev',
+  portfolio: 'https://ulisesfrias.com',
   evoAiCampus: 'https://evo-ai-campus.pages.dev/',
   location: 'Mexico · English / Spanish',
   status: 'Open to global roles in AI product, enterprise deployment, brand strategy and growth',
@@ -20,7 +20,7 @@ export const signals = [
       'Contracted enterprise software project; implementation in progress',
       '33 operational/compliance forms → ~8 modules and ~18–20 workflows',
       'Tablet-first architecture with structured data, audit evidence, alerts, IoT temperature sensing and an agentic layer',
-      'Implementation is not yet claimed',
+      'Implementation is in progress; the AI layer remains planned',
     ],
   },
   {
@@ -85,7 +85,7 @@ export const signalsEs = [
       'Proyecto de software empresarial contratado; implementación en curso',
       '33 formatos operativos/compliance → ~8 módulos y ~18–20 workflows',
       'Arquitectura tablet-first con datos estructurados, evidencia de auditoría, alertas, IoT de temperatura y capa agéntica',
-      'La implementación todavía no se presenta como completada',
+      'Implementación en curso; la capa de IA sigue planeada',
     ],
   },
   {
@@ -166,7 +166,7 @@ export const experience = [
   {
     year: '2026 — Present',
     role: 'AI Systems Builder · Independent R&D',
-    company: 'Crobi OS · Independent R&D',
+    company: 'Independent AI Systems R&D',
     description: 'Building a controlled agent execution system with Python, FastAPI and REST APIs.',
     bullets: [
       'Agent orchestration and worker execution',
@@ -217,7 +217,7 @@ export const experienceEs = [
   {
     year: '2026 — Presente',
     role: 'Constructor de sistemas de IA · I+D independiente',
-    company: 'Crobi OS · I+D independiente',
+    company: 'I+D independiente de sistemas de IA',
     description: 'Construyo un sistema de ejecución controlada para agentes con Python, FastAPI y APIs REST.',
     bullets: [
       'Orquestación de agentes y ejecución de workers',
