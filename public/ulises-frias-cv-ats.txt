@@ -50,9 +50,6 @@ Eco Innovación | Marketing Director | 2022
 - Led rebranding and marketing direction.
 - Introduced practical generative-AI workflows to the team.
 
-ALV | Founder, Product & Creator Operations | 2020–2021
-- Built the platform concept and coordinated creator operations, branding and partnerships.
-
 SKILLS
 AI systems: LLMs, agent orchestration, tool calling, MCP, memory, human-in-the-loop, agent workflows.
 Engineering: Python, FastAPI, REST APIs, integrations, OpenAPI, Git, TypeScript, Next.js.
