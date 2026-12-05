@@ -1,8 +1,8 @@
 ULISES FRÍAS
-AI Deployment | Forward Deployed Engineering | Agentic Systems | Solutions Engineering
+Founder | AI Product | Creative Strategy | Enterprise Solutions
 Mexico | English / Spanish
 Email: hello@ulisesfrias.com
-Portfolio: https://ulises-frias-cv.pages.dev
+Portfolio: https://ulisesfrias.com
 GitHub: https://github.com/im-ulises
 LinkedIn: https://www.linkedin.com/in/ulises-fr%C3%ADas-8a7790172/
 
@@ -10,13 +10,13 @@ PROFESSIONAL SUMMARY
 Customer-facing AI builder and founder translating ambiguous business needs into implementable AI workflows. Experience in discovery, workflow mapping, solution architecture, prototyping and end-to-end delivery. Technical experience with Python, FastAPI, REST APIs, MCP, agent workflows, memory, approvals, permissions and traceable execution. Commercial and creative background working directly with clients and production teams.
 
 SELECTED PROJECTS
-BOSUR — Paid Deployment Discovery (Phase 0)
+BOSUR — Contracted Enterprise Software Implementation
 - Reviewed and functionally classified 33 operational/compliance forms.
 - Structured a proposed scope of approximately 8 modules and 18–20 workflows.
 - Designed a tablet-first solution approach covering structured data, audit evidence, alerts, IoT temperature monitoring and an agentic layer.
-- Scope and architecture completed; software implementation is not claimed as completed.
+- Software implementation in progress; AI layer planned.
 
-Crobi OS — Independent Agentic Systems R&D (2026–Present)
+Independent AI Systems — Independent Agentic Systems R&D (2026–Present)
 - Prototyping agent workflow coordination and worker execution using Python, FastAPI and REST APIs.
 - Integrating tools via APIs and MCP, with memory and explicit human control points.
 - Designing permissions, approvals and execution traceability for controlled agent work.
@@ -42,7 +42,7 @@ EVO Studios | Co-Founder, Client Delivery & Creative Technology | 2017–Present
 - Led customer discovery, commercial conversations, scoping and end-to-end client delivery.
 - Expanded services into AI-powered creative workflows, implementation and education.
 
-Crobi OS | AI Systems Builder, Independent R&D | 2026–Present
+Independent AI Systems | AI Systems Builder, Independent R&D | 2026–Present
 - Build and prototype controlled agent execution systems.
 - Work with agent orchestration, tool calling, memory, permissions, approvals and traces.
 
