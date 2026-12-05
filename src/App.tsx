@@ -14,8 +14,8 @@ function Header() {
   const location = useLocation();
   const onHome = location.pathname === '/';
   const links = onHome
-    ? [['#work', language === 'en' ? 'Work' : 'Trabajo'], ['#crobi', 'Crobi OS'], ['#experience', language === 'en' ? 'Experience' : 'Experiencia']]
-    : [['/', language === 'en' ? 'Home' : 'Inicio'], ['/#work', language === 'en' ? 'Work' : 'Trabajo'], ['/#crobi', 'Crobi OS']];
+    ? [['#work', language === 'en' ? 'Work' : 'Trabajo'], ['#crobi', 'Private AI Systems'], ['#experience', language === 'en' ? 'Experience' : 'Experiencia']]
+    : [['/', language === 'en' ? 'Home' : 'Inicio'], ['/#work', language === 'en' ? 'Work' : 'Trabajo'], ['/#crobi', 'Private AI Systems']];
 
   return <>
     <style>{`
@@ -140,18 +140,18 @@ function Home() {
     <Header />
     <main>
       <section className="hero section-pad" aria-labelledby="hero-title">
-        <div className="hero-meta"><Eyebrow>{es ? 'IMPLEMENTACIÓN DE IA · SISTEMAS AGÉNTICOS · PRODUCTO' : 'AI DEPLOYMENT · AGENTIC SYSTEMS · PRODUCT'}</Eyebrow><span className="hero-index">01 / 12</span></div>
+        <div className="hero-meta"><Eyebrow>{es ? 'FUNDADOR · PRODUCTO IA · ESTRATEGIA CREATIVA' : 'FOUNDER · AI PRODUCT · CREATIVE STRATEGY'}</Eyebrow><span className="hero-index">01 / 12</span></div>
         <div className="hero-grid">
-          <h1 id="hero-title">{es ? <>Convierto <em>problemas ambiguos de negocio</em> en sistemas de IA implementables.</> : <>I turn <em>ambiguous business problems</em> into implementable AI systems.</>}</h1>
+          <h1 id="hero-title">{es ? <>Convierto <em>problemas de negocio</em> en productos, campañas y soluciones con IA.</> : <>I turn <em>business problems</em> into products, campaigns, and AI-powered solutions.</>}</h1>
           <div className="hero-aside">
             <figure className="hero-portrait"><img src="/ulises-portrait.jpg" alt="Ulises Frías" loading="eager" width="1600" height="900" /><figcaption>{es ? 'ULISES FRÍAS / AI DEPLOYMENT' : 'ULISES FRÍAS / AI DEPLOYMENT'}</figcaption></figure>
-            <p className="hero-kicker">{es ? <>Constructor · Operador<br/>Frente al cliente</> : <>Builder · Operator<br/>Customer-facing</>}</p>
-            <p className="hero-copy">{es ? 'Constructor de AI deployment y fundador trabajando en la intersección entre problemas del cliente, sistemas técnicos y producto.' : 'AI deployment builder and founder working at the intersection of customer problems, technical systems and product.'}</p>
-            <p className="hero-copy">{es ? 'Trabajo directamente con empresas para convertir necesidades operativas ambiguas en workflows implementables: desde discovery y mapeo hasta diseño de solución, prototipado y entrega.' : 'I work directly with businesses to turn ambiguous operational needs into implementable AI workflows — from discovery and workflow mapping through solution design, prototyping and delivery.'}</p>
+            <p className="hero-kicker">{es ? <>Fundador · Estratega<br/>Constructor de producto</> : <>Founder · Strategist<br/>Product builder</>}</p>
+            <p className="hero-copy">{es ? 'Cofundador de EVO Studios. Combino estrategia creativa, venta a empresas, desarrollo de producto e implementación de IA.' : 'EVO Studios co-founder combining creative strategy, enterprise sales, product development and applied AI.'}</p>
+            <p className="hero-copy">{es ? 'De campañas y clientes a software empresarial y agentes: identifico el problema, diseño la solución, coordino su construcción y respondo por la entrega.' : 'From client campaigns to enterprise software and AI agents, I identify the problem, shape the solution, coordinate the build and own delivery.'}</p>
           </div>
         </div>
         <div className="hero-footer">
-          <p>{es ? 'México · Inglés / Español' : profile.location}<br/>{es ? 'Disponible para roles globales de implementación de IA' : profile.status}</p>
+          <p>{es ? 'México · Inglés / Español' : profile.location}<br/>{es ? 'Abierto a roles globales de producto IA, estrategia de marca, deployment y growth' : profile.status}</p>
           <div className="hero-actions">
             <a className="button button-dark" href="#work">{es ? 'Ver trabajo seleccionado' : 'View selected work'} <ArrowDownRight size={16}/></a>
             <Link className="button button-light" to="/resume">{es ? 'Ver / guardar CV' : 'View / save résumé'} <Download size={15}/></Link>
@@ -169,7 +169,7 @@ function Home() {
         <div className="section-heading"><Eyebrow>{es ? 'TRABAJO SELECCIONADO' : 'SELECTED WORK'}</Eyebrow><span className="section-number">02 / 12</span></div>
         <div className="signals-intro">
           <h2 id="signals-title">{es ? <>Diagnosticar.<br/><span>Entregar.</span><br/>Construir.</> : <>Diagnose.<br/><span>Deliver.</span><br/>Build.</>}</h2>
-          <p>{es ? 'La secuencia es intencional: entender la operación, convertir requerimientos reales en entrega, construir sistemas, hacerse cargo del cliente y habilitar a los usuarios.' : 'The sequence is intentional: understand the operation, turn real requirements into delivery, build systems, own the customer, and enable users.'}</p>
+          <p>{es ? 'Mi trayectoria conecta emprendimiento, estrategia creativa, venta consultiva, producto e implementación de IA. Estos casos muestran cómo paso de ideas a entregables.' : 'My work spans entrepreneurship, creative strategy, consultative sales, product and AI deployment. These cases show how I turn ideas into deliverables.'}</p>
         </div>
         <div className="signal-list">
           {displayedSignals.map((signal, index) => <Reveal className="signal" key={signal.name}>
@@ -186,11 +186,11 @@ function Home() {
         <div className="section-heading"><Eyebrow>{es ? 'CASO DESTACADO / 01' : 'FEATURED CASE STUDY / 01'}</Eyebrow><span className="section-number">03 / 12</span></div>
         <div className="case-header">
           <h2 id="bosur-title">BOSUR<span className="dot">.</span></h2>
-          <p>{es ? 'Diagnosticar el negocio antes de decidir qué construir.' : 'Diagnose the business before deciding what to build.'}</p>
+          <p>{es ? 'De descubrir y vender a implementar software empresarial.' : 'From discovery and sales to enterprise software delivery.'}</p>
         </div>
         <div className="case-layout">
           <div className="case-statement">
-            <Eyebrow>{es ? 'FASE 0 PAGADA' : 'PAID PHASE 0'}</Eyebrow>
+            <Eyebrow>{es ? 'IMPLEMENTACIÓN EN CURSO' : 'IMPLEMENTATION IN PROGRESS'}</Eyebrow>
             <p>{es ? 'El trabajo fue convertir una operación industrial basada en formatos, cumplimiento y procesos distribuidos en un alcance técnico coherente para una plataforma futura.' : 'The work was to turn an industrial operation built around forms, compliance and distributed processes into a coherent technical scope for a future platform.'}</p>
             <div className="case-role"><span>{es ? 'ALCANCE' : 'SCOPE'}</span><strong>{es ? 'Discovery con cliente → mapeo de workflows → arquitectura de solución → alcance de implementación' : 'Customer discovery → workflow mapping → solution architecture → implementation scope'}</strong></div>
           </div>
@@ -206,7 +206,7 @@ function Home() {
         <div className="case-bottom">
           <div><Eyebrow>{es ? 'EVIDENCIA' : 'EVIDENCE'}</Eyebrow><p>{es ? '33 formatos operativos y de compliance revisados y clasificados funcionalmente.' : '33 operational and compliance forms reviewed and functionally classified.'}</p></div>
           <div><Eyebrow>{es ? 'SOLUCIÓN PROPUESTA' : 'PROPOSED SOLUTION'}</Eyebrow><p>{es ? 'Arquitectura tablet-first con datos estructurados, evidencia de auditoría, alertas, IoT de temperatura y una capa agéntica.' : 'Tablet-first architecture with structured data, audit evidence, alerts, IoT temperature sensing and an agentic layer.'}</p></div>
-          <div className="case-links"><strong>{es ? 'La implementación todavía no se presenta como completada.' : 'Implementation is not yet claimed.'}</strong></div>
+          <div className="case-links"><strong>{es ? 'Implementación en curso; las funciones de IA siguen planeadas.' : 'Implementation in progress; AI functionality remains planned.'}</strong></div>
         </div>
       </section>
 
@@ -215,7 +215,7 @@ function Home() {
         <div className="crobi-case-grid">
           <div className="crobi-case-intro">
             <span className="crobi-category">{es ? 'SISTEMAS AGÉNTICOS · SEGURIDAD OPERATIVA' : 'AGENTIC SYSTEMS · OPERATIONAL CONTROL'}</span>
-            <h2 id="crobi-title">Crobi <em>OS.</em></h2>
+            <h2 id="crobi-title">AI <em>Systems.</em></h2>
             <p className="crobi-lede">{es ? 'Construyo la infraestructura para que los agentes puedan ejecutar trabajo sin perder el control humano.' : 'Building the infrastructure for agents to do real work without losing human oversight.'}</p>
             <p className="crobi-description">{es ? 'Proyecto privado de I+D: coordinación de workflows, llamadas a herramientas, memoria, permisos, aprobaciones humanas y trazabilidad. Aquí presento el problema de ingeniería y la arquitectura, no afirmo un despliegue comercial.' : 'Private R&D project: workflow coordination, tool calling, memory, permissions, human approvals and execution tracing. This documents the engineering approach, not a claim of commercial deployment.'}</p>
             <a className="crobi-contact" href={`mailto:${profile.email}?subject=Crobi%20OS%20technical%20walkthrough`}>{es ? 'Solicitar explicación técnica' : 'Request a technical walkthrough'} <ArrowUpRight size={16}/></a>
@@ -339,7 +339,7 @@ function Home() {
       <section id="contact" className="contact section-pad" aria-labelledby="contact-title">
         <div className="contact-top"><Eyebrow>{es ? 'HABLEMOS' : "LET'S TALK"}</Eyebrow><span className="section-number">12 / 12</span></div>
         <h2 id="contact-title">{es ? <>Del problema ambiguo al <em>plan técnico ejecutable.</em></> : <>From ambiguous problem to <em>executable technical plan.</em></>}</h2>
-        <p>{es ? 'Abierto a conversaciones sobre AI Deployment, Deployment Strategy, Enterprise Solutions, Forward Deployed Engineering y sistemas agénticos.' : 'Open to conversations around AI Deployment, Deployment Strategy, Enterprise Solutions, Forward Deployed Engineering and agentic systems.'}</p>
+        <p>{es ? 'Abierto a roles de estrategia de marca, producto, growth, despliegue de IA y soluciones empresariales.' : 'Open to roles in brand strategy, product, growth, AI deployment and enterprise solutions.'}</p>
         <div className="contact-actions">
           <a className="button button-dark" href={`mailto:${profile.email}`}>{es ? 'Escribir a Ulises' : 'Email Ulises'} <Mail size={16}/></a>
           <a className="button button-light" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16}/></a>
@@ -370,7 +370,7 @@ function Resume() {
       </div>
       <section className="resume-header">
         <div>
-          <p className="eyebrow">{es ? 'IMPLEMENTACIÓN DE IA · SISTEMAS AGÉNTICOS · PRODUCTO' : 'AI DEPLOYMENT · AGENTIC SYSTEMS · PRODUCT'}</p>
+          <p className="eyebrow">{es ? 'FUNDADOR · PRODUCTO IA · ESTRATEGIA CREATIVA' : 'FOUNDER · AI PRODUCT · CREATIVE STRATEGY'}</p>
           <h1>Ulises Frías</h1>
           <p className="resume-position">{es ? 'Constructor · Operador · Frente al cliente' : 'Builder · Operator · Customer-facing'}</p>
         </div>
@@ -385,7 +385,7 @@ function Resume() {
       <div className="resume-rule"/>
       <section className="resume-summary">
         <h2>{es ? 'Perfil' : 'Profile'}</h2>
-        <p>{es ? 'Constructor de AI deployment y fundador trabajando entre problemas del cliente, sistemas técnicos y producto. Trabajo directamente con empresas para convertir necesidades operativas ambiguas en workflows implementables, desde discovery y mapeo hasta diseño de solución, prototipado y entrega.' : 'AI deployment builder and founder working at the intersection of customer problems, technical systems and product. I work directly with businesses to turn ambiguous operational needs into implementable AI workflows, from discovery and workflow mapping through solution design, prototyping and delivery.'}</p>
+        <p>{es ? 'Cofundador de EVO Studios con experiencia en estrategia creativa, venta empresarial, entrega a clientes e IA aplicada. Trabajo desde discovery y alcance comercial hasta producto, implementación y ejecución multidisciplinaria.' : 'EVO Studios co-founder with experience in creative strategy, enterprise sales, client delivery and applied AI. I work from discovery and commercial scoping through product design, implementation and cross-functional execution.'}</p>
       </section>
       <div className="resume-columns">
         <section className="resume-selected">
@@ -441,7 +441,7 @@ function Footer() {
     <span>Ulises Frías<span className="dot">.</span></span>
     <span>{language === 'es' ? 'México' : 'Mexico'}</span>
     <div><a href={profile.github}>GitHub</a><a href={profile.linkedin}>LinkedIn</a><a href={`mailto:${profile.email}`}>{language === 'es' ? 'Correo' : 'Email'}</a></div>
-    <span>{language === 'es' ? 'Implementación de IA · Sistemas agénticos · Producto' : 'AI Deployment · Agentic Systems · Product'}</span>
+    <span>{language === 'es' ? 'Implementación de IA · Sistemas agénticos · Producto' : 'Founder · AI Product · Creative Strategy'}</span>
   </footer>;
 }
 
