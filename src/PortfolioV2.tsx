@@ -11,76 +11,76 @@ const translations = {
   en: {
     navWork: 'Work', navApproach: 'Approach', navExperience: 'Experience', navContact: 'Contact',
     availability: 'OPEN TO GLOBAL ROLES', cv: 'Résumé',
-    eyebrow: 'AI DEPLOYMENT  /  ENGINEERING  /  PRODUCT',
-    leadFirst: 'AI that works', leadSecond: 'in the real', leadThird: 'world.',
-    heroBody: 'I bridge the gap between ambiguous business problems and systems that actually get built. Customer-facing by instinct. Technical by practice.',
+    eyebrow: 'FOUNDER / AI PRODUCT / CREATIVE STRATEGY',
+    leadFirst: 'Build products.', leadSecond: 'Grow businesses.', leadThird: 'Make AI useful.',
+    heroBody: 'Entrepreneur since 15 and EVO Studios co-founder. I bring creative strategy, customer discovery, commercial ownership and AI product development together to solve real business problems.',
     heroButton: 'Explore my work', heroSecondary: 'View résumé',
-    heroSide: 'BUILDER · OPERATOR · CUSTOMER-FACING', portrait: 'AI DEPLOYMENT / MEXICO',
+    heroSide: 'FOUNDER · STRATEGIST · PRODUCT BUILDER', portrait: 'FOUNDER / MEXICO',
     signalOne: 'Operational forms mapped', signalTwo: 'Business owners trained', signalThree: 'Co-founding EVO Studios since',
     workEyebrow: '01 / SELECTED WORK', workTitleA: 'Ideas are easy.', workTitleB: 'Proof is harder.',
-    workIntro: 'Three kinds of work: engineering AI systems, turning operational problems into technical plans, and shipping creative technology for clients.',
+    workIntro: 'Selected projects across creative strategy, product, enterprise delivery and applied AI. One approach: understand the customer, shape the solution and own the outcome.',
     crobiCategory: 'PRIVATE R&D  /  AGENT SYSTEMS',
-    crobiTitle: 'Crobi OS', crobiDescription: 'An agent execution architecture built around control: tools, memory, permissions, human approvals and an auditable record of work.',
+    crobiTitle: 'Governed AI agents', crobiDescription: 'Independent R&D on agent execution, with AI-assisted development, tool integrations, memory, permissions, human approvals and traceable execution.',
     crobiFoot: 'Independent R&D · Not presented as a commercial deployment',
     crobiLink: 'Request technical walkthrough',
-    bosurCategory: 'PAID DISCOVERY  /  SYSTEM DESIGN',
+    bosurCategory: 'CONTRACTED PROJECT / ENTERPRISE SOFTWARE',
     bosurTitle: 'BOSUR', bosurDescription: 'Turning 33 operational and compliance forms into a scoped tablet-first platform, with approximately 8 modules and 18–20 workflows.',
-    bosurFoot: 'Phase 0 discovery and architecture — implementation not claimed',
-    evoCategory: 'CLIENT DELIVERY  /  CREATIVE AI',
-    evoTitle: 'EVO Studios × Big Media', evoDescription: 'Translating complex briefs into viable AI-assisted creative workflows, production and delivery under real-world deadlines.',
-    evoFoot: 'Creative technology · Customer-facing production',
+    bosurFoot: 'Contracted software implementation in progress · AI layer planned',
+    evoCategory: 'BRAND STRATEGY / CREATIVE DELIVERY',
+    evoTitle: 'EVO Studios × Big Media', evoDescription: 'Client-facing advertising and creative production: translating campaign objectives into concepts, production workflows and deliverables with applied AI.',
+    evoFoot: 'Client briefs, creative direction and delivery',
     concept: 'CONCEPTUAL SYSTEM VISUALIZATION',
     systemTitle: 'Agent Control Center', systemSubtitle: 'Execution overview', mockOverview: 'Overview', mockWorkflows: 'Workflows',
     mockPermissions: 'Approvals', mockMemory: 'Memory', mockTasks: 'Tasks today', mockActive: 'Active agents',
     mockApproval: 'Approval required', mockAllow: 'Human decision', mockPipeline: 'Execution pipeline',
     mockInput: 'Request received', mockPlan: 'Plan created', mockGate: 'Permission gate', mockExecution: 'Tool execution',
-    opsTitle: 'Operations / Field forms', opsSubtitle: 'Implementation scope · Discovery phase', opsForms: 'Source forms', opsModules: 'Proposed modules', opsWorkflow: 'Workflows mapped', opsAudit: 'Audit evidence', opsTemp: 'IoT temperature', opsAlerts: 'Alerts & reporting',
+    opsTitle: 'Operations / Field forms', opsSubtitle: 'Illustrative implementation scope', opsForms: 'Source forms', opsModules: 'Proposed modules', opsWorkflow: 'Workflows mapped', opsAudit: 'Audit evidence', opsTemp: 'IoT temperature', opsAlerts: 'Alerts & reporting',
     methodEyebrow: '02 / HOW I WORK', methodTitleA: 'From unclear', methodTitleB: 'to executable.',
     methodIntro: 'A useful AI solution starts with understanding what actually breaks in the operation.',
     methodOne: 'Understand the business', methodOneBody: 'Work with stakeholders, map what people do today and identify where friction costs time or money.',
     methodTwo: 'Make the system real', methodTwoBody: 'Define architecture, integrations, constraints and a concrete prototype before overselling a vision.',
     methodThree: 'Own the delivery', methodThreeBody: 'Translate decisions into work, handle feedback and make sure users can operate what was built.',
-    expEyebrow: '03 / EXPERIENCE', expTitle: 'Built across disciplines.', expIntro: 'A background that crosses AI engineering, product, commercial delivery and creative production.',
-    skillsEyebrow: 'CORE TOOLKIT', skills: ['Python / FastAPI', 'TypeScript', 'REST APIs / MCP', 'Agent orchestration', 'Human approvals', 'Solution architecture', 'Customer discovery', 'Product delivery'],
-    contactEyebrow: '04 / LET’S WORK', contactTitleA: 'Have a difficult', contactTitleB: 'problem?', contactText: 'I like the work where technical execution meets messy reality. Open to AI Deployment, Forward Deployed Engineering and Solutions roles.',
+    expEyebrow: '03 / EXPERIENCE', expTitle: 'Built across disciplines.', expIntro: 'Founder experience spanning brand strategy, commercial delivery, AI product development and enterprise implementation.',
+    skillsEyebrow: 'CORE TOOLKIT', skills: ['Brand strategy', 'Creative direction', 'Customer discovery', 'Enterprise sales', 'Product delivery', 'AI-assisted development', 'REST APIs / MCP', 'Agent orchestration'],
+    contactEyebrow: '04 / LET’S WORK', contactTitleA: 'Have a difficult', contactTitleB: 'problem?', contactText: 'Open to roles in brand and creative strategy, AI product, growth, enterprise solutions and AI deployment.',
     emailButton: 'Start a conversation', contactGithub: 'Explore GitHub',
     footLocation: 'Based in Mexico · English / Spanish', footTop: 'Back to top',
   },
   es: {
     navWork: 'Proyectos', navApproach: 'Método', navExperience: 'Experiencia', navContact: 'Contacto',
     availability: 'ABIERTO A ROLES GLOBALES', cv: 'CV',
-    eyebrow: 'IMPLEMENTACIÓN DE IA  /  INGENIERÍA  /  PRODUCTO',
-    leadFirst: 'IA que funciona', leadSecond: 'en el mundo', leadThird: 'real.',
-    heroBody: 'Conecto problemas ambiguos de negocio con sistemas que sí se pueden construir. Trabajo directamente con clientes y también desarrollo la solución.',
+    eyebrow: 'FUNDADOR / PRODUCTO IA / ESTRATEGIA CREATIVA',
+    leadFirst: 'Construir productos.', leadSecond: 'Impulsar negocios.', leadThird: 'Aplicar IA.',
+    heroBody: 'Emprendedor desde los 15 años y cofundador de EVO Studios. Combino estrategia creativa, discovery con clientes, responsabilidad comercial y desarrollo de productos con IA.',
     heroButton: 'Explorar proyectos', heroSecondary: 'Ver currículum',
-    heroSide: 'CONSTRUCTOR · OPERADOR · FRENTE AL CLIENTE', portrait: 'IMPLEMENTACIÓN DE IA / MÉXICO',
+    heroSide: 'FUNDADOR · ESTRATEGA · CONSTRUCTOR DE PRODUCTO', portrait: 'FUNDADOR / MÉXICO',
     signalOne: 'Formatos operativos analizados', signalTwo: 'Dueños de negocio capacitados', signalThree: 'Cofundador de EVO Studios desde',
     workEyebrow: '01 / PROYECTOS', workTitleA: 'Las ideas sobran.', workTitleB: 'La evidencia importa.',
-    workIntro: 'Tres formas de trabajar: construir sistemas de IA, traducir operaciones a planes técnicos y entregar tecnología creativa para clientes.',
+    workIntro: 'Proyectos de estrategia creativa, producto, implementación empresarial e IA aplicada. Un mismo enfoque: entender al cliente, definir la solución y responder por el resultado.',
     crobiCategory: 'I+D PRIVADA  /  SISTEMAS AGÉNTICOS',
-    crobiTitle: 'Crobi OS', crobiDescription: 'Arquitectura de ejecución para agentes construida alrededor del control: herramientas, memoria, permisos, aprobaciones humanas y trazabilidad.',
+    crobiTitle: 'Agentes de IA con controles', crobiDescription: 'I+D independiente de ejecución de agentes con desarrollo asistido por IA, integraciones, memoria, permisos, aprobaciones humanas y trazabilidad.',
     crobiFoot: 'I+D independiente · No se presenta como implementación comercial',
     crobiLink: 'Solicitar explicación técnica',
-    bosurCategory: 'DISCOVERY PAGADO  /  DISEÑO DE SISTEMAS',
+    bosurCategory: 'PROYECTO CONTRATADO / SOFTWARE EMPRESARIAL',
     bosurTitle: 'BOSUR', bosurDescription: 'Convertir 33 formatos operativos y de cumplimiento en el alcance de una plataforma tablet-first con ~8 módulos y 18–20 workflows.',
-    bosurFoot: 'Fase 0 y arquitectura — no se afirma implementación',
-    evoCategory: 'ENTREGA A CLIENTES  /  IA CREATIVA',
-    evoTitle: 'EVO Studios × Big Media', evoDescription: 'Transformar briefs complejos en procesos viables de IA creativa, producción y entregas con fechas reales.',
-    evoFoot: 'Tecnología creativa · Entrega con clientes',
+    bosurFoot: 'Implementación de software contratada en curso · capa de IA planeada',
+    evoCategory: 'ESTRATEGIA DE MARCA / ENTREGA CREATIVA',
+    evoTitle: 'EVO Studios × Big Media', evoDescription: 'Publicidad y producción creativa para clientes: convertir objetivos de campaña en conceptos, flujos de producción y entregables con IA aplicada.',
+    evoFoot: 'Briefs, dirección creativa y entrega',
     concept: 'VISUALIZACIÓN CONCEPTUAL DEL SISTEMA',
     systemTitle: 'Centro de control de agentes', systemSubtitle: 'Resumen de ejecución', mockOverview: 'Resumen', mockWorkflows: 'Procesos',
     mockPermissions: 'Aprobaciones', mockMemory: 'Memoria', mockTasks: 'Tareas hoy', mockActive: 'Agentes activos',
     mockApproval: 'Requiere aprobación', mockAllow: 'Decisión humana', mockPipeline: 'Flujo de ejecución',
     mockInput: 'Solicitud recibida', mockPlan: 'Plan generado', mockGate: 'Control de permisos', mockExecution: 'Ejecutar herramienta',
-    opsTitle: 'Operaciones / Formularios', opsSubtitle: 'Alcance de implementación · Discovery', opsForms: 'Formatos fuente', opsModules: 'Módulos propuestos', opsWorkflow: 'Workflows mapeados', opsAudit: 'Evidencia de auditoría', opsTemp: 'Temperatura IoT', opsAlerts: 'Alertas y reportes',
+    opsTitle: 'Operaciones / Formularios', opsSubtitle: 'Alcance ilustrativo de implementación', opsForms: 'Formatos fuente', opsModules: 'Módulos propuestos', opsWorkflow: 'Workflows mapeados', opsAudit: 'Evidencia de auditoría', opsTemp: 'Temperatura IoT', opsAlerts: 'Alertas y reportes',
     methodEyebrow: '02 / MI MÉTODO', methodTitleA: 'De la ambigüedad', methodTitleB: 'a la ejecución.',
     methodIntro: 'La solución de IA empieza entendiendo dónde se rompe realmente la operación.',
     methodOne: 'Entender el negocio', methodOneBody: 'Hablar con responsables, mapear procesos actuales y encontrar dónde se pierde tiempo o dinero.',
     methodTwo: 'Aterrizar el sistema', methodTwoBody: 'Definir arquitectura, integraciones, restricciones y un prototipo concreto antes de vender una visión.',
     methodThree: 'Responsabilizarme de la entrega', methodThreeBody: 'Convertir decisiones en ejecución, responder al feedback y lograr que el usuario pueda operar el sistema.',
-    expEyebrow: '03 / EXPERIENCIA', expTitle: 'Experiencia multidisciplinaria.', expIntro: 'Una trayectoria que conecta ingeniería de IA, producto, trabajo comercial y producción creativa.',
-    skillsEyebrow: 'HERRAMIENTAS Y CAPACIDADES', skills: ['Python / FastAPI', 'TypeScript', 'REST APIs / MCP', 'Orquestación de agentes', 'Aprobaciones humanas', 'Arquitectura de soluciones', 'Discovery con clientes', 'Entrega de producto'],
-    contactEyebrow: '04 / HABLEMOS', contactTitleA: '¿Tienes un problema', contactTitleB: 'difícil?', contactText: 'Me gusta construir donde la tecnología se encuentra con operaciones reales. Abierto a AI Deployment, Forward Deployed Engineering y Solutions.',
+    expEyebrow: '03 / EXPERIENCIA', expTitle: 'Experiencia multidisciplinaria.', expIntro: 'Trayectoria emprendedora que conecta estrategia de marca, trabajo comercial, producto con IA e implementación empresarial.',
+    skillsEyebrow: 'HERRAMIENTAS Y CAPACIDADES', skills: ['Estrategia de marca', 'Dirección creativa', 'Discovery con clientes', 'Venta empresarial', 'Entrega de producto', 'Desarrollo asistido por IA', 'REST APIs / MCP', 'Orquestación de agentes'],
+    contactEyebrow: '04 / HABLEMOS', contactTitleA: '¿Tienes un problema', contactTitleB: 'difícil?', contactText: 'Abierto a roles de estrategia creativa y de marca, producto con IA, crecimiento, soluciones empresariales e implementación de IA.',
     emailButton: 'Iniciar conversación', contactGithub: 'Ver GitHub',
     footLocation: 'México · Inglés / Español', footTop: 'Volver arriba',
   },
@@ -94,6 +94,9 @@ export default function PortfolioV2({ language, setLanguage }: Props) {
   const t = translations[language];
   const es = language === 'es';
   const [menuOpen, setMenuOpen] = useState(false);
+  const [workFilter, setWorkFilter] = useState<'all' | 'ai' | 'product' | 'creative'>('all');
+  const visible = (...tags: string[]) => workFilter === 'all' || tags.includes(workFilter);
+  const filters = es ? ['Todos', 'IA', 'Producto', 'Creatividad'] : ['All', 'AI', 'Product', 'Creative'];
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const sections = [
     { id: 'work', label: t.navWork },
@@ -141,7 +144,7 @@ export default function PortfolioV2({ language, setLanguage }: Props) {
     return () => window.removeEventListener('keydown', onEscape);
   }, [menuOpen]);
 
-  const history = (es ? experienceEs : experience).slice(0, 3);
+  const history = (es ? experienceEs : experience);
   return <div className="portfolio-v2" id="top">
     <header className="p2-header">
       <a href="#top" className="p2-monogram" aria-label="Ulises Frías — Home">UF<span className="p2-monogram-point">.</span></a>
@@ -205,12 +208,13 @@ export default function PortfolioV2({ language, setLanguage }: Props) {
           <div><h2 id="p2-work-title">{t.workTitleA}<br/><em>{t.workTitleB}</em></h2><p>{t.workIntro}</p></div>
         </div>
 
-        <article className="p2-crobi-card" id="crobi">
+        <div role="group" aria-label={es ? 'Filtrar proyectos' : 'Filter selected work'} style={{display:'flex',flexWrap:'wrap',gap:8,marginBottom:24}}>{(['all','ai','product','creative'] as const).map((filter,i) => <button key={filter} type="button" aria-pressed={workFilter === filter} onClick={() => setWorkFilter(filter)} style={{cursor:'pointer',padding:'9px 16px',border:'1px solid #4F7CFF',borderRadius:99,background:workFilter === filter ? '#121820' : 'transparent',color:workFilter === filter ? '#fff' : '#121820',font: 'inherit'}}>{filters[i]}</button>)}</div>
+        <article className="p2-crobi-card" id="crobi" style={{display:visible('ai','product') ? undefined : 'none'}}>
           <div className="p2-crobi-art">
             <div className="p2-art-noise"/>
             <div className="p2-concept-label">{t.concept}</div>
-            <div className="p2-dashboard" role="img" aria-label={es ? 'Ilustración de arquitectura conceptual de Crobi OS' : 'Conceptual Crobi OS architecture illustration'}>
-              <div className="p2-dashboard-top"><span className="p2-dash-brand"><span className="p2-brand-symbol">✳</span> CROBI <span className="p2-dash-os">OS</span></span><span className="p2-dash-top-status"><span/> DESIGN CONCEPT</span><span className="p2-dash-avatar">UF</span></div>
+            <div className="p2-dashboard" role="img" aria-label={es ? 'Ilustración conceptual de arquitectura de agentes' : 'Conceptual agent architecture illustration'}>
+              <div className="p2-dashboard-top"><span className="p2-dash-brand"><span className="p2-brand-symbol">✳</span> AGENT <span className="p2-dash-os">LAB</span></span><span className="p2-dash-top-status"><span/> DESIGN CONCEPT</span><span className="p2-dash-avatar">UF</span></div>
               <div className="p2-dashboard-body">
                 <div className="p2-dashboard-side">
                   <div className="p2-side-row active"><span>▦</span>{t.mockOverview}</div>
@@ -238,18 +242,18 @@ export default function PortfolioV2({ language, setLanguage }: Props) {
             <h3>{t.crobiTitle}<span className="p2-title-asterisk">✳</span></h3>
             <p>{t.crobiDescription}</p>
             <div className="p2-tags"><span>PYTHON</span><span>FASTAPI</span><span>MCP</span><span>AGENT CONTROL</span></div>
-            <div className="p2-card-footer"><span>{t.crobiFoot}</span><ArrowLink href={'mailto:' + profile.email + '?subject=Crobi%20OS%20technical%20walkthrough'}>{t.crobiLink}</ArrowLink></div>
+            <div className="p2-card-footer"><span>{t.crobiFoot}</span><ArrowLink href={'mailto:' + profile.email + '?subject=Agent%20systems%20technical%20walkthrough'}>{t.crobiLink}</ArrowLink></div>
           </div>
         </article>
 
         <div className="p2-secondary-grid">
-          <article className="p2-secondary-card p2-bosur-card">
+          <article className="p2-secondary-card p2-bosur-card" style={{display:visible('ai','product') ? undefined : 'none'}}>
             <div className="p2-secondary-art p2-bosur-art">
               <div className="p2-concept-label">{t.concept}</div>
               <div className="p2-tablet">
                 <div className="p2-tablet-top"><span className="p2-tablet-icon">B.</span><span>{t.opsTitle}</span><span>···</span></div>
                 <div className="p2-tablet-body">
-                  <small>{t.opsSubtitle}</small><div className="p2-tablet-head"><strong>Overview</strong><span>PHASE 0</span></div>
+                  <small>{t.opsSubtitle}</small><div className="p2-tablet-head"><strong>Overview</strong><span>CONCEPT</span></div>
                   <div className="p2-tablet-metrics"><div><strong>33</strong><span>{t.opsForms}</span></div><div><strong>~8</strong><span>{t.opsModules}</span></div><div><strong>18–20</strong><span>{t.opsWorkflow}</span></div></div>
                   <div className="p2-tablet-list"><div><span>☑</span>{t.opsAudit}<i>↗</i></div><div><span>◷</span>{t.opsTemp}<i>↗</i></div><div><span>◈</span>{t.opsAlerts}<i>↗</i></div></div>
                 </div>
@@ -258,7 +262,7 @@ export default function PortfolioV2({ language, setLanguage }: Props) {
             </div>
             <div className="p2-secondary-content"><div className="p2-card-index"><span>02 — OPERATIONS</span><span>2026</span></div><div className="p2-category">{t.bosurCategory}</div><h3>{t.bosurTitle}</h3><p>{t.bosurDescription}</p><div className="p2-secondary-foot">{t.bosurFoot}</div></div>
           </article>
-          <article className="p2-secondary-card p2-evo-card">
+          <article className="p2-secondary-card p2-evo-card" style={{display:visible('ai','creative') ? undefined : 'none'}}>
             <div className="p2-secondary-art p2-evo-art">
               <div className="p2-evo-top"><span>STUDIO  /  AI WORKFLOWS</span><span>02 / 04</span></div>
               <div className="p2-evo-orbit p2-evo-orbit-one"/><div className="p2-evo-orbit p2-evo-orbit-two"/>
@@ -266,6 +270,12 @@ export default function PortfolioV2({ language, setLanguage }: Props) {
               <div className="p2-evo-bottom">EVO STUDIOS × BIG MEDIA <span>EST. 2017</span></div>
             </div>
             <div className="p2-secondary-content"><div className="p2-card-index"><span>03 — CREATIVE TECH</span><span>2017—NOW</span></div><div className="p2-category">{t.evoCategory}</div><h3>{t.evoTitle}</h3><p>{t.evoDescription}</p><div className="p2-secondary-foot">{t.evoFoot}</div></div>
+          </article>
+          <article className="p2-secondary-card" style={{display:visible('ai','product') ? undefined : 'none'}}>
+            <div className="p2-secondary-content"><div className="p2-card-index"><span>04 — AI PRODUCT</span><span>2026</span></div><div className="p2-category">{es ? 'PRODUCTO / PILOTO PRIVADO' : 'PRODUCT / PRIVATE PILOT'}</div><h3>{es ? 'Asistente de marketing con IA' : 'AI marketing assistant'}</h3><p>{es ? 'Definición de producto y desarrollo de un asistente de marketing basado en agentes para pymes, desde investigación y onboarding de marca hasta flujos de contenido y estrategia.' : 'Product definition and development of an agent-based marketing assistant for small businesses, from research and brand onboarding to content and strategy workflows.'}</p><div className="p2-secondary-foot">{es ? 'Piloto privado · sin adopción comercial confirmada' : 'Private pilot · no confirmed commercial adoption'}</div></div>
+          </article>
+          <article className="p2-secondary-card" style={{display:visible('ai','creative') ? undefined : 'none'}}>
+            <div className="p2-secondary-content"><div className="p2-card-index"><span>05 — AI ENABLEMENT</span><span>2026</span></div><div className="p2-category">{es ? 'EDUCACIÓN / ADOPCIÓN' : 'EDUCATION / ADOPTION'}</div><h3>EVO AI Campus</h3><p>{es ? 'Cinematic AI reunió a 40 dueños de negocio en un taller presencial pagado sobre flujos prácticos de IA generativa.' : 'Cinematic AI brought 40 business owners together for a paid live workshop on practical generative AI workflows.'}</p><div className="p2-secondary-foot">{es ? '40 asistentes · capacitación aplicada' : '40 attendees · applied AI enablement'}</div></div>
           </article>
         </div>
       </section>
