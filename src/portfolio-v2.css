@@ -227,5 +227,10 @@
 /* Fraunces: gentle rounded contours rather than high-contrast Didone serifs.
    Moderate softness and normalized glyphs keep the editorial look refined. */
 .ed-brand,.ed-hero h1,.ed-section h2,.ed-page-heading h1,.ed-film h2,.ed-area-card h3,.ed-project h3,.ed-notes h3,.ed-history h3,.ed-project-wide .ed-evidence{font-optical-sizing:auto;font-variation-settings:"SOFT" 65,"WONK" 0;letter-spacing:-.035em}
-.ed-hero h1,.ed-page-heading h1{font-weight:600;line-height:1.04}
+.ed-hero h1,.ed-page-heading h1{font-weight:500;line-height:1.04}
 .ed-hero h1 em,.ed-film h2 em,.ed-section h2 em{font-variation-settings:normal;letter-spacing:0;font-weight:400}
+
+/* Keep the rounded serif without the heavy display weight. */
+.ed-brand{font-weight:500}
+.ed-section h2,.ed-film h2{font-weight:450}
+.ed-area-card h3,.ed-project h3,.ed-notes h3,.ed-history h3,.ed-project-wide .ed-evidence{font-weight:450}
