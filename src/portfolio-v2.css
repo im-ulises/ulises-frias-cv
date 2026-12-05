@@ -1,7 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&family=Pinyon+Script&display=swap');
-/* Personal brand: cinematic graphite, warm white and a restrained metallic accent. Open-license typographic alternatives: Inter, Libre Caslon Display, Pinyon Script. */
+@import url('https://api.fontshare.com/v2/css?f[]=boska@300,400&f[]=switzer@400,500,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap');
+/* Personal brand: cinematic graphite, warm white and a restrained metallic accent. Type system: Boska, Switzer and Pinyon Script. */
 /* Editorial personal archive. All selectors are scoped to the portfolio, not the printable CV. */
-.editorial-site{--ed-bg:#111315;--ed-panel:#191c20;--ed-line:#35393f;--ed-text:#f1f0eb;--ed-muted:#b8b9ba;--ed-accent:#a8bbff;background:var(--ed-bg);color:var(--ed-text);min-height:100vh;font-family:Inter,Arial,sans-serif;line-height:1.6;letter-spacing:-.012em}
+.editorial-site{--ed-bg:#111315;--ed-panel:#191c20;--ed-line:#35393f;--ed-text:#f1f0eb;--ed-muted:#b8b9ba;--ed-accent:#a8bbff;background:var(--ed-bg);color:var(--ed-text);min-height:100vh;font-family:Switzer,Arial,sans-serif;line-height:1.6;letter-spacing:-.012em}
 .editorial-site *{box-sizing:border-box}
 .editorial-site a{color:inherit;text-decoration:none}
 .editorial-site button{font:inherit;cursor:pointer}
@@ -141,7 +142,7 @@
 @media(max-width:900px){.ed-area-cards{grid-template-columns:1fr}.ed-area-card{padding:21px}.ed-detail-page{padding-top:32px}}
 
 /* Personal brand / editorial type system. */
-.editorial-site{--ed-bg:#101112;--ed-panel:#17191b;--ed-line:#333537;--ed-text:#f3f0e9;--ed-muted:#b7b8b8;--ed-accent:#d5c6ab;--ed-display:"Libre Caslon Display",Georgia,serif;--ed-script:"Pinyon Script","Apple Chancery",cursive;background:var(--ed-bg);color:var(--ed-text);font-family:Inter,Arial,sans-serif;letter-spacing:0}
+.editorial-site{--ed-bg:#101112;--ed-panel:#17191b;--ed-line:#333537;--ed-text:#f3f0e9;--ed-muted:#b7b8b8;--ed-accent:#d5c6ab;--ed-display:"Boska",Georgia,serif;--ed-script:"Pinyon Script","Apple Chancery",cursive;background:var(--ed-bg);color:var(--ed-text);font-family:Switzer,Arial,sans-serif;letter-spacing:0}
 .ed-header{background:rgba(16,17,18,.96);padding:0 max(5vw,calc((100vw - 1280px)/2));min-height:74px;backdrop-filter:blur(16px);border-color:var(--ed-line)}
 .ed-brand{font-family:var(--ed-display);font-weight:400;font-size:32px;letter-spacing:-.045em}
 .ed-header nav{gap:28px;font-size:12px}
@@ -192,3 +193,12 @@
 @media(max-width:960px){.ed-hero{min-height:0;padding:60px 0 42px}.ed-hero-bottom{align-items:start;flex-direction:column;gap:20px}.ed-area-cards{grid-template-columns:1fr}.ed-area-card{padding:22px}.ed-section{padding:42px 0}}
 @media(max-width:760px){.ed-main,.ed-footer{padding-left:20px;padding-right:20px}.ed-header{min-height:66px;padding:0 20px;gap:14px}.ed-brand{font-size:28px}.ed-hero h1{font-size:clamp(44px,10.5vw,76px);margin:22px 0 24px}.ed-hero h1 em{font-size:1.04em}.ed-intro{font-size:15px}.ed-hero-links{gap:9px}.ed-film,.ed-project-wide{padding:22px}.ed-section h2{font-size:clamp(40px,10vw,57px)}}
 @media(prefers-reduced-motion:reduce){.ed-area-card{transition:none}}
+
+/* Fontshare: lighter editorial display, regular readable body. */
+.ed-hero h1,.ed-section h2,.ed-page-heading h1,.ed-film h2{font-weight:300;letter-spacing:-.045em}
+.ed-hero h1 em,.ed-film h2 em,.ed-section h2 em{font-weight:400;letter-spacing:0}
+.ed-brand,.ed-area-card h3,.ed-project h3,.ed-notes h3,.ed-history h3,.ed-project-wide .ed-evidence{font-weight:400}
+.ed-hero h1{line-height:1.02}
+.ed-hero h1 em{line-height:1.13}
+.ed-hero h1,.ed-page-heading h1{overflow-wrap:normal}
+@media(max-width:480px){.ed-hero h1{font-size:clamp(39px,9.7vw,48px)}.ed-hero h1 em{font-size:1.06em}}
