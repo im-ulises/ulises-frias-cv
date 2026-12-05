@@ -140,18 +140,18 @@ function Home() {
     <Header />
     <main>
       <section className="hero section-pad" aria-labelledby="hero-title">
-        <div className="hero-meta"><Eyebrow>{es ? 'FUNDADOR · PRODUCTO IA · ESTRATEGIA CREATIVA' : 'FOUNDER · AI PRODUCT · CREATIVE STRATEGY'}</Eyebrow><span className="hero-index">01 / 12</span></div>
+        <div className="hero-meta"><Eyebrow>{es ? 'PRODUCTO · ESTRATEGIA · TECNOLOGÍA' : 'PRODUCT · STRATEGY · TECHNOLOGY'}</Eyebrow></div>
         <div className="hero-grid">
           <h1 id="hero-title">{es ? <>Convierto <em>problemas de negocio</em> en productos, campañas y soluciones con IA.</> : <>I turn <em>business problems</em> into products, campaigns, and AI-powered solutions.</>}</h1>
           <div className="hero-aside">
             <figure className="hero-portrait"><img src="/ulises-portrait.jpg" alt="Ulises Frías" loading="eager" width="1600" height="900" /><figcaption>{es ? 'ULISES FRÍAS / AI DEPLOYMENT' : 'ULISES FRÍAS / AI DEPLOYMENT'}</figcaption></figure>
-            <p className="hero-kicker">{es ? <>Fundador · Estratega<br/>Constructor de producto</> : <>Founder · Strategist<br/>Product builder</>}</p>
+            <p className="hero-kicker">{es ? <>Estrategia · Producto<br/>Tecnología</> : <>Strategy · Product<br/>Technology</>}</p>
             <p className="hero-copy">{es ? 'Cofundador de EVO Studios. Combino estrategia creativa, venta a empresas, desarrollo de producto e implementación de IA.' : 'EVO Studios co-founder combining creative strategy, enterprise sales, product development and applied AI.'}</p>
             <p className="hero-copy">{es ? 'De campañas y clientes a software empresarial y agentes: identifico el problema, diseño la solución, coordino su construcción y respondo por la entrega.' : 'From client campaigns to enterprise software and AI agents, I identify the problem, shape the solution, coordinate the build and own delivery.'}</p>
           </div>
         </div>
         <div className="hero-footer">
-          <p>{es ? 'México · Inglés / Español' : profile.location}<br/>{es ? 'Abierto a roles globales de producto IA, estrategia de marca, deployment y growth' : profile.status}</p>
+          <p>{es ? 'Inglés / Español' : profile.location}<br/>{es ? 'Abierto a roles globales de producto IA, estrategia de marca, deployment y growth' : profile.status}</p>
           <div className="hero-actions">
             <a className="button button-dark" href="#work">{es ? 'Ver trabajo seleccionado' : 'View selected work'} <ArrowDownRight size={16}/></a>
             <Link className="button button-light" to="/resume">{es ? 'Ver / guardar CV' : 'View / save résumé'} <Download size={15}/></Link>
@@ -166,14 +166,14 @@ function Home() {
       </section>
 
       <section id="work" className="signals section-pad section-rule" aria-labelledby="signals-title">
-        <div className="section-heading"><Eyebrow>{es ? 'TRABAJO SELECCIONADO' : 'SELECTED WORK'}</Eyebrow><span className="section-number">02 / 12</span></div>
+        <div className="section-heading"><Eyebrow>{es ? 'TRABAJO SELECCIONADO' : 'SELECTED WORK'}</Eyebrow></div>
         <div className="signals-intro">
           <h2 id="signals-title">{es ? <>Diagnosticar.<br/><span>Entregar.</span><br/>Construir.</> : <>Diagnose.<br/><span>Deliver.</span><br/>Build.</>}</h2>
-          <p>{es ? 'Mi trayectoria conecta emprendimiento, estrategia creativa, venta consultiva, producto e implementación de IA. Estos casos muestran cómo paso de ideas a entregables.' : 'My work spans entrepreneurship, creative strategy, consultative sales, product and AI deployment. These cases show how I turn ideas into deliverables.'}</p>
+          <p>{es ? 'Mi trayectoria conecta estrategia comercial, estrategia creativa, venta consultiva, producto e implementación de IA. Estos casos muestran cómo paso de ideas a entregables.' : 'My work spans business strategy, creative strategy, consultative sales, product and AI deployment. These cases show how I turn ideas into deliverables.'}</p>
         </div>
         <div className="signal-list">
           {displayedSignals.map((signal, index) => <Reveal className="signal" key={signal.name}>
-            <span className="signal-number">{signal.number}</span>
+            
             <div className="signal-name">{signal.name}<small>{signal.label}</small></div>
             <h3>{signal.title}</h3>
             <p>{signal.body}</p>
@@ -183,7 +183,7 @@ function Home() {
       </section>
 
       <section className="case-study section-pad section-rule" aria-labelledby="bosur-title">
-        <div className="section-heading"><Eyebrow>{es ? 'CASO DESTACADO / 01' : 'FEATURED CASE STUDY / 01'}</Eyebrow><span className="section-number">03 / 12</span></div>
+        <div className="section-heading"><Eyebrow>{es ? 'CASO DESTACADO' : 'FEATURED CASE STUDY'}</Eyebrow></div>
         <div className="case-header">
           <h2 id="bosur-title">BOSUR<span className="dot">.</span></h2>
           <p>{es ? 'De descubrir y vender a implementar software empresarial.' : 'From discovery and sales to enterprise software delivery.'}</p>
@@ -211,7 +211,7 @@ function Home() {
       </section>
 
       <section id="crobi" className="crobi-case section-pad section-rule" aria-labelledby="crobi-title">
-        <div className="section-heading"><Eyebrow>{es ? 'CASO TÉCNICO / I+D INDEPENDIENTE' : 'TECHNICAL CASE STUDY / INDEPENDENT R&D'}</Eyebrow><span className="section-number">04 / 12</span></div>
+        <div className="section-heading"><Eyebrow>{es ? 'CASO TÉCNICO / I+D INDEPENDIENTE' : 'TECHNICAL CASE STUDY / INDEPENDENT R&D'}</Eyebrow></div>
         <div className="crobi-case-grid">
           <div className="crobi-case-intro">
             <span className="crobi-category">{es ? 'SISTEMAS AGÉNTICOS · SEGURIDAD OPERATIVA' : 'AGENTIC SYSTEMS · OPERATIONAL CONTROL'}</span>
@@ -235,7 +235,7 @@ function Home() {
       </section>
 
       <section className="split-section section-pad section-rule" aria-labelledby="real-world-title">
-        <div className="section-heading"><Eyebrow>{es ? 'ENTREGA / 02' : 'DELIVERY / 02'}</Eyebrow><span className="section-number">05 / 12</span></div>
+        <div className="section-heading"><Eyebrow>{es ? 'ENTREGA' : 'DELIVERY'}</Eyebrow></div>
         <div className="split-grid">
           <div className="split-title"><h2 id="real-world-title">{es ? 'IA dentro de trabajo comercial real.' : 'AI inside real commercial work.'}</h2></div>
           <div className="split-copy">
@@ -247,41 +247,41 @@ function Home() {
       </section>
 
       <section className="split-section section-pad section-rule" aria-labelledby="agentic-rd-title">
-        <div className="section-heading"><Eyebrow>{es ? 'CONSTRUCCIÓN / 03' : 'BUILD / 03'}</Eyebrow><span className="section-number">06 / 12</span></div>
+        <div className="section-heading"><Eyebrow>{es ? 'CONSTRUCCIÓN' : 'BUILD'}</Eyebrow></div>
         <div className="split-grid">
           <div className="split-title"><h2 id="agentic-rd-title">{es ? 'También puedo construir el sistema.' : 'I can build the system, too.'}</h2></div>
           <div className="split-copy">
             <p className="lead">{es ? 'I+D independiente en sistemas agénticos.' : 'Independent R&D in agentic systems.'}</p>
             <p>{es ? 'Estoy construyendo un sistema con Python, FastAPI y APIs REST para coordinar workflows de agentes y ejecución de workers. Conecta herramientas mediante APIs y MCP, mantiene memoria y agrega puntos explícitos de control humano.' : 'I am building a system with Python, FastAPI and REST APIs to coordinate agent workflows and worker execution. It connects tools through APIs and MCP, maintains memory and adds explicit human control points.'}</p>
             <div className="mini-list">
-              <span>01 / {es ? 'Orquestación de agentes · ejecución de workers' : 'Agent orchestration · worker execution'}</span>
-              <span>02 / {es ? 'Tool calling · APIs · MCP · memoria' : 'Tool calling · APIs · MCP · memory'}</span>
-              <span>03 / {es ? 'Aprobaciones humanas · permisos' : 'Human approvals · permissions'}</span>
-              <span>04 / {es ? 'Ejecución trazable para trabajo autónomo controlado' : 'Traceable execution for controlled autonomous work'}</span>
+              <span>{es ? 'Orquestación de agentes · ejecución de workers' : 'Agent orchestration · worker execution'}</span>
+              <span>{es ? 'Tool calling · APIs · MCP · memoria' : 'Tool calling · APIs · MCP · memory'}</span>
+              <span>{es ? 'Aprobaciones humanas · permisos' : 'Human approvals · permissions'}</span>
+              <span>{es ? 'Ejecución trazable para trabajo autónomo controlado' : 'Traceable execution for controlled autonomous work'}</span>
             </div>
           </div>
         </div>
       </section>
 
       <section className="split-section founder section-pad section-rule" aria-labelledby="founder-title">
-        <div className="section-heading"><Eyebrow>{es ? 'RESPONSABILIDAD / 04' : 'OWNERSHIP / 04'}</Eyebrow><span className="section-number">07 / 12</span></div>
+        <div className="section-heading"><Eyebrow>{es ? 'RESPONSABILIDAD' : 'OWNERSHIP'}</Eyebrow></div>
         <div className="split-grid">
           <div className="split-title"><h2 id="founder-title">{es ? 'Hacerse cargo del cliente.' : 'Own the customer.'}</h2></div>
           <div className="split-copy">
             <p className="lead">{es ? 'Antes de AI deployment, hubo años de discovery, scoping, conversaciones comerciales y entrega.' : 'Before AI deployment, there were years of discovery, scoping, commercial conversations and delivery.'}</p>
             <p>{es ? 'Cofundé EVO Studios como una productora y empresa de publicidad. Durante años trabajé directamente con clientes desde el brief y la conversación comercial hasta el alcance, la ejecución y la entrega. Más adelante, la empresa evolucionó hacia workflows impulsados por IA, implementación y educación.' : 'I co-founded EVO Studios as a production and advertising company. For years I worked directly with customers from brief and commercial conversation through scoping, execution and delivery. The company later evolved toward AI-powered workflows, implementation and education.'}</p>
             <div className="mini-list">
-              <span>01 / {es ? 'Discovery con clientes' : 'Customer discovery'}</span>
-              <span>02 / {es ? 'Conversaciones comerciales' : 'Commercial conversations'}</span>
-              <span>03 / {es ? 'Scoping y viabilidad' : 'Scoping and feasibility'}</span>
-              <span>04 / {es ? 'Entrega de punta a punta' : 'End-to-end delivery'}</span>
+              <span>{es ? 'Discovery con clientes' : 'Customer discovery'}</span>
+              <span>{es ? 'Conversaciones comerciales' : 'Commercial conversations'}</span>
+              <span>{es ? 'Scoping y viabilidad' : 'Scoping and feasibility'}</span>
+              <span>{es ? 'Entrega de punta a punta' : 'End-to-end delivery'}</span>
             </div>
           </div>
         </div>
       </section>
 
       <section className="speaking section-pad section-rule" aria-labelledby="speaking-title">
-        <div className="section-heading"><Eyebrow>{es ? 'ENABLEMENT / 05' : 'ENABLEMENT / 05'}</Eyebrow><span className="section-number">08 / 12</span></div>
+        <div className="section-heading"><Eyebrow>{es ? 'ENABLEMENT' : 'ENABLEMENT'}</Eyebrow></div>
         <div className="speaking-grid">
           <h2 id="speaking-title">{es ? <>Hacer la IA <em>utilizable</em> también es deployment.</> : <>Making AI <em>usable</em> is part of deployment.</>}</h2>
           <div>
@@ -293,7 +293,7 @@ function Home() {
       </section>
 
       <section id="experience" className="experience section-pad section-rule" aria-labelledby="experience-title">
-        <div className="section-heading"><Eyebrow>{es ? 'EXPERIENCIA' : 'EXPERIENCE'}</Eyebrow><span className="section-number">09 / 12</span></div>
+        <div className="section-heading"><Eyebrow>{es ? 'EXPERIENCIA' : 'EXPERIENCE'}</Eyebrow></div>
         <div className="experience-heading">
           <h2 id="experience-title">{es ? <>Un camino construido<br/>alrededor de la <em>responsabilidad.</em></> : <>A path built<br/>around <em>ownership.</em></>}</h2>
           <p>{es ? 'Desde producción y clientes hasta producto y sistemas de IA: el patrón ha sido entender el problema, definir una solución viable y llevarla a una entrega concreta.' : 'From production and customers to product and AI systems, the recurring pattern has been understanding the problem, defining a viable solution and carrying it through to concrete delivery.'}</p>
@@ -312,7 +312,7 @@ function Home() {
       </section>
 
       <section className="capabilities section-pad section-rule" aria-labelledby="capabilities-title">
-        <div className="section-heading"><Eyebrow>{es ? 'CAPACIDADES' : 'CAPABILITIES'}</Eyebrow><span className="section-number">10 / 12</span></div>
+        <div className="section-heading"><Eyebrow>{es ? 'CAPACIDADES' : 'CAPABILITIES'}</Eyebrow></div>
         <div className="capabilities-head">
           <h2 id="capabilities-title">{es ? <>Técnico.<br/><em>Customer-facing.</em></> : <>Technical.<br/><em>Customer-facing.</em></>}</h2>
           <p>{es ? 'Fluidez técnica suficiente para prototipar e integrar; experiencia de cliente suficiente para descubrir, estructurar y comunicar qué vale la pena construir.' : 'Enough technical fluency to prototype and integrate; enough customer experience to discover, structure and communicate what is worth building.'}</p>
@@ -326,18 +326,18 @@ function Home() {
       </section>
 
       <section id="about" className="about section-pad section-rule" aria-labelledby="about-title">
-        <div className="section-heading"><Eyebrow>{es ? 'POSICIONAMIENTO' : 'POSITIONING'}</Eyebrow><span className="section-number">11 / 12</span></div>
+        <div className="section-heading"><Eyebrow>{es ? 'POSICIONAMIENTO' : 'POSITIONING'}</Eyebrow></div>
         <div className="about-grid">
           <h2 id="about-title">{es ? 'Trabajo entre quienes viven el problema y quienes construyen el sistema.' : 'I work between the people living the problem and the people building the system.'}</h2>
           <div>
             <p>{es ? 'Mi trabajo empieza con contexto: qué hace realmente el negocio, dónde se rompe el workflow, qué necesita el usuario y qué resultado importa. Después viene la arquitectura, el prototipo y la entrega.' : 'My work starts with context: what the business actually does, where the workflow breaks, what the user needs and what outcome matters. Then come architecture, prototyping and delivery.'}</p>
-            <p>{es ? 'Mi experiencia cruza emprendimiento, producto, trabajo con clientes, sistemas de IA y tecnología creativa. Esa combinación es la razón por la que AI deployment, Deployment Strategy y Solutions Engineering encajan de forma natural.' : 'My background crosses entrepreneurship, product, customer work, AI systems and creative technology. That combination is why AI Deployment, Deployment Strategy and Solutions Engineering are a natural fit.'}</p>
+            <p>{es ? 'Mi experiencia cruza estrategia comercial, producto, trabajo con clientes, sistemas de IA y tecnología creativa. Esa combinación es la razón por la que AI deployment, Deployment Strategy y Solutions Engineering encajan de forma natural.' : 'My background crosses business strategy, product, customer work, AI systems and creative technology. That combination is why AI Deployment, Deployment Strategy and Solutions Engineering are a natural fit.'}</p>
           </div>
         </div>
       </section>
 
       <section id="contact" className="contact section-pad" aria-labelledby="contact-title">
-        <div className="contact-top"><Eyebrow>{es ? 'HABLEMOS' : "LET'S TALK"}</Eyebrow><span className="section-number">12 / 12</span></div>
+        <div className="contact-top"><Eyebrow>{es ? 'HABLEMOS' : "LET'S TALK"}</Eyebrow></div>
         <h2 id="contact-title">{es ? <>Del problema ambiguo al <em>plan técnico ejecutable.</em></> : <>From ambiguous problem to <em>executable technical plan.</em></>}</h2>
         <p>{es ? 'Abierto a roles de estrategia de marca, producto, growth, despliegue de IA y soluciones empresariales.' : 'Open to roles in brand strategy, product, growth, AI deployment and enterprise solutions.'}</p>
         <div className="contact-actions">
@@ -362,7 +362,7 @@ function Resume() {
   const focus = track === 'creative' ? [3,1,4] : track === 'product' ? [0,2,3] : track === 'deployment' ? [0,2,4] : [3,0,2];
   const primaryWork = focus.map(i => displayedSignals[i]);
   const titles: Record<string, [string,string]> = {
-    general: ['Founder · AI Product · Creative Strategy','Fundador · Producto IA · Estrategia creativa'],
+    general: ['Product · Strategy · Technology','Producto · Estrategia · Tecnología'],
     creative: ['Brand & Creative Strategy','Estrategia de marca y creatividad'],
     deployment: ['AI Deployment & Enterprise Solutions','Implementación de IA y soluciones empresariales'],
     product: ['Product & Growth','Producto y crecimiento'],
@@ -370,8 +370,8 @@ function Resume() {
   const title = (titles[track] || titles.general)[es ? 1 : 0];
   const summaries: Record<string, [string,string]> = {
     creative: ['EVO Studios co-founder with experience in brand strategy, client-facing advertising, creative production and applied AI. From client briefs and commercial scoping to creative direction and delivery.','Cofundador de EVO Studios con experiencia en estrategia de marca, publicidad, producción creativa e IA aplicada. Desde briefs y alcance comercial hasta dirección creativa y entrega.'],
-    deployment: ['Founder with customer-facing experience in enterprise software discovery, workflow mapping, solution design and AI-assisted implementation. Coordinates delivery, technical prototypes and user enablement.','Fundador con experiencia en discovery empresarial, mapeo de procesos, diseño de soluciones e implementación asistida por IA. Coordina entregas, prototipos técnicos y capacitación.'],
-    product: ['Founder with experience in product discovery, commercial scoping, creative strategy and AI product development. Translates customer problems into scoped products and coordinates execution.','Fundador con experiencia en discovery de producto, alcance comercial, estrategia creativa y desarrollo de productos con IA. Convierte necesidades de clientes en productos y coordina su ejecución.'],
+    deployment: ['Customer-facing experience in enterprise software discovery, workflow mapping, solution design and AI-assisted implementation. Coordinates delivery, technical prototypes and user enablement.','Experiencia en discovery empresarial, mapeo de procesos, diseño de soluciones e implementación asistida por IA. Coordina entregas, prototipos técnicos y capacitación.'],
+    product: ['Experience in product discovery, commercial scoping, creative strategy and AI product development. Translates customer problems into scoped products and coordinates execution.','Experiencia en discovery de producto, alcance comercial, estrategia creativa y desarrollo de productos con IA. Convierte necesidades de clientes en productos y coordina su ejecución.'],
     general: ['EVO Studios co-founder combining creative strategy, enterprise sales, product development and applied AI.','Cofundador de EVO Studios: estrategia creativa, venta empresarial, desarrollo de producto e IA aplicada.'],
   };
   const summary = (summaries[track] || summaries.general)[es ? 1 : 0];
@@ -403,10 +403,10 @@ function Resume() {
         <div>
           <p className="eyebrow">{title}</p>
           <h1>Ulises Frías</h1>
-          <p className="resume-position">{es ? 'Emprendedor · Estratega · Constructor' : 'Entrepreneur · Strategist · Builder'}</p>
+          <p className="resume-position">{es ? 'Producto · Estrategia · Tecnología' : 'Product · Strategy · Technology'}</p>
         </div>
         <div className="resume-contact">
-          {es ? 'México · Inglés / Español' : 'Mexico · English / Spanish'}<br/>
+          {es ? 'Inglés / Español' : 'English / Spanish'}<br/>
           <a href={`mailto:${profile.email}`}>{profile.email}</a><br/>
           <a href={profile.portfolio}>ulisesfrias.com</a><br/>
           <a href={profile.linkedin}>LinkedIn · Ulises Frías</a><br/>
@@ -422,7 +422,7 @@ function Resume() {
         <section className="resume-selected">
           <h2>{es ? 'Trabajo seleccionado' : 'Selected work'}</h2>
           {primaryWork.map(s => <div className="resume-item" key={s.name}>
-            <span className="resume-signal-label">{s.number} · {s.label}</span>
+            <span className="resume-signal-label">{s.label}</span>
             <h3>{s.name}</h3>
             <p className="resume-work-title">{s.title}</p>
             <p className="resume-work-body">{s.body}</p>
@@ -470,9 +470,9 @@ function Footer() {
   const { language } = useLanguage();
   return <footer className="footer section-pad">
     <span>Ulises Frías<span className="dot">.</span></span>
-    <span>{language === 'es' ? 'México' : 'Mexico'}</span>
+    <span>{language === 'es' ? 'Inglés / Español' : 'English / Spanish'}</span>
     <div><a href={profile.github}>GitHub</a><a href={profile.linkedin}>LinkedIn</a><a href={`mailto:${profile.email}`}>{language === 'es' ? 'Correo' : 'Email'}</a></div>
-    <span>{language === 'es' ? 'Implementación de IA · Sistemas agénticos · Producto' : 'Founder · AI Product · Creative Strategy'}</span>
+    <span>{language === 'es' ? 'Implementación de IA · Sistemas agénticos · Producto' : 'Product · Strategy · Technology'}</span>
   </footer>;
 }
 
@@ -501,10 +501,10 @@ export default function App() {
     const onResume = /^\/resume(?:\/|$)/.test(location.pathname);
     const title = onResume
       ? `Ulises Frías — ${language === 'es' ? 'CV' : 'Résumé'}`
-      : 'Ulises Frías — Founder · AI Product · Creative Strategy';
+      : 'Ulises Frías — Product · Strategy · Technology';
     const description = language === 'es'
-      ? 'Fundador: estrategia creativa, producto, venta empresarial e implementación de IA.'
-      : 'Founder: creative strategy, AI product, enterprise sales and customer-facing delivery.';
+      ? 'Estrategia creativa, producto, venta empresarial e implementación de IA.'
+      : 'Creative strategy, AI product, enterprise sales and customer-facing delivery.';
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   }, [language, location.pathname]);
