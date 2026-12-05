@@ -7,7 +7,7 @@ GitHub: https://github.com/im-ulises
 LinkedIn: https://www.linkedin.com/in/ulises-fr%C3%ADas-8a7790172/
 
 PROFESSIONAL SUMMARY
-Customer-facing AI builder and founder translating ambiguous business needs into implementable AI workflows. Experience in discovery, workflow mapping, solution architecture, prototyping and end-to-end delivery. Technical experience with Python, FastAPI, REST APIs, MCP, agent workflows, memory, approvals, permissions and traceable execution. Commercial and creative background working directly with clients and production teams.
+Entrepreneur since 15 and co-founder of EVO Studios. Experience in creative strategy, consultative sales, product discovery, enterprise software implementation and applied AI. Leads AI-assisted prototyping and delivery coordination across client-facing and technical workflows.
 
 SELECTED PROJECTS
 BOSUR — Contracted Enterprise Software Implementation
@@ -32,7 +32,7 @@ EVO AI Campus / Cinematic AI
 - Explained applied generative-AI workflows to nontechnical business audiences.
 
 PROFESSIONAL EXPERIENCE
-Big Media | AI & Creative Technology | Present
+Big Media | Client engagement through EVO Studios | Present
 - Collaborate across commercial, creative and production requirements.
 - Scope technically feasible AI workflows from ambiguous stakeholder requests.
 - Deliver within real commercial production deadlines.
@@ -52,7 +52,7 @@ Eco Innovación | Marketing Director | 2022
 
 SKILLS
 AI systems: LLMs, agent orchestration, tool calling, MCP, memory, human-in-the-loop, agent workflows.
-Engineering: Python, FastAPI, REST APIs, integrations, OpenAPI, Git, TypeScript, Next.js.
+AI-assisted engineering: Python, FastAPI, REST APIs, integrations, OpenAPI, Git, TypeScript, Next.js.
 Deployment: Customer discovery, workflow mapping, architecture, prototyping, implementation planning, technical demos.
 Business: Client communications, product strategy, technical sales, AI enablement, workshops.
 

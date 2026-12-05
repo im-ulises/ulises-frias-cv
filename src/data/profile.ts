@@ -143,7 +143,7 @@ export const experience = [
   {
     year: 'Present',
     role: 'AI & Creative Technology',
-    company: 'Big Media · Ciudad Juárez',
+    company: 'Big Media · Client engagement through EVO Studios',
     description: 'Customer-facing AI delivery across commercial, creative and production requirements in a real media environment.',
     bullets: [
       'Collaborate across commercial, creative, production and stakeholder requirements',
@@ -153,7 +153,7 @@ export const experience = [
   },
   {
     year: '2017 — Present',
-    role: 'Co-Founder · Client Delivery & Creative Technology',
+    role: 'Co-Founder · Creative Strategy & Client Delivery',
     company: 'EVO Studios',
     description: 'Co-founded and operated a production and advertising company; the business later evolved toward AI-powered workflows, implementation and education.',
     bullets: [
@@ -187,7 +187,7 @@ export const experienceEs = [
   {
     year: 'Presente',
     role: 'IA y Tecnología Creativa',
-    company: 'Big Media · Ciudad Juárez',
+    company: 'Big Media · Cliente de EVO Studios',
     description: 'Entrega de IA customer-facing entre requerimientos comerciales, creativos y de producción dentro de un entorno real de medios.',
     bullets: [
       'Colaboración entre requerimientos comerciales, creativos, de producción y stakeholders',
@@ -197,7 +197,7 @@ export const experienceEs = [
   },
   {
     year: '2017 — Presente',
-    role: 'Cofundador · Entrega a clientes y tecnología creativa',
+    role: 'Cofundador · Estrategia creativa y entrega a clientes',
     company: 'EVO Studios',
     description: 'Cofundé y operé una productora y empresa de publicidad; posteriormente el negocio evolucionó hacia workflows impulsados por IA, implementación y educación.',
     bullets: [
@@ -229,14 +229,14 @@ export const experienceEs = [
 
 export const skills = {
   'AI SYSTEMS': ['LLMs', 'Agent Orchestration', 'Tool Calling', 'MCP', 'Memory', 'Human-in-the-Loop Systems', 'Agent Workflows'],
-  ENGINEERING: ['Python', 'FastAPI', 'REST APIs', 'API Integrations', 'OpenAPI', 'Git', 'TypeScript', 'Next.js'],
+  'AI-ASSISTED ENGINEERING': ['Python', 'FastAPI', 'REST APIs', 'API Integrations', 'OpenAPI', 'Git', 'TypeScript', 'Next.js'],
   DEPLOYMENT: ['Customer Discovery', 'Workflow Mapping', 'Solution Architecture', 'Technical Prototyping', 'Implementation Planning', 'Production Delivery', 'Technical Demos'],
   BUSINESS: ['Product Strategy', 'Brand & Creative Strategy', 'Customer Communication', 'Technical Sales', 'AI Enablement', 'Workshops', 'Commercial Strategy'],
 };
 
 export const skillsEs = {
   'SISTEMAS DE IA': ['LLMs', 'Orquestación de agentes', 'Tool calling', 'MCP', 'Memoria', 'Sistemas human-in-the-loop', 'Workflows de agentes'],
-  INGENIERÍA: ['Python', 'FastAPI', 'APIs REST', 'Integraciones de API', 'OpenAPI', 'Git', 'TypeScript', 'Next.js'],
+  'INGENIERÍA ASISTIDA POR IA': ['Python', 'FastAPI', 'APIs REST', 'Integraciones de API', 'OpenAPI', 'Git', 'TypeScript', 'Next.js'],
   DEPLOYMENT: ['Discovery con clientes', 'Mapeo de workflows', 'Arquitectura de soluciones', 'Prototipado técnico', 'Planeación de implementación', 'Entrega en producción', 'Demos técnicas'],
   NEGOCIO: ['Estrategia de producto', 'Estrategia de marca y creatividad', 'Comunicación con clientes', 'Ventas técnicas', 'Enablement de IA', 'Talleres', 'Estrategia comercial'],
 };

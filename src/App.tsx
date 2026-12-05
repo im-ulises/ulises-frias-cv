@@ -359,7 +359,7 @@ function Resume() {
   const displayedSignals = es ? signalsEs : signals;
   const displayedExperience = es ? experienceEs : experience;
   const displayedSkills = es ? skillsEs : skills;
-  const focus = track === 'creative' ? [3,1,4] : track === 'product' ? [2,0,3] : [0,1,2];
+  const focus = track === 'creative' ? [3,1,4] : track === 'product' ? [0,2,3] : track === 'deployment' ? [0,2,4] : [3,0,2];
   const primaryWork = focus.map(i => displayedSignals[i]);
   const titles: Record<string, [string,string]> = {
     general: ['Founder · AI Product · Creative Strategy','Fundador · Producto IA · Estrategia creativa'],
@@ -375,7 +375,7 @@ function Resume() {
     general: ['EVO Studios co-founder combining creative strategy, enterprise sales, product development and applied AI.','Cofundador de EVO Studios: estrategia creativa, venta empresarial, desarrollo de producto e IA aplicada.'],
   };
   const summary = (summaries[track] || summaries.general)[es ? 1 : 0];
-  const order = track === 'creative' ? [1,0,3,2] : track === 'product' ? [1,2,0,3] : [0,1,2,3];
+  const order = track === 'creative' ? [1,0,3,2] : track === 'product' ? [1,2,0,3] : track === 'deployment' ? [2,1,0,3] : [1,0,2,3];
   const orderedExperience = order.map(i => displayedExperience[i]);
   const currentExperience = orderedExperience.slice(0, 3);
   const earlierExperience = orderedExperience.slice(3);
@@ -397,13 +397,13 @@ function Resume() {
     <main className="resume-page">
       <div className="resume-actions">
         <Link to="/">← {es ? 'Volver al sitio' : 'Back to site'}</Link>
-        <div className="resume-downloads"><button type="button" onClick={downloadATS}>{es ? 'Descargar texto ATS' : 'Download ATS text'}</button><button onClick={() => window.print()} title={es ? 'Abrir el diálogo de impresión para guardar como PDF' : 'Open the print dialog to save as PDF'}><Download size={14}/> {es ? 'Imprimir / Guardar PDF' : 'Print / Save PDF'}</button></div>
+        <div className="resume-downloads"><Link to="/resume/creative">{es?'Marca':'Brand'}</Link><Link to="/resume/product">{es?'Producto':'Product'}</Link><Link to="/resume/deployment">{es?'IA':'AI'}</Link><button type="button" onClick={downloadATS}>{es ? 'Descargar texto ATS' : 'Download ATS text'}</button><button onClick={() => window.print()} title={es ? 'Abrir el diálogo de impresión para guardar como PDF' : 'Open the print dialog to save as PDF'}><Download size={14}/> {es ? 'Imprimir / Guardar PDF' : 'Print / Save PDF'}</button></div>
       </div>
       <section className="resume-header">
         <div>
           <p className="eyebrow">{title}</p>
           <h1>Ulises Frías</h1>
-          <p className="resume-position">{es ? 'Constructor · Operador · Frente al cliente' : 'Builder · Operator · Customer-facing'}</p>
+          <p className="resume-position">{es ? 'Emprendedor · Estratega · Constructor' : 'Entrepreneur · Strategist · Builder'}</p>
         </div>
         <div className="resume-contact">
           {es ? 'México · Inglés / Español' : 'Mexico · English / Spanish'}<br/>
