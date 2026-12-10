@@ -160,7 +160,7 @@ function Home() {
       </section>
 
       <section className="proof-strip section-pad" aria-label={es ? 'Resumen de experiencia verificable' : 'Experience highlights'}>
-        <div className="proof-tile"><strong>33</strong><span>{es ? 'formatos operativos analizados y clasificados para BOSUR' : 'operational forms analyzed and classified for BOSUR'}</span></div>
+        <div className="proof-tile"><strong>6</strong><span>{es ? 'proyectos de IA seleccionados en distintas etapas' : 'selected AI projects at different development stages'}</span></div>
         <div className="proof-tile"><strong>40</strong><span>{es ? 'dueños de negocio capacitados en una sesión de IA' : 'business owners taught practical AI workflows in a live session'}</span></div>
         <div className="proof-tile"><strong>2017</strong><span>{es ? 'año en que cofundé Evo Studios' : 'year I co-founded Evo Studios'}</span></div>
       </section>
@@ -285,7 +285,7 @@ function Home() {
         <div className="speaking-grid">
           <h2 id="speaking-title">{es ? <>Hacer la IA <em>utilizable</em> también es deployment.</> : <>Making AI <em>usable</em> is part of deployment.</>}</h2>
           <div>
-            <p>{es ? 'EVO AI Campus / Cinematic AI reunió a 40 dueños de negocio en Ciudad Juárez en una sesión pagada de aproximadamente US$150 por asistente.' : 'EVO AI Campus / Cinematic AI brought 40 business owners together in Ciudad Juárez for a paid live session at approximately US$150 per attendee.'}</p>
+            <p>{es ? 'Cinematic AI reunió a 40 dueños de negocio en Ciudad Juárez en una sesión pagada de aproximadamente US$150 por asistente.' : 'Cinematic AI brought 40 business owners together in Ciudad Juárez for a paid live session at approximately US$150 per attendee.'}</p>
             <p>{es ? 'La sesión se enfocó en workflows prácticos de IA generativa: explicar tecnología emergente de forma suficientemente clara para que otras personas puedan aplicarla.' : 'The session focused on practical generative AI workflows: making emerging technology clear enough for other people to apply it.'}</p>
             <div className="attendee"><strong>40</strong><span>{es ? <>dueños de negocio<br/>sesión pagada en vivo</> : <>business owners<br/>paid live session</>}</span></div>
           </div>

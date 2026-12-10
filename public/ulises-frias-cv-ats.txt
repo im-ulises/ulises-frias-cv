@@ -11,8 +11,8 @@ Customer-facing applied AI and product specialist with experience in enterprise 
 
 SELECTED PROJECTS
 BOSUR — Contracted Enterprise Software Implementation
-- Reviewed and functionally classified 33 operational/compliance forms.
-- Structured a proposed scope of approximately 8 modules and 18–20 workflows.
+- Mapped operational and compliance workflows.
+- Defined a modular scope for operational workflows.
 - Designed a tablet-first solution approach covering structured data, audit evidence, alerts, IoT temperature monitoring and an agentic layer.
 - Software implementation in progress; AI layer planned.
 
@@ -27,7 +27,7 @@ Big Media — Customer-Facing AI Delivery
 - Work with commercial, creative and production stakeholders.
 - Deliver against real project timelines and operational constraints.
 
-EVO AI Campus / Cinematic AI
+Cinematic AI
 - Helped deliver paid practical generative-AI training to 40 business owners in Ciudad Juárez.
 - Explained applied generative-AI workflows to nontechnical business audiences.
 
