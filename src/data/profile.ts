@@ -18,7 +18,7 @@ export const signals = [
     body: 'Contracted enterprise software project for an industrial food-service operator: customer discovery, workflow mapping, solution architecture and delivery planning. Reviewed and functionally classified 33 operational and compliance forms, consolidating them into approximately 8 modules and 18–20 workflows. The proposed tablet-first architecture covers structured data, audit evidence, alerts, IoT temperature sensing and an agentic layer. Implementation is in progress; the AI layer remains planned.',
     proof: [
       'Contracted enterprise software project; implementation in progress',
-      '33 operational/compliance forms → ~8 modules and ~18–20 workflows',
+      'Operational workflows classified and grouped into modules',
       'Tablet-first architecture with structured data, audit evidence, alerts, IoT temperature sensing and an agentic layer',
       'Implementation is in progress; the AI layer remains planned',
     ],
@@ -62,7 +62,7 @@ export const signals = [
   },
   {
     number: '05',
-    name: 'EVO AI Campus / Cinematic AI',
+    name: 'Cinematic AI',
     label: 'AI ENABLEMENT',
     title: 'Making practical AI workflows usable by business owners.',
     body: 'Cinematic AI brought 40 business owners together in Ciudad Juárez for a paid live session at approximately US$150 per attendee, focused on practical generative AI workflows and applied enablement.',
@@ -83,7 +83,7 @@ export const signalsEs = [
     body: 'Proyecto de software empresarial contratado para un operador de comedores industriales: discovery, mapeo de procesos, arquitectura de solución y planeación de entrega. Revisé y clasifiqué funcionalmente 33 formatos operativos y de cumplimiento, consolidándolos en aproximadamente 8 módulos y 18–20 workflows. La arquitectura propuesta es tablet-first e incluye datos estructurados, evidencia para auditoría, alertas, sensores IoT de temperatura y una capa agéntica. La implementación está en curso; la capa de IA sigue planeada.',
     proof: [
       'Proyecto de software empresarial contratado; implementación en curso',
-      '33 formatos operativos/compliance → ~8 módulos y ~18–20 workflows',
+      'Flujos operativos clasificados y agrupados en módulos',
       'Arquitectura tablet-first con datos estructurados, evidencia de auditoría, alertas, IoT de temperatura y capa agéntica',
       'Implementación en curso; la capa de IA sigue planeada',
     ],
@@ -127,7 +127,7 @@ export const signalsEs = [
   },
   {
     number: '05',
-    name: 'EVO AI Campus / Cinematic AI',
+    name: 'Cinematic AI',
     label: 'CAPACITACIÓN EN IA',
     title: 'Hacer utilizables workflows prácticos de IA para dueños de negocio.',
     body: 'Cinematic AI reunió a 40 dueños de negocio en Ciudad Juárez en una sesión presencial pagada de aproximadamente US$150 por asistente, enfocada en workflows prácticos de IA generativa y enablement aplicado.',
