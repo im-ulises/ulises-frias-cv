@@ -1,5 +1,5 @@
 @import url('https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Newsreader:ital,wght@1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Newsreader:ital,wght@1,300;1,400&display=swap');
 /* Personal brand: warm white, deep ink and restrained olive. Type system: Fraunces, Switzer and Newsreader Italic. */
 /* Editorial personal archive. All selectors are scoped to the portfolio, not the printable CV. */
 .editorial-site{--ed-bg:#f8f6f2;--ed-panel:#efede8;--ed-line:#d7d3ca;--ed-text:#161e2e;--ed-muted:#55534f;--ed-accent:#596348;background:var(--ed-bg);color:var(--ed-text);min-height:100vh;font-family:Switzer,Arial,sans-serif;line-height:1.6;letter-spacing:-.012em}
@@ -419,7 +419,7 @@
 /* Compact editorial hero, with a legible true italic rather than calligraphy. */
 .editorial-site .ed-hero{min-height:0;padding:46px 0 44px}
 .editorial-site .ed-hero h1{font-size:clamp(42px,6.3vw,86px);line-height:1.04;letter-spacing:-.055em;margin:19px 0 21px}
-.editorial-site :is(.ed-hero h1,.ed-film h2,.ed-section h2) em{font-family:var(--ed-script);font-style:italic;font-weight:500;font-variation-settings:normal;letter-spacing:-.035em}
+.editorial-site :is(.ed-hero h1,.ed-film h2,.ed-section h2) em{font-family:var(--ed-script);font-style:italic;font-weight:300;font-variation-settings:normal;letter-spacing:-.035em}
 .editorial-site .ed-hero h1 em{display:inline-block;font-size:.98em;line-height:1.12;margin-top:0;color:var(--ed-accent);max-width:100%}
 .editorial-site .ed-hero-bottom{gap:16px}
 .editorial-site .ed-hero .ed-intro{font-size:16px;line-height:1.55;max-width:650px;margin:0}
@@ -433,4 +433,73 @@
  .editorial-site .ed-hero h1 em{font-size:1.02em;line-height:1.12}
  .editorial-site .ed-hero .ed-intro{font-size:14px}
  .editorial-site .ed-hero-bottom{gap:14px}
+}
+
+/* Editorial rhythm: a 12-column composition, deliberate whitespace and quiet hierarchy. */
+@media screen{
+  .editorial-site{--ed-gutter:clamp(20px,4.5vw,64px);--ed-grid-gap:clamp(18px,2.6vw,36px);--ed-section-space:clamp(54px,6.5vw,100px)}
+  .editorial-site .ed-main,.editorial-site .ed-footer{width:100%;max-width:1440px;padding-inline:var(--ed-gutter)}
+  .editorial-site .ed-header{padding-inline:max(var(--ed-gutter),calc((100vw - 1440px)/2 + var(--ed-gutter)))}
+  .editorial-site .ed-hero{padding-block:52px 48px}
+  .editorial-site .ed-hero h1{margin-block:22px 24px;font-weight:400}
+  .editorial-site .ed-hero h1 em{font-weight:300;letter-spacing:-.025em}
+  .editorial-site .ed-hero-bottom{gap:20px}
+  .editorial-site .ed-section{padding-block:var(--ed-section-space);border-bottom:1px solid var(--ed-line)}
+  .editorial-site .ed-section-heading{margin-bottom:clamp(28px,4vw,50px);gap:var(--ed-grid-gap)}
+  .editorial-site .ed-section-heading>div{width:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--ed-grid-gap);align-items:end}
+  .editorial-site .ed-section-heading>div>.ed-kicker{grid-column:1/-1;margin-bottom:14px}
+  .editorial-site .ed-section-heading h2{grid-column:1/8;margin:0;line-height:1.09;font-size:clamp(38px,4.6vw,65px);font-weight:400;text-wrap:balance}
+  .editorial-site .ed-section-heading .ed-work-intro{grid-column:8/-1;margin:0;font-size:15px;font-weight:400;line-height:1.7;max-width:44ch}
+  .editorial-site .ed-proof{padding-block:34px 39px}
+  .ed-proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ed-grid-gap)}
+  .ed-proof-item{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;padding:3px 0}
+  .ed-proof-item+.ed-proof-item{border-left:1px solid var(--ed-line);padding-left:var(--ed-grid-gap)}
+  .ed-proof-item .ed-kicker{color:var(--ed-accent);font-weight:500}
+  .ed-proof-number{font:400 clamp(44px,5.2vw,76px)/1 var(--ed-display);letter-spacing:-.055em;color:var(--ed-text)}
+  .ed-proof-item p{font-size:14px;line-height:1.65;margin:0;max-width:37ch;color:var(--ed-muted)}
+  .ed-proof-item .ed-textlink{font-size:13px}
+  .editorial-site :is(.ed-area-cards,.ed-media-grid,.ed-notes){gap:var(--ed-grid-gap)}
+  .editorial-site :is(.ed-area-card,.ed-media-card,.ed-notes article){padding:clamp(23px,2.7vw,38px);gap:20px}
+  .editorial-site :is(.ed-area-card,.ed-media-card,.ed-notes article){background:#fffdf9;border-color:#dedbd3}
+  .editorial-site .ed-area-card h3,.editorial-site .ed-notes h3{line-height:1.15;font-size:clamp(26px,2.8vw,37px)}
+  .editorial-site :is(.ed-area-card,.ed-notes article,.ed-media-card)>p{line-height:1.7;max-width:45ch}
+  .editorial-site .ed-area-card li{padding-block:13px}
+  .editorial-site .ed-about-grid{gap:clamp(40px,7vw,100px);align-items:start}
+  .editorial-site .ed-about-copy h2{font-weight:400;margin-bottom:30px}
+  .editorial-site .ed-about-copy>p{line-height:1.75;margin-bottom:21px;max-width:59ch}
+  .editorial-site .ed-about-grid.ed-about-no-film{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--ed-grid-gap)}
+  .editorial-site .ed-about-no-film .ed-about-copy{grid-column:2/10}
+  .editorial-site .ed-project-list{gap:var(--ed-grid-gap)}
+  .editorial-site .ed-project-wide{padding:clamp(24px,3vw,44px);gap:clamp(24px,4vw,56px)}
+  .editorial-site .ed-project-overview,.editorial-site .ed-project-scope{gap:17px}
+  .editorial-site .ed-project-scope{padding-left:var(--ed-grid-gap)}
+  .editorial-site .ed-project-wide .ed-role{gap:9px;margin-top:10px}
+  .editorial-site .ed-resume-section{padding-block:clamp(40px,5vw,72px)}
+  .editorial-site .ed-resume-entry{grid-template-columns:minmax(135px,24%) minmax(0,1fr);gap:var(--ed-grid-gap);padding-block:30px}
+  .editorial-site .ed-resume-entry>div{max-width:76ch}
+  .editorial-site .ed-resume-entry p,.editorial-site .ed-resume-entry li{line-height:1.72}
+  .editorial-site .ed-resume-skills{gap:24px var(--ed-grid-gap)}
+  .editorial-site .ed-contact p{max-width:62ch;line-height:1.7}
+  @media(max-width:960px){
+    .editorial-site .ed-section-heading h2{grid-column:1/9}
+    .editorial-site .ed-section-heading .ed-work-intro{grid-column:1/10;margin-top:14px}
+    .editorial-site .ed-area-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .editorial-site .ed-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:760px){
+    .editorial-site{--ed-gutter:22px;--ed-grid-gap:22px;--ed-section-space:58px}
+    .editorial-site .ed-hero{padding-block:40px 36px}
+    .editorial-site .ed-hero h1{margin-block:18px 20px}
+    .editorial-site .ed-section-heading>div{display:block}
+    .editorial-site .ed-section-heading>div>.ed-kicker{display:block;margin-bottom:13px}
+    .editorial-site .ed-section-heading h2{font-size:clamp(36px,9vw,49px);text-wrap:initial}
+    .editorial-site .ed-section-heading .ed-work-intro{margin-top:14px}
+    .editorial-site :is(.ed-area-cards,.ed-notes){grid-template-columns:1fr}
+    .ed-proof-grid{grid-template-columns:1fr;gap:18px}
+    .ed-proof-item+.ed-proof-item{border-left:0;border-top:1px solid var(--ed-line);padding:18px 0 0}
+    .editorial-site .ed-proof{padding-block:29px 34px}
+    .editorial-site .ed-about-grid.ed-about-no-film{display:block}
+    .editorial-site .ed-project-scope{padding-left:0}
+    .editorial-site .ed-resume-entry{grid-template-columns:1fr;gap:10px;padding-block:24px}
+  }
 }
