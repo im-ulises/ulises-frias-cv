@@ -1,11 +1,12 @@
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { ArrowUpRight, Download, Film, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { experience, experienceEs, profile } from './data/profile';
 import './portfolio-v2.css';
 
 type Language = 'en' | 'es';
-type Props = { language: Language; setLanguage: (language: Language) => void };
+type Props = { language: Language; setLanguage: (language: Language) => void; resume?: ReactNode };
 type Category = 'creative' | 'product' | 'ai';
 type Copy = [string, string];
 type Project = { id: string; name: Copy; label: Copy; tags: Category[]; year: string; summary: Copy; role: Copy; decisions: Copy; evidence: Copy; status: Copy; metric: Copy };
@@ -103,7 +104,7 @@ function MediaPlayer({asset,es,preview=false}:{asset:MediaAsset;es:boolean;previ
   </figure>;
 }
 
-export default function PortfolioV2({language,setLanguage}:Props) {
+export default function PortfolioV2({language,setLanguage,resume}:Props) {
   const es = language === 'es';
   const t = (c: Copy) => c[es ? 1 : 0];
   const [menu,setMenu] = useState(false);
@@ -117,17 +118,19 @@ export default function PortfolioV2({language,setLanguage}:Props) {
   const workIndex = pathname === '/work';
   const isNotes = pathname === '/notes';
   const isAbout = pathname === '/about';
-  const unknown = !home && !workIndex && !group && !project && !isNotes && !isAbout;
+  const isResume = /^\/resume(?:\/|$)/.test(pathname);
+  const unknown = !home && !workIndex && !group && !project && !isNotes && !isAbout && !isResume;
   const links = [['/about',es?'Acerca de':'About'],['/work',es?'Proyectos':'Work'],['/notes',es?'Notas':'Notes'],['/#contact',es?'Contacto':'Contact']];
   const history = es ? experienceEs : experience;
   return <div className="editorial-site" id="top">
     <header className="ed-header">
       <Link to="/" className="ed-brand" onClick={()=>setMenu(false)}>Ulises Frías<span>.</span></Link>
       <button type="button" className="ed-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-controls="ed-nav" aria-label={es?'Menú':'Menu'}>{menu?<X size={21}/>:<Menu size={21}/>}</button>
-      <nav id="ed-nav" className={menu?'is-open':''} aria-label={es?'Navegación principal':'Main navigation'}>{links.map(([id,label])=><Link key={id} to={id} aria-current={pathname===id||(id==='/work'&&pathname.startsWith('/work/'))?'page':undefined} onClick={()=>setMenu(false)}>{label}</Link>)}<Link to="/resume" onClick={()=>setMenu(false)}>{es?'CV':'Résumé'} <ArrowUpRight size={13}/></Link></nav>
+      <nav id="ed-nav" className={menu?'is-open':''} aria-label={es?'Navegación principal':'Main navigation'}>{links.map(([id,label])=><Link key={id} to={id} aria-current={pathname===id||(id==='/work'&&pathname.startsWith('/work/'))?'page':undefined} onClick={()=>setMenu(false)}>{label}</Link>)}<Link to="/resume" aria-current={isResume?'page':undefined} onClick={()=>setMenu(false)}>{es?'CV':'Résumé'} <ArrowUpRight size={13}/></Link></nav>
       <div className="ed-language" aria-label={es?'Idioma':'Language'}><button type="button" aria-pressed={!es} onClick={()=>setLanguage('en')}>EN</button><span>/</span><button type="button" aria-pressed={es} onClick={()=>setLanguage('es')}>ES</button></div>
     </header>
-    <main className="ed-main">
+    <main className={"ed-main"+(isResume?" ed-main-resume":"")}>
+      {isResume && resume}
       {home && <section className="ed-hero" aria-labelledby="hero-title">
         <div className="ed-kicker"><span className="ed-dot"/> {es?'IA APLICADA · PRODUCTO · TECNOLOGÍA CREATIVA':'APPLIED AI · PRODUCT · CREATIVE TECHNOLOGY'}</div>
         <h1 id="hero-title">{es?'Convierto la IA en productos.':'Turning AI into products.'}<br/><em>{es?'Y soluciones reales.':'And real-world solutions.'}</em></h1>
