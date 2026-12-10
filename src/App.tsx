@@ -377,8 +377,6 @@ function Resume() {
   const summary = (summaries[track] || summaries.general)[es ? 1 : 0];
   const order = track === 'creative' ? [1,0,3,2] : track === 'product' ? [1,2,0,3] : track === 'deployment' ? [2,1,0,3] : [1,0,2,3];
   const orderedExperience = order.map(i => displayedExperience[i]);
-  const currentExperience = orderedExperience.slice(0, 3);
-  const earlierExperience = orderedExperience.slice(3);
   const downloadATS = () => {
     const sections = ['Ulises Frías', title, profile.email, profile.portfolio, profile.linkedin, profile.github, summary,
       es ? 'TRABAJO SELECCIONADO' : 'SELECTED WORK',
@@ -392,78 +390,58 @@ function Resume() {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
-  return <>
-    <Header/>
-    <main className="resume-page">
-      <div className="resume-actions">
-        <Link to="/">← {es ? 'Volver al sitio' : 'Back to site'}</Link>
-        <div className="resume-downloads"><Link to="/resume/creative">{es?'Creatividad':'Creative'}</Link><Link to="/resume/product">{es?'Producto':'Product'}</Link><Link to="/resume/deployment">{es?'IA':'AI'}</Link><button type="button" onClick={downloadATS}>{es ? 'Descargar texto ATS' : 'Download ATS text'}</button><button onClick={() => window.print()} title={es ? 'Abrir el diálogo de impresión para guardar como PDF' : 'Open the print dialog to save as PDF'}><Download size={14}/> {es ? 'Imprimir / Guardar PDF' : 'Print / Save PDF'}</button></div>
+  const tracks = [
+    ['general', es?'General':'General'],
+    ['deployment', es?'Implementación de IA':'AI Deployment'],
+    ['product', es?'Producto y estrategia':'Product & Strategy'],
+    ['creative', es?'Tecnología creativa':'Creative Technology'],
+  ];
+  return <article className="ed-resume" aria-labelledby="resume-title">
+    <header className="ed-resume-hero">
+      <span className="ed-kicker">{es?'EXPERIENCIA PROFESIONAL':'PROFESSIONAL EXPERIENCE'}</span>
+      <h1 id="resume-title">Ulises Frías<span>.</span></h1>
+      <p className="ed-resume-title">{title}</p>
+      <p className="ed-resume-summary">{summary}</p>
+      <div className="ed-resume-contact">
+        <span>{es?'México · Inglés / Español':'Mexico · English / Spanish'}</span>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href={profile.portfolio}>ulisesfrias.com</a>
+        <a href={profile.linkedin}>LinkedIn <ArrowUpRight size={13}/></a>
+        <a href={profile.github}>GitHub <ArrowUpRight size={13}/></a>
       </div>
-      <section className="resume-header">
-        <div>
-          <p className="eyebrow">{title}</p>
-          <h1>Ulises Frías</h1>
-          <p className="resume-position">{es ? 'IA aplicada · Producto · Tecnología creativa' : 'Applied AI · Product · Creative Technology'}</p>
-        </div>
-        <div className="resume-contact">
-          {es ? 'Inglés / Español' : 'English / Spanish'}<br/>
-          <a href={`mailto:${profile.email}`}>{profile.email}</a><br/>
-          <a href={profile.portfolio}>ulisesfrias.com</a><br/>
-          <a href={profile.linkedin}>LinkedIn · Ulises Frías</a><br/>
-          <a href={profile.github}>github.com/im-ulises</a>
-        </div>
-      </section>
-      <div className="resume-rule"/>
-      <section className="resume-summary">
-        <h2>{es ? 'Perfil' : 'Profile'}</h2>
-        <p>{summary}</p>
-      </section>
-      <div className="resume-columns">
-        <section className="resume-selected">
-          <h2>{es ? 'Trabajo seleccionado' : 'Selected work'}</h2>
-          {primaryWork.map(s => <div className="resume-item" key={s.name}>
-            <span className="resume-signal-label">{s.label}</span>
-            <h3>{s.name}</h3>
-            <p className="resume-work-title">{s.title}</p>
-            <p className="resume-work-body">{s.body}</p>
-            <ul className="resume-bullets">{s.proof.map(item => <li key={item}>{item}</li>)}</ul>
-          </div>)}
-        </section>
-        <section>
-          <h2>{es ? 'Experiencia reciente' : 'Recent experience'}</h2>
-          {currentExperience.map(item => <div className="resume-item" key={`${item.company}-${item.year}`}>
-            <div className="resume-date">{item.year}</div>
-            <h3>{item.company}</h3>
-            <p className="resume-role">{item.role}</p>
-            <p>{item.description}</p>
-            <ul className="resume-bullets">{item.bullets.map(b => <li key={b}>{b}</li>)}</ul>
-          </div>)}
-        </section>
+    </header>
+    <div className="ed-resume-toolbar">
+      <div className="ed-resume-tracks" aria-label={es?'Enfoque del CV':'Résumé focus'}>
+        {tracks.map(([id,label])=><Link key={id} to={id==='general'?'/resume':'/resume/'+id} aria-current={track===id?'page':undefined}>{label}</Link>)}
       </div>
-
-      <section className="resume-earlier">
-        <h2>{es ? 'Experiencia anterior' : 'Earlier experience'}</h2>
-        <div className="resume-earlier-grid">
-          {earlierExperience.map(item => <div className="resume-earlier-item" key={`${item.company}-${item.year}`}>
-            <div className="resume-date">{item.year}</div>
-            <h3>{item.company}</h3>
-            <p className="resume-role">{item.role}</p>
-            <p>{item.description}</p>
-          </div>)}
-        </div>
+      <div className="ed-resume-downloads">
+        <button className="ed-secondary" type="button" onClick={downloadATS}>{es?'Texto ATS':'ATS text'} <Download size={15}/></button>
+        <button className="ed-primary" type="button" onClick={()=>window.print()}>{es?'Guardar PDF':'Save PDF'} <Download size={15}/></button>
+      </div>
+    </div>
+    <div className="ed-resume-content">
+      <section className="ed-resume-section">
+        <h2>{es?'Experiencia':'Experience'}<span>.</span></h2>
+        {orderedExperience.map(item=><article className="ed-resume-entry" key={item.company+'-'+item.year}>
+          <span className="ed-year">{item.year}</span>
+          <div><h3>{item.company}</h3><p className="ed-resume-role">{item.role}</p><p>{item.description}</p>
+          <ul>{item.bullets.map(b=><li key={b}>{b}</li>)}</ul></div>
+        </article>)}
       </section>
-
-      <section className="resume-skills">
-        <h2>{es ? 'Capacidades principales' : 'Core capabilities'}</h2>
-        <div className="resume-skills-grid">
-          {Object.entries(displayedSkills).map(([group, items]) => <div className="resume-skill-group" key={group}>
-            <h3>{group}</h3>
-            <p>{items.join(' · ')}</p>
-          </div>)}
-        </div>
+      <section className="ed-resume-section">
+        <h2>{es?'Proyectos seleccionados':'Selected work'}<span>.</span></h2>
+        {primaryWork.map(s=><article className="ed-resume-entry ed-resume-project" key={s.name}>
+          <span className="ed-kicker">{s.label}</span>
+          <div><h3>{s.name}</h3><p className="ed-resume-role">{s.title}</p><p>{s.body}</p>
+          <ul>{s.proof.map(item=><li key={item}>{item}</li>)}</ul></div>
+        </article>)}
       </section>
-    </main>
-  </>;
+      <section className="ed-resume-section ed-resume-capabilities">
+        <h2>{es?'Capacidades':'Capabilities'}<span>.</span></h2>
+        <div className="ed-resume-skills">{Object.entries(displayedSkills).map(([group,items])=><div key={group}><h3 className="ed-kicker">{group}</h3><p>{items.join(' · ')}</p></div>)}</div>
+      </section>
+    </div>
+  </article>;
 }
 
 function Footer() {
@@ -510,6 +488,6 @@ export default function App() {
   }, [language, location.pathname]);
 
   return <LanguageContext.Provider value={{ language, setLanguage }}>
-    {/^\/resume(?:\/|$)/.test(location.pathname) ? <Resume/> : <PortfolioV2 language={language} setLanguage={setLanguage}/>}
+    <PortfolioV2 language={language} setLanguage={setLanguage} resume={/^\/resume(?:\/|$)/.test(location.pathname)?<Resume/>:undefined}/>
   </LanguageContext.Provider>;
 }
