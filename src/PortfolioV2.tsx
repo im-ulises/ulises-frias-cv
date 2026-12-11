@@ -4,6 +4,8 @@ import { ArrowUpRight, Download, Film, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { experience, experienceEs, profile } from './data/profile';
 import './portfolio-v2.css';
+import { CaseStudies, caseStudies } from './CaseStudies';
+import './case-studies.css';
 
 type Language = 'en' | 'es';
 type Props = { language: Language; setLanguage: (language: Language) => void; resume?: ReactNode };
@@ -93,7 +95,7 @@ const projectMedia:Record<string,MediaAsset[]> = {
   campus:[asset('campus-demo',['Applied AI workshop','Taller de IA aplicada'],['Approved footage of practical AI education.','Material autorizado de formación práctica en IA.'],import.meta.env.VITE_CAMPUS_VIDEO_URL,import.meta.env.VITE_CAMPUS_VIDEO_POSTER,import.meta.env.VITE_CAMPUS_VIDEO_CAPTIONS)],
 };
 const featuredMedia = ['evo','ai-marketing','forge'];
-const selectedAIRepositories = ['Crobi Marketing','Crobi Chief','Forge Link','Forge University','EVO Film AI','Dev Factory'];
+const selectedAIRepositories = caseStudies.map(c=>c.name);
 function MediaPlayer({asset,es,preview=false}:{asset:MediaAsset;es:boolean;preview?:boolean}) {
   const [failed,setFailed] = useState(false);
   if(!asset.src&&!preview)return null;
@@ -116,28 +118,30 @@ export default function PortfolioV2({language,setLanguage,resume}:Props) {
   const projectGroup = project && groups.find(g=>g.items.includes(project.id));
   const home = pathname === '/';
   const workIndex = pathname === '/work';
+  const isCases = pathname === '/case-studies' || pathname.startsWith('/case-studies/');
   const isNotes = pathname === '/notes';
   const isAbout = pathname === '/about';
   const isResume = /^\/resume(?:\/|$)/.test(pathname);
-  const unknown = !home && !workIndex && !group && !project && !isNotes && !isAbout && !isResume;
-  const links = [['/about',es?'Acerca de':'About'],['/work',es?'Proyectos':'Work'],['/notes',es?'Notas':'Notes'],['/#contact',es?'Contacto':'Contact']];
+  const unknown = !home && !workIndex && !group && !project && !isNotes && !isAbout && !isResume && !isCases;
+  const links = [['/about',es?'Acerca de':'About'],['/work',es?'Proyectos':'Work'],['/case-studies',es?'Casos':'Case studies'],['/notes',es?'Notas':'Notes'],['/#contact',es?'Contacto':'Contact']];
   const history = es ? experienceEs : experience;
   return <div className="editorial-site" id="top">
     <header className="ed-header">
       <Link to="/" className="ed-brand" onClick={()=>setMenu(false)}>Ulises Frías<span>.</span></Link>
       <button type="button" className="ed-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-controls="ed-nav" aria-label={es?'Menú':'Menu'}>{menu?<X size={21}/>:<Menu size={21}/>}</button>
-      <nav id="ed-nav" className={menu?'is-open':''} aria-label={es?'Navegación principal':'Main navigation'}>{links.map(([id,label])=><Link key={id} to={id} aria-current={pathname===id||(id==='/work'&&pathname.startsWith('/work/'))?'page':undefined} onClick={()=>setMenu(false)}>{label}</Link>)}<Link to="/resume" aria-current={isResume?'page':undefined} onClick={()=>setMenu(false)}>{es?'CV':'Résumé'} <ArrowUpRight size={13}/></Link></nav>
+      <nav id="ed-nav" className={menu?'is-open':''} aria-label={es?'Navegación principal':'Main navigation'}>{links.map(([id,label])=><Link key={id} to={id} aria-current={pathname===id||(id==='/work'&&pathname.startsWith('/work/'))||(id==='/case-studies'&&isCases)?'page':undefined} onClick={()=>setMenu(false)}>{label}</Link>)}<Link to="/resume" aria-current={isResume?'page':undefined} onClick={()=>setMenu(false)}>{es?'CV':'Résumé'} <ArrowUpRight size={13}/></Link></nav>
       <div className="ed-language" aria-label={es?'Idioma':'Language'}><button type="button" aria-pressed={!es} onClick={()=>setLanguage('en')}>EN</button><span>/</span><button type="button" aria-pressed={es} onClick={()=>setLanguage('es')}>ES</button></div>
     </header>
     <main className={"ed-main"+(isResume?" ed-main-resume":"")}>
       {isResume && resume}
+      {isCases && <CaseStudies es={es} pathname={pathname}/>}
       {home && <section className="ed-hero" aria-labelledby="hero-title">
         <div className="ed-kicker"><span className="ed-dot"/> {es?'IA APLICADA · PRODUCTO · TECNOLOGÍA CREATIVA':'APPLIED AI · PRODUCT · CREATIVE TECHNOLOGY'}</div>
         <h1 id="hero-title">{es?'Convierto la IA en productos.':'Turning AI into products.'}<br/><em>{es?'Y soluciones reales.':'And real-world solutions.'}</em></h1>
         <div className="ed-hero-bottom"><p className="ed-intro">{es?'Combino desarrollo de producto, implementación de IA y tecnología creativa para convertir necesidades de clientes en soluciones útiles.':'I combine product development, AI deployment and creative technology to turn customer needs into useful solutions.'}</p>
-        <div className="ed-hero-links"><Link to="/work" className="ed-primary">{es?'Ver casos de estudio':'Explore case studies'} <ArrowUpRight size={17}/></Link><Link to="/resume" className="ed-secondary">{es?'Ver CV':'View résumé'} <ArrowUpRight size={17}/></Link></div></div>
+        <div className="ed-hero-links"><Link to="/case-studies" className="ed-primary">{es?'Ver casos de estudio':'Explore case studies'} <ArrowUpRight size={17}/></Link><Link to="/resume" className="ed-secondary">{es?'Ver CV':'View résumé'} <ArrowUpRight size={17}/></Link></div></div>
       </section>}
-      {home && <section className="ed-section ed-proof" aria-label={es?'Experiencia seleccionada':'Selected experience'}><div className="ed-proof-grid"><article className="ed-proof-item"><span className="ed-kicker">{es?'PROYECTOS DE IA SELECCIONADOS':'SELECTED AI PROJECTS'}</span><strong className="ed-proof-number">{selectedAIRepositories.length}</strong><p>{selectedAIRepositories.join(' · ')}</p><p>{es?'Repositorios en distintas etapas; no equivalen a productos lanzados.':'Repositories at different development stages; not a count of launched products.'}</p></article><article className="ed-proof-item"><span className="ed-kicker">CINEMATIC AI</span><strong className="ed-proof-number">40</strong><p>{es?'Dueños de negocio asistentes al taller presencial.':'Business owners attending a paid live workshop.'}</p><Link className="ed-textlink" to={projectPath('campus')}>{es?'Ver evento':'Explore event'} <ArrowUpRight size={15}/></Link>{projectMedia.campus[0].src&&<a className="ed-textlink" href={projectMedia.campus[0].src} target="_blank" rel="noreferrer">{es?'Ver video':'Watch video'} <ArrowUpRight size={15}/></a>}</article><article className="ed-proof-item"><span className="ed-kicker">{es?'EXPERIENCIA EMPRESARIAL':'ENTREPRENEURIAL EXPERIENCE'}</span><strong className="ed-proof-number">2017</strong><p>{es?'Año de cofundación de Evo Studios.':'Year I co-founded Evo Studios.'}</p></article></div></section>}
+      {home && <section className="ed-section ed-proof" aria-label={es?'Experiencia seleccionada':'Selected experience'}><div className="ed-proof-grid"><article className="ed-proof-item"><span className="ed-kicker">{es?'PROYECTOS DE IA SELECCIONADOS':'SELECTED AI PROJECTS'}</span><strong className="ed-proof-number">{selectedAIRepositories.length}</strong><p>{es?'Software empresarial, agentes de IA, infraestructura distribuida y herramientas de ingeniería.':'Enterprise software, AI agents, distributed infrastructure and engineering tools.'}</p><p>{es?'Proyectos en distintas etapas; no equivalen a productos lanzados.':'Projects at different development stages; not a count of launched products.'}</p><Link className="ed-textlink" to="/case-studies">{es?'Ver casos de estudio':'Explore case studies'} <ArrowUpRight size={15}/></Link></article><article className="ed-proof-item"><span className="ed-kicker">CINEMATIC AI</span><strong className="ed-proof-number">40</strong><p>{es?'Dueños de negocio asistentes al taller presencial.':'Business owners attending a paid live workshop.'}</p><Link className="ed-textlink" to={projectPath('campus')}>{es?'Ver evento':'Explore event'} <ArrowUpRight size={15}/></Link>{projectMedia.campus[0].src&&<a className="ed-textlink" href={projectMedia.campus[0].src} target="_blank" rel="noreferrer">{es?'Ver video':'Watch video'} <ArrowUpRight size={15}/></a>}</article><article className="ed-proof-item"><span className="ed-kicker">{es?'EXPERIENCIA EMPRESARIAL':'ENTREPRENEURIAL EXPERIENCE'}</span><strong className="ed-proof-number">2017</strong><p>{es?'Año de cofundación de Evo Studios.':'Year I co-founded Evo Studios.'}</p></article></div></section>}
       {(home||workIndex)&&<section id="media" className="ed-section ed-media-section" aria-labelledby="media-title">
         <div className="ed-section-heading"><div><span className="ed-kicker">{es?'EVIDENCIA DE TRABAJO':'WORK IN PRACTICE'}</span><h2 id="media-title">{es?'Del concepto a la ejecución.':'From concept to execution.'}</h2><p className="ed-work-intro">{es?'Casos de producción creativa, producto y sistemas de IA.':'Creative production, product development and AI systems case studies.'}</p></div></div>
         {(reel.src||mediaPreview)&&<div className="ed-media-reel"><MediaPlayer asset={reel} es={es} preview={mediaPreview}/></div>}

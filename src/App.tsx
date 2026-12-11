@@ -381,6 +381,7 @@ function Resume() {
     const sections = ['Ulises Frías', title, profile.email, profile.portfolio, profile.linkedin, profile.github, summary,
       es ? 'TRABAJO SELECCIONADO' : 'SELECTED WORK',
       ...primaryWork.flatMap(item => [item.name + ' — ' + item.title, item.body, ...item.proof.map(p => '- ' + p)]),
+      es ? 'CASOS DE ESTUDIO TÉCNICOS: https://ulisesfrias.com/case-studies' : 'TECHNICAL CASE STUDIES: https://ulisesfrias.com/case-studies',
       es ? 'EXPERIENCIA' : 'EXPERIENCE',
       ...orderedExperience.flatMap(item => [item.company + ' | ' + item.role + ' | ' + item.year, item.description, ...item.bullets.map(b => '- ' + b)]),
       es ? 'CAPACIDADES' : 'SKILLS',
@@ -436,6 +437,12 @@ function Resume() {
           <ul>{s.proof.map(item=><li key={item}>{item}</li>)}</ul></div>
         </article>)}
       </section>
+      <section className="ed-resume-section ed-resume-case-studies">
+        <h2>{es?'Proyectos de IA e ingeniería':'Selected AI & engineering projects'}<span>.</span></h2>
+        <p>{es?'Software empresarial, agentes con gobernanza, infraestructura distribuida e integraciones de IA. Explora el problema, mi contribución, arquitectura, despliegue y evidencia de cada caso.':'Enterprise workflow software, governed AI agents, distributed infrastructure and applied AI integrations. Explore the challenge, my contribution, architecture, deployment and evidence for each project.'}</p>
+        <Link className="ed-primary case-resume-button" to="/case-studies">{es?'Ver casos de estudio':'Explore case studies'} <ArrowUpRight size={15}/></Link>
+        <a className="case-print-url" href="https://ulisesfrias.com/case-studies">ulisesfrias.com/case-studies</a>
+      </section>
       <section className="ed-resume-section ed-resume-capabilities">
         <h2>{es?'Capacidades':'Capabilities'}<span>.</span></h2>
         <div className="ed-resume-skills">{Object.entries(displayedSkills).map(([group,items])=><div key={group}><h3 className="ed-kicker">{group}</h3><p>{items.join(' · ')}</p></div>)}</div>
@@ -479,7 +486,7 @@ export default function App() {
     const onResume = /^\/resume(?:\/|$)/.test(location.pathname);
     const title = onResume
       ? `Ulises Frías — ${language === 'es' ? 'CV' : 'Résumé'}`
-      : 'Ulises Frías — Applied AI & Product Specialist';
+      : location.pathname.startsWith('/case-studies') ? 'Ulises Frías — AI Deployment Case Studies' : 'Ulises Frías — Applied AI & Product Specialist';
     const description = language === 'es'
       ? 'IA aplicada, desarrollo de producto, implementación empresarial y tecnología creativa.'
       : 'Applied AI, product development, enterprise deployment and creative technology.';
