@@ -240,7 +240,7 @@ function Home() {
           <div className="split-title"><h2 id="real-world-title">{es ? 'IA dentro de trabajo comercial real.' : 'AI inside real commercial work.'}</h2></div>
           <div className="split-copy">
             <p className="lead">{es ? <>Requerimiento <span>→</span> viabilidad <span>→</span> workflow <span>→</span> producción <span>→</span> entrega.</> : <>Requirement <span>→</span> feasibility <span>→</span> workflow <span>→</span> production <span>→</span> delivery.</>}</p>
-            <p>{es ? 'En Big Media trabajo entre contexto comercial, creativo y de producción. El punto de partida no es “usar una herramienta de IA”, sino entender qué necesita la campaña, qué esperan los stakeholders y qué puede ejecutarse de forma realista.' : 'At Big Media I work across commercial, creative and production contexts. The starting point is not “use an AI tool”; it is understanding what the campaign needs, what stakeholders expect and what can realistically be executed.'}</p>
+            <p>{es ? 'Para Big Media, cliente de EVO Studios, trabajo entre contexto comercial, creativo y de producción. El punto de partida no es “usar una herramienta de IA”, sino entender qué necesita la campaña, qué esperan los stakeholders y qué puede ejecutarse de forma realista.' : 'For Big Media, a client of EVO Studios, I work across commercial, creative and production contexts. The starting point is not “use an AI tool”; it is understanding what the campaign needs, what stakeholders expect and what can realistically be executed.'}</p>
             <p>{es ? 'Convierto esos requerimientos en workflows de IA técnicamente viables y trabajo dentro de restricciones reales de producción y deadlines de entrega.' : 'I translate those requirements into technically feasible AI workflows and work within real production constraints and delivery deadlines.'}</p>
           </div>
         </div>
@@ -370,12 +370,12 @@ function Resume() {
   const title = (titles[track] || titles.general)[es ? 1 : 0];
   const summaries: Record<string, [string,string]> = {
     creative: ['Evo Studios co-founder with experience in brand strategy, client-facing advertising, creative production and applied AI. From client briefs and commercial scoping to creative direction and delivery.','Cofundador de Evo Studios con experiencia en estrategia de marca, publicidad, producción creativa e IA aplicada. Desde briefs y alcance comercial hasta dirección creativa y entrega.'],
-    deployment: ['Customer-facing experience in enterprise software discovery, workflow mapping, solution design and AI-assisted implementation. Coordinates delivery, technical prototypes and user enablement.','Experiencia en discovery empresarial, mapeo de procesos, diseño de soluciones e implementación asistida por IA. Coordina entregas, prototipos técnicos y capacitación.'],
+    deployment: ['EVO Studios co-founder with customer-facing experience designing purpose-built enterprise AI systems, mapping workflows and coordinating AI-assisted implementation across advertising, healthcare and entertainment. Owns discovery through delivery and user enablement.','Cofundador de EVO Studios con experiencia directa con clientes en diseño de sistemas empresariales con IA a la medida, mapeo de procesos e implementación asistida por IA en publicidad, salud y entretenimiento. Lidera desde el diagnóstico hasta la entrega y capacitación.'],
     product: ['Experience in product discovery, commercial scoping, creative strategy and AI product development. Translates customer problems into scoped products and coordinates execution.','Experiencia en discovery de producto, alcance comercial, estrategia creativa y desarrollo de productos con IA. Convierte necesidades de clientes en productos y coordina su ejecución.'],
     general: ['Customer-facing product and applied AI specialist with a background in enterprise discovery, AI-assisted prototyping, creative production and end-to-end client delivery. Co-founder of Evo Studios.','Especialista en producto e IA aplicada con experiencia en discovery empresarial, prototipado asistido por IA, producción creativa y entrega integral a clientes. Cofundador de Evo Studios.'],
   };
   const summary = (summaries[track] || summaries.general)[es ? 1 : 0];
-  const order = track === 'creative' ? [1,0,3,2] : track === 'product' ? [1,2,0,3] : track === 'deployment' ? [2,1,0,3] : [1,0,2,3];
+  const order = track === 'creative' ? [0,2,1] : [0,1,2];
   const orderedExperience = order.map(i => displayedExperience[i]);
   const downloadATS = () => {
     const sections = ['Ulises Frías', title, profile.email, profile.portfolio, profile.linkedin, profile.github, summary,
