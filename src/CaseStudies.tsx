@@ -73,6 +73,67 @@ export const caseStudies: CaseStudy[] = [
     "related": "/work/project/bosur"
   },
   {
+    "id": "hospitality-ai",
+    "name": "Hospitality & Wellness AI",
+    "category": [
+      "Conversational AI · Hospitality & wellness",
+      "IA conversacional · Hospitalidad y bienestar"
+    ],
+    "status": [
+      "In development",
+      "En desarrollo"
+    ],
+    "challenge": [
+      "Spas and boutique hotels rely on timely, personalized communication to turn inquiries into reservations and keep appointments organized. Repetitive calls, booking requests and confirmations can consume staff time and leave guests waiting.",
+      "Los spas y hoteles boutique dependen de una comunicación oportuna y personalizada para convertir consultas en reservas y organizar citas. Las llamadas, solicitudes de reserva y confirmaciones repetitivas pueden consumir tiempo del personal y dejar esperando a los huéspedes."
+    ],
+    "role": [
+      "Developing an AI-powered customer service and booking solution through EVO Studios, focused on defining hospitality use cases, conversational workflows and integration requirements.",
+      "Desarrollo de una solución de atención y reservas con IA a través de EVO Studios, enfocada en definir casos de uso de hospitalidad, flujos conversacionales y requisitos de integración."
+    ],
+    "solution": [
+      "A conversational AI assistant designed to handle incoming and outgoing calls, answer common guest questions, check availability, schedule appointments or reservations, send reminders and request confirmations. The intended workflow supports rescheduling, cancellations and escalation to staff when a request needs human attention.",
+      "Un asistente de IA conversacional diseñado para gestionar llamadas entrantes y salientes, responder preguntas frecuentes, consultar disponibilidad, agendar citas o reservas, enviar recordatorios y solicitar confirmaciones. El flujo previsto contempla cambios de horario, cancelaciones y transferencia al personal cuando se necesita atención humana."
+    ],
+    "stack": [
+      "Voice AI",
+      "Conversational agents",
+      "Booking integrations (planned)",
+      "Reminders & confirmations (planned)"
+    ],
+    "flow": [
+      [
+        "Guest inquiry or call",
+        "Consulta o llamada"
+      ],
+      [
+        "Conversational AI",
+        "IA conversacional"
+      ],
+      [
+        "Availability & booking",
+        "Disponibilidad y reservas"
+      ],
+      [
+        "Reminders & confirmations",
+        "Recordatorios y confirmaciones"
+      ],
+      [
+        "Staff handoff",
+        "Transferencia al personal"
+      ]
+    ],
+    "evidence": [
+      "Currently in development. The project targets spas and boutique hotels; booking, call and follow-up capabilities describe the intended scope. No live deployment or measured business outcomes are claimed.",
+      "Actualmente en desarrollo. El proyecto se dirige a spas y hoteles boutique; las capacidades de reservas, llamadas y seguimiento describen el alcance previsto. No se afirma un despliegue en producción ni resultados empresariales medidos."
+    ],
+    "lesson": [
+      "Design the assistant around the guest journey rather than isolated conversations. Booking availability and confirmations should come from authorized business systems, with clear escalation to staff and consent-based follow-up. Proposed success measures include booking completion, missed calls, confirmation rate and staff time saved.",
+      "Diseñar el asistente alrededor de la experiencia del huésped, no de conversaciones aisladas. La disponibilidad y confirmación deben provenir de sistemas empresariales autorizados, con transferencia clara al personal y seguimiento con consentimiento. Las métricas propuestas incluyen reservas completadas, llamadas perdidas, tasa de confirmación y tiempo ahorrado al personal."
+    ],
+    "related": ""
+  },
+  {
     "id": "crobi-marketing",
     "name": "Crobi Marketing",
     "category": [
