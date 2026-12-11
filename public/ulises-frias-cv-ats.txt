@@ -29,7 +29,7 @@ SELECTED WORK
 BOSUR — Contracted enterprise software implementation
 - Led customer discovery, commercial negotiation, process redesign and AI-assisted implementation. Converted paper procedures into guided software workflows through a reusable FastAPI / PostgreSQL process engine.
 - M3 catalogue: 33 source logbooks, 202 configurable activities and 875 field definitions. Versioned workflows, role-based review, private evidence and audit history.
-- M1/M2 documented functional acceptance in HTTPS staging; main CI passed at the Dec 8, 2026 snapshot. M3 refinements, physical-tablet validation, field pilot and production acceptance pending; runtime AI layer planned.
+- Validated on tablet; currently in pilot testing. Next phase: custom MCP server for Claude and ChatGPT.
 
 Big Media — Client delivery through EVO Studios
 - AI-assisted creative workflows, commercial requirements and real delivery deadlines.

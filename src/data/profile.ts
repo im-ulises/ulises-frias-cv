@@ -15,12 +15,12 @@ export const signals = [
     name: 'BOSUR',
     label: 'CONTRACTED ENTERPRISE IMPLEMENTATION',
     title: 'From paper procedures to a reusable operational platform.',
-    body: 'Led customer discovery, commercial negotiation and AI-assisted implementation of a tablet-first operations platform. Converted paper procedures into guided, auditable software workflows through a shared FastAPI / PostgreSQL process engine. The documented M3 catalogue maps 33 source logbooks into 202 configurable activities and 875 field definitions. M1/M2 accepted in HTTPS staging; M3 refinement and field pilot pending. Runtime AI layer planned.',
+    body: 'Led customer discovery, commercial negotiation and AI-assisted implementation of a tablet-first operations platform. Converted paper procedures into guided, auditable software workflows through a shared FastAPI / PostgreSQL process engine. The documented M3 catalogue maps 33 source logbooks into 202 configurable activities and 875 field definitions. Validated on tablet and currently in pilot testing. A custom MCP server for Claude and ChatGPT is planned.',
     proof: [
       'Contracted enterprise software project; implementation in progress',
       '33 source logbooks mapped to 202 configurable activities and 875 field definitions',
       'FastAPI, PostgreSQL, versioned workflows, role-based review and private evidence',
-      'M1/M2 functional acceptance in HTTPS staging; current main CI passed; field rollout and runtime AI pending',
+      'Pilot testing underway; tablet validated; custom MCP integration for Claude and ChatGPT planned',
     ],
   },
   {
@@ -80,12 +80,12 @@ export const signalsEs = [
     name: 'BOSUR',
     label: 'IMPLEMENTACIÓN EMPRESARIAL CONTRATADA',
     title: 'De procedimientos en papel a una plataforma operativa reutilizable.',
-    body: 'Lideré diagnóstico, negociación comercial e implementación asistida por IA de una plataforma operativa tablet-first. Transformé procedimientos en papel en flujos guiados y auditables mediante un motor compartido con FastAPI y PostgreSQL. El catálogo M3 documenta 33 bitácoras fuente, 202 actividades configurables y 875 definiciones de campos. M1/M2 aceptados en staging HTTPS; pendientes refinamientos M3 y piloto de campo. Capa de IA en ejecución planeada.',
+    body: 'Lideré diagnóstico, negociación comercial e implementación asistida por IA de una plataforma operativa tablet-first. Transformé procedimientos en papel en flujos guiados y auditables mediante un motor compartido con FastAPI y PostgreSQL. El catálogo M3 documenta 33 bitácoras fuente, 202 actividades configurables y 875 definiciones de campos. Validado en tablet y actualmente en pruebas piloto. Servidor MCP personalizado para Claude y ChatGPT planeado.',
     proof: [
       'Proyecto de software empresarial contratado; implementación en curso',
       '33 bitácoras fuente mapeadas a 202 actividades configurables y 875 definiciones de campos',
       'FastAPI, PostgreSQL, flujos versionados, revisión por roles y evidencia privada',
-      'M1/M2 aceptados funcionalmente en staging HTTPS; CI de main aprobado; despliegue en campo y capa de IA pendientes',
+      'Pruebas piloto en curso; tablet validada; integración MCP personalizada para Claude y ChatGPT planeada',
     ],
   },
   {

@@ -12,8 +12,8 @@ export const caseStudies: CaseStudy[] = [
       "Transformación de procesos empresariales"
     ],
     "status": [
-      "M1/M2 accepted in HTTPS staging · M3 implemented in code, refinements pending",
-      "M1/M2 aceptados en staging HTTPS · M3 en código, refinamientos pendientes"
+      "Pilot testing · Tablet validated",
+      "Pruebas piloto · Validado en tablet"
     ],
     "challenge": [
       "An industrial food-service operator relied on paper logbooks for cleaning, food reception, temperature checks and hygiene. The objective was not to copy forms into a screen, but to turn operating procedures into repeatable, traceable work.",
@@ -33,7 +33,7 @@ export const caseStudies: CaseStudy[] = [
       "PostgreSQL / SQLAlchemy",
       "Alembic",
       "S3-compatible storage",
-      "Railway / HTTPS staging",
+      "Railway",
       "GitHub Actions CI"
     ],
     "flow": [
@@ -63,12 +63,12 @@ export const caseStudies: CaseStudy[] = [
       ]
     ],
     "evidence": [
-      "The documented M3 catalogue contains 33 source logbooks, 202 configurable activities and 875 field definitions. Main contains 20 Alembic migrations and passed CI at the Dec 8, 2026 repository snapshot. M1/M2 have documented functional acceptance in HTTPS test/demo staging; M2 recorded 215 API and 99 frontend tests passed plus real HTTPS browser checks. M3 refinements, physical tablet validation, formal field pilot and production acceptance remain open. These are engineering results, not measured customer ROI or regulatory certification.",
-      "El catálogo M3 documenta 33 bitácoras fuente, 202 actividades configurables y 875 definiciones de campos. Main contiene 20 migraciones Alembic y CI aprobado en el corte del 8 de diciembre de 2026. M1/M2 tienen aceptación funcional documentada en staging HTTPS de prueba/demo; M2 registró 215 pruebas API y 99 frontend aprobadas, además de verificaciones reales en navegador HTTPS. Siguen abiertos refinamientos de M3, validación física en tablet, piloto formal y aceptación en producción. Son resultados de ingeniería, no ROI medido ni certificación normativa."
+      "The platform has been validated on tablet and is currently in pilot testing. The documented catalogue covers 33 source logbooks, 202 configurable activities and 875 field definitions.",
+      "La plataforma está validada en tablet y actualmente en pruebas piloto. El catálogo documentado abarca 33 bitácoras fuente, 202 actividades configurables y 875 definiciones de campos."
     ],
     "lesson": [
-      "AI accelerated development, analysis and implementation; the operational runtime intentionally uses deterministic rules for compliance-critical decisions. A future governed AI layer can consume controlled APIs and structured events without replacing authorization, source data or audit history.",
-      "La IA aceleró el análisis, desarrollo e implementación; el runtime operativo usa deliberadamente reglas deterministas para decisiones críticas de cumplimiento. Una futura capa gobernada de IA podrá consumir APIs controladas y eventos estructurados sin sustituir autorización, datos fuente ni historial de auditoría."
+      "The next AI integration is a custom Model Context Protocol (MCP) server designed to connect BOSUR with Claude and ChatGPT. It will expose authorized operational context and tools through controlled APIs while keeping business rules, permissions and audit history in the application.",
+      "La siguiente integración de IA es un servidor personalizado de Model Context Protocol (MCP) diseñado para conectar BOSUR con Claude y ChatGPT. Expondrá contexto operativo y herramientas autorizadas mediante APIs controladas, conservando las reglas de negocio, los permisos y la auditoría en la aplicación."
     ],
     "related": "/work/project/bosur"
   },
@@ -430,8 +430,8 @@ export function CaseStudies({es,pathname}:{es:boolean;pathname:string}) {
         <section><h2>{es?'Mi contribución':'My contribution'}</h2><p>{t(item.role)}</p></section>
         <section><h2>{es?'La solución':'The solution'}</h2><p>{t(item.solution)}</p></section>
         <section className="case-architecture"><h2>{es?'Arquitectura conceptual':'Conceptual architecture'}</h2><p>{es?'Vista simplificada del flujo, no un diagrama de infraestructura en vivo.':'Simplified system flow, not a live infrastructure diagram.'}</p><ol className="case-flow">{item.flow.map((step,i)=><li key={step[0]}><span className="case-flow-number">{String(i+1).padStart(2,'0')}</span><strong>{t(step)}</strong>{i<item.flow.length-1&&<ArrowRight className="case-flow-arrow" size={18} aria-hidden="true"/>}</li>)}</ol><div className="case-stack">{item.stack.map(s=><span key={s}>{s}</span>)}</div></section>
-        <section><h2>{es?'Despliegue y evidencia':'Deployment & evidence'}</h2><p>{t(item.evidence)}</p></section>
-        <section><h2>{es?'Decisión de ingeniería':'Engineering decision'}</h2><p>{t(item.lesson)}</p></section>
+        <section><h2>{item.id==='bosur'?(es?'Estado de implementación':'Deployment status'):(es?'Despliegue y evidencia':'Deployment & evidence')}</h2><p>{t(item.evidence)}</p></section>
+        <section><h2>{item.id==='bosur'?(es?'Siguiente fase: integración de IA':'Next phase: AI integration'):(es?'Decisión de ingeniería':'Engineering decision')}</h2><p>{t(item.lesson)}</p></section>
       </div>
       <section className="sun-evidence-note"><h2>{es?'Evidencia y validación':'Evidence & validation'}</h2><p>{es?'La evidencia corresponde al alcance documentado, no a una auditoría independiente ni a resultados de negocio medidos. No se publican repositorios privados ni materiales de clientes sin autorización.':'Evidence reflects documented scope, not an independent audit or measured business outcomes. Private repositories and customer materials are not published without authorization.'}</p></section>
       <nav className="case-detail-links" aria-label={es?'Más casos':'More case studies'}><Link className="ed-primary" to="/#case-studies">{es?'Todos los casos':'All case studies'} <ArrowUpRight size={15}/></Link>{item.related&&<Link className="ed-secondary" to={item.related}>{es?'Ver detalles y demos adicionales':'Additional project details & demos'} <ArrowUpRight size={15}/></Link>}<Link className="ed-secondary" to="/resume/deployment">{es?'Ver CV':'View résumé'} <ArrowUpRight size={15}/></Link></nav>
