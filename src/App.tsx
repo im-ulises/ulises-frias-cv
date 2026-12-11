@@ -359,7 +359,7 @@ function Resume() {
   const displayedSignals = es ? signalsEs : signals;
   const displayedExperience = es ? experienceEs : experience;
   const displayedSkills = es ? skillsEs : skills;
-  const focus = track === 'creative' ? [3,1,4] : track === 'product' ? [0,2,3] : track === 'deployment' ? [0,1,4,2] : [3,0,2];
+  const focus = track === 'creative' ? [3,1,4] : track === 'product' ? [2,0,3] : track === 'deployment' ? [0,1,2,4] : [0,3,2];
   const primaryWork = focus.map(i => displayedSignals[i]);
   const titles: Record<string, [string,string]> = {
     general: ['Applied AI & Product Specialist','Especialista en IA aplicada y producto'],
@@ -369,13 +369,25 @@ function Resume() {
   };
   const title = (titles[track] || titles.general)[es ? 1 : 0];
   const summaries: Record<string, [string,string]> = {
-    creative: ['Evo Studios co-founder with experience in brand strategy, client-facing advertising, creative production and applied AI. From client briefs and commercial scoping to creative direction and delivery.','Cofundador de Evo Studios con experiencia en estrategia de marca, publicidad, producción creativa e IA aplicada. Desde briefs y alcance comercial hasta dirección creativa y entrega.'],
-    deployment: ['EVO Studios co-founder with business and client delivery experience since 2017. Identifies AI opportunities, scopes enterprise solutions, leads commercial conversations, designs agent and API prototypes, and coordinates implementation and user enablement across advertising, healthcare and entertainment.','Cofundador de EVO Studios con experiencia empresarial y de entrega a clientes desde 2017. Identifica oportunidades de IA, define soluciones empresariales, lidera conversaciones comerciales, diseña prototipos con agentes y APIs y coordina implementación y capacitación en publicidad, salud y entretenimiento.'],
-    product: ['Experience in product discovery, commercial scoping, creative strategy and AI product development. Translates customer problems into scoped products and coordinates execution.','Experiencia en discovery de producto, alcance comercial, estrategia creativa y desarrollo de productos con IA. Convierte necesidades de clientes en productos y coordina su ejecución.'],
-    general: ['Customer-facing product and applied AI specialist with a background in enterprise discovery, AI-assisted prototyping, creative production and end-to-end client delivery. Co-founder of Evo Studios.','Especialista en producto e IA aplicada con experiencia en discovery empresarial, prototipado asistido por IA, producción creativa y entrega integral a clientes. Cofundador de Evo Studios.'],
-  };
+  "creative": [
+    "EVO Studios co-founder with client-facing experience since 2015 across Mexico and the US. Led commercial and creative delivery, coordinated multidisciplinary teams, and introduced AI-enabled production workflows that reduced selected commercial timelines from about one month to one day.",
+    "Cofundador de EVO Studios con experiencia directa con clientes desde 2015 en México y EE. UU. Lideré entrega comercial y creativa, coordiné equipos multidisciplinarios e incorporé flujos con IA que redujeron determinados plazos de producción de un mes a un día."
+  ],
+  "deployment": [
+    "Applied AI and deployment strategist with commercial and client delivery experience since 2015. Lead enterprise discovery, paid solution design, negotiation and AI-assisted implementation from business problem to pilot. Combine executive communication, modular API-first architecture and agent integration to translate business needs into practical systems.",
+    "Estratega de IA aplicada e implementación con experiencia comercial y de entrega desde 2015. Lidero diagnóstico empresarial, diseño remunerado de soluciones, negociación e implementación asistida por IA desde el problema hasta el piloto. Combino comunicación ejecutiva, arquitectura modular basada en APIs e integración de agentes para traducir necesidades en sistemas prácticos."
+  ],
+  "product": [
+    "Founder and AI product builder combining customer discovery, commercial strategy and AI-assisted technical execution. Raised approximately USD 20,000 for an early-stage venture and now develop conversational AI products informed by market research, early demand signals and adoption friction.",
+    "Fundador y desarrollador de productos de IA que combina diagnóstico con clientes, estrategia comercial y ejecución técnica asistida por IA. Levanté aproximadamente $20,000 USD para un emprendimiento temprano y desarrollo productos conversacionales a partir de investigación, señales iniciales de demanda y barreras de adopción."
+  ],
+  "general": [
+    "Customer-facing applied AI and product professional with business experience since 2015. EVO Studios co-founder, combining consultative sales, enterprise solution design, AI-assisted engineering and multidisciplinary leadership. Work across Mexico and the US, from commercial discovery through implementation and adoption.",
+    "Profesional de IA aplicada y producto con experiencia empresarial desde 2015. Cofundador de EVO Studios, combino venta consultiva, diseño de soluciones empresariales, ingeniería asistida por IA y liderazgo multidisciplinario. Trabajo en México y EE. UU. desde el diagnóstico comercial hasta la implementación y adopción."
+  ]
+};
   const summary = (summaries[track] || summaries.general)[es ? 1 : 0];
-  const order = track === 'creative' ? [0,2,1] : [0,1,2];
+  const order = track === 'creative' ? [0,2,3,1] : track === 'product' ? [0,1,3,2] : [0,1,2,3];
   const orderedExperience = order.map(i => displayedExperience[i]);
   const downloadATS = () => {
     const sections = ['Ulises Frías', title, profile.email, profile.portfolio, profile.linkedin, profile.github, summary,
