@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { ArrowUpRight, Download, Film, Home, UserRound, LayoutGrid, Mail, FileText, MapPin } from 'lucide-react';
+import { ArrowUpRight, Download, Film, Home, UserRound, LayoutGrid, Mail, FileText, MapPin, Moon, Sun } from 'lucide-react';
 import { LocalTimeCard } from './LocalTimeCard';
 import { DeploymentApproach } from './DeploymentApproach';
 import { ContactForm } from './ContactForm';
@@ -110,6 +110,14 @@ function MediaPlayer({asset,es,preview=false}:{asset:MediaAsset;es:boolean;previ
 }
 
 export default function PortfolioV2({language,setLanguage,resume}:Props) {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    try { const saved = window.localStorage.getItem('ulises-theme'); if (saved === 'light' || saved === 'dark') return saved; } catch {}
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
+  useEffect(() => {
+    try { window.localStorage.setItem('ulises-theme', theme); } catch {}
+  }, [theme]);
   const es = language === 'es';
   const t = (c: Copy) => c[es ? 1 : 0];
   const location = useLocation();
@@ -136,9 +144,9 @@ export default function PortfolioV2({language,setLanguage,resume}:Props) {
   if (workIndex || group || pathname==='/case-studies') return <Navigate to={'/'+location.search+'#case-studies'} replace/>;
   if (pathname==='/notes'||pathname==='/about') return <Navigate to={'/'+location.search+'#about'} replace/>;
   if (pathname==='/contact') return <Navigate to={'/'+location.search+'#contact'} replace/>;
-  return <div className="editorial-site" id="top">
+  return <div className="editorial-site" id="top" data-theme={theme}>
     <header className="ed-header sun-top">
-      <div className="sun-top-right"><div className="ed-language" aria-label={es?'Idioma':'Language'}><button type="button" aria-pressed={!es} onClick={()=>setLanguage('en')}>EN</button><span>/</span><button type="button" aria-pressed={es} onClick={()=>setLanguage('es')}>ES</button></div></div>
+      <div className="sun-top-right"><button type="button" className="sun-theme-toggle" aria-pressed={theme==='dark'} aria-label={es?'Modo oscuro':'Dark mode'} title={theme==='dark'?(es?'Cambiar a modo claro':'Switch to light mode'):(es?'Cambiar a modo oscuro':'Switch to dark mode')} onClick={()=>setTheme(current=>current==='dark'?'light':'dark')}>{theme==='dark'?<Sun size={18} aria-hidden="true"/>:<Moon size={18} aria-hidden="true"/>}</button><div className="ed-language" aria-label={es?'Idioma':'Language'}><button type="button" aria-pressed={!es} onClick={()=>setLanguage('en')}>EN</button><span>/</span><button type="button" aria-pressed={es} onClick={()=>setLanguage('es')}>ES</button></div></div>
     </header>
     <nav className="sun-dock" aria-label={es?'Navegación principal':'Main navigation'}>
       {links.map(({to,label,Icon,active})=><Link key={to} to={to} aria-current={active?'page':undefined} aria-label={label}><Icon size={19} aria-hidden="true"/><span className="sun-dock-label" aria-hidden="true">{label}</span></Link>)}
