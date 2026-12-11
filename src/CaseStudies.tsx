@@ -466,20 +466,10 @@ export const caseStudies: CaseStudy[] = [
 
 export function CaseStudies({es,pathname}:{es:boolean;pathname:string}) {
   const t = (copy:Copy) => copy[es?1:0];
-  const index = pathname==='/case-studies';
   const item = caseStudies.find(c=>pathname==='/case-studies/'+c.id);
   return <section className="ed-section case-studies" aria-labelledby="case-title">
-    <div className="ed-breadcrumb"><Link to="/">{es?'Inicio':'Home'}</Link><span>/</span><Link to="/case-studies">{es?'Casos de estudio':'Case studies'}</Link>{item&&<><span>/</span><span>{item.name}</span></>}</div>
-    {index ? <>
-      <header className="ed-page-heading case-heading"><span className="ed-kicker">{es?'PORTAFOLIO TÉCNICO · IMPLEMENTACIÓN DE IA':'TECHNICAL PORTFOLIO · AI DEPLOYMENT'}</span><h1 id="case-title">{es?'Casos de estudio':'Case studies'}<span>.</span></h1><p>{es?'De necesidades empresariales a sistemas de IA, software e infraestructura. Cada caso distingue la contribución personal, arquitectura, estado de entrega y evidencia disponible.':'From business needs to AI systems, software and infrastructure. Each case separates my contribution, architecture, delivery status and available evidence.'}</p><Link className="ed-secondary" to="/resume/deployment">{es?'CV de implementación de IA':'AI deployment résumé'} <ArrowUpRight size={15}/></Link></header>
-      <div className="case-catalog">{caseStudies.map((c,i)=><article className="case-card" key={c.id}>
-        <div className="case-card-meta"><span className="ed-kicker">{String(i+1).padStart(2,'0')} / {t(c.category)}</span><span className="case-status">{t(c.status)}</span></div>
-        <h2><Link to={'/case-studies/'+c.id}>{c.name}<ArrowUpRight size={23}/></Link></h2><p>{t(c.challenge)}</p><p className="case-card-solution">{t(c.solution)}</p>
-        <div className="case-stack">{c.stack.map(s=><span key={s}>{s}</span>)}</div>
-        <Link className="ed-textlink" to={'/case-studies/'+c.id}>{es?'Ver caso de estudio':'Read case study'} <ArrowUpRight size={15}/></Link>
-      </article>)}</div>
-      <p className="case-disclaimer">{es?'Los estados reflejan la documentación disponible en diciembre de 2026. Los repositorios privados y materiales de clientes no se publican aquí; los prototipos no equivalen a despliegues de producción.':'Status reflects available documentation as of December 2026. Private repositories and customer materials are not published here; prototypes are not equivalent to production deployments.'}</p>
-    </> : item ? <>
+    <div className="ed-breadcrumb"><Link to="/">{es?'Inicio':'Home'}</Link><span>/</span><Link to="/#case-studies">{es?'Casos de estudio':'Case studies'}</Link>{item&&<><span>/</span><span>{item.name}</span></>}</div>
+    {item ? <>
       <header className="ed-page-heading case-heading"><span className="ed-kicker">{t(item.category)}</span><h1 id="case-title">{item.name}<span>.</span></h1><p>{t(item.challenge)}</p><span className="case-status">{t(item.status)}</span></header>
       <div className="case-detail">
         <section><h2>{es?'Mi contribución':'My contribution'}</h2><p>{t(item.role)}</p></section>
@@ -488,8 +478,8 @@ export function CaseStudies({es,pathname}:{es:boolean;pathname:string}) {
         <section><h2>{es?'Despliegue y evidencia':'Deployment & evidence'}</h2><p>{t(item.evidence)}</p></section>
         <section><h2>{es?'Decisión de ingeniería':'Engineering decision'}</h2><p>{t(item.lesson)}</p></section>
       </div>
-      <nav className="case-detail-links" aria-label={es?'Más casos':'More case studies'}><Link className="ed-primary" to="/case-studies">{es?'Todos los casos':'All case studies'} <ArrowUpRight size={15}/></Link>{item.related&&<Link className="ed-secondary" to={item.related}>{es?'Ver detalles y demos adicionales':'Additional project details & demos'} <ArrowUpRight size={15}/></Link>}<Link className="ed-secondary" to="/resume/deployment">{es?'Ver CV':'View résumé'} <ArrowUpRight size={15}/></Link></nav>
+      <nav className="case-detail-links" aria-label={es?'Más casos':'More case studies'}><Link className="ed-primary" to="/#case-studies">{es?'Todos los casos':'All case studies'} <ArrowUpRight size={15}/></Link>{item.related&&<Link className="ed-secondary" to={item.related}>{es?'Ver detalles y demos adicionales':'Additional project details & demos'} <ArrowUpRight size={15}/></Link>}<Link className="ed-secondary" to="/resume/deployment">{es?'Ver CV':'View résumé'} <ArrowUpRight size={15}/></Link></nav>
       <p className="case-disclaimer">{es?'Resumen público; no incluye datos privados de clientes, credenciales ni código propietario.':'Public summary; excludes private customer data, credentials and proprietary code.'}</p>
-    </> : <><h1 id="case-title">{es?'Caso no encontrado':'Case study not found'}</h1><Link className="ed-secondary" to="/case-studies">{es?'Todos los casos':'All case studies'}</Link></>}
+    </> : <><h1 id="case-title">{es?'Caso no encontrado':'Case study not found'}</h1><Link className="ed-secondary" to="/#case-studies">{es?'Todos los casos':'All case studies'}</Link></>}
   </section>;
 }

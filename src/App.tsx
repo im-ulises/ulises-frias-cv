@@ -381,7 +381,7 @@ function Resume() {
     const sections = ['Ulises Frías', title, profile.email, profile.portfolio, profile.linkedin, profile.github, summary,
       es ? 'TRABAJO SELECCIONADO' : 'SELECTED WORK',
       ...primaryWork.flatMap(item => [item.name + ' — ' + item.title, item.body, ...item.proof.map(p => '- ' + p)]),
-      es ? 'CASOS DE ESTUDIO TÉCNICOS: https://ulisesfrias.com/case-studies' : 'TECHNICAL CASE STUDIES: https://ulisesfrias.com/case-studies',
+      es ? 'CASOS DE ESTUDIO TÉCNICOS: https://ulisesfrias.com/#case-studies' : 'TECHNICAL CASE STUDIES: https://ulisesfrias.com/#case-studies',
       es ? 'EXPERIENCIA' : 'EXPERIENCE',
       ...orderedExperience.flatMap(item => [item.company + ' | ' + item.role + ' | ' + item.year, item.description, ...item.bullets.map(b => '- ' + b)]),
       es ? 'CAPACIDADES' : 'SKILLS',
@@ -440,8 +440,8 @@ function Resume() {
       <section className="ed-resume-section ed-resume-case-studies">
         <h2>{es?'Proyectos de IA e ingeniería':'Selected AI & engineering projects'}<span>.</span></h2>
         <p>{es?'Software empresarial, agentes con gobernanza, infraestructura distribuida e integraciones de IA. Explora el problema, mi contribución, arquitectura, despliegue y evidencia de cada caso.':'Enterprise workflow software, governed AI agents, distributed infrastructure and applied AI integrations. Explore the challenge, my contribution, architecture, deployment and evidence for each project.'}</p>
-        <Link className="ed-primary case-resume-button" to="/case-studies">{es?'Ver casos de estudio':'Explore case studies'} <ArrowUpRight size={15}/></Link>
-        <a className="case-print-url" href="https://ulisesfrias.com/case-studies">ulisesfrias.com/case-studies</a>
+        <Link className="ed-primary case-resume-button" to="/#case-studies">{es?'Ver casos de estudio':'Explore case studies'} <ArrowUpRight size={15}/></Link>
+        <a className="case-print-url" href="https://ulisesfrias.com/#case-studies">ulisesfrias.com/#case-studies</a>
       </section>
       <section className="ed-resume-section ed-resume-capabilities">
         <h2>{es?'Capacidades':'Capabilities'}<span>.</span></h2>
@@ -476,7 +476,7 @@ export default function App() {
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
       if (location.hash) {
-        try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'auto' }); } catch { window.scrollTo(0,0); }
+        try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: location.pathname==='/'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto' }); } catch { window.scrollTo(0,0); }
       } else { window.scrollTo(0,0); }
     });
     return () => window.cancelAnimationFrame(frame);

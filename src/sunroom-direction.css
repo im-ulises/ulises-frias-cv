@@ -99,3 +99,21 @@
 .sun-form-success{color:#285e39!important}.sun-form-error{color:#9b3333!important}
 @media(max-width:680px){.editorial-site .sun-top{min-height:42px}.sun-time-head span,.sun-time-foot span{font-size:10px}.sun-time-foot strong{font-size:31px}.sun-metric-dark strong{font-size:18px}.sun-contact-fields{grid-template-columns:1fr}.sun-metric-value>span{font-size:13px}}
 }
+
+/* One-page navigation and icon-only dock with expandable labels. */
+@media screen{
+.editorial-site .sun-dock a{width:auto;min-width:44px;min-height:44px;padding:0 12px;gap:0;flex-direction:row;transition:background .2s,transform .2s}
+.editorial-site .sun-dock a svg{flex-shrink:0;width:19px;height:19px}
+.sun-dock-label{display:block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .24s ease,opacity .18s ease,margin .24s ease;margin-left:0}
+.editorial-site .sun-dock a:focus-visible .sun-dock-label{max-width:140px;opacity:1;margin-left:8px}
+@media(hover:hover) and (pointer:fine){.editorial-site .sun-dock a:hover .sun-dock-label{max-width:140px;opacity:1;margin-left:8px}}
+.editorial-site .sun-dock a:focus-visible{outline:2px solid #d2e4c9;outline-offset:2px}
+#about,#case-studies,#contact,#experience{scroll-margin-top:22px}
+.editorial-site .sun-contact-page{max-width:none;margin-inline:0!important}
+.sun-contact-page .sun-contact-form{max-width:720px}
+.editorial-site .ed-history{margin:20px 0 0;gap:0}
+.editorial-site .ed-history article{background:#fff;border:0;border-radius:20px;padding:22px 26px;margin-bottom:10px}
+.sun-featured-grid .sun-case-visual{min-height:190px}
+@media(max-width:680px){.editorial-site .sun-dock a{min-width:44px;padding:0 10px}.editorial-site .sun-dock a:focus-visible .sun-dock-label{max-width:105px}.sun-dock-label{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.sun-dock-label,.editorial-site .sun-dock a{transition:none!important}}
+}
