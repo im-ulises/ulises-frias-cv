@@ -171,7 +171,6 @@ export default function PortfolioV2({language,setLanguage,resume}:Props) {
         <article className="sun-metric sun-metric-dark"><span>{es?'Actualmente':'Currently'}</span><strong>{es?'Desarrollando sistemas de IA en EVO Studios.':'Building AI systems at EVO Studios.'}</strong></article>
         <article className="sun-metric"><span>{es?'Proyectos de IA':'AI projects'}</span><div className="sun-metric-value"><strong>{selectedAIRepositories.length}</strong> <span>{es?'proyectos':'projects'}</span></div><Link to="/#case-studies">{es?'Entregados y en desarrollo':'Delivered & in development'} <ArrowUpRight size={14}/></Link></article>
       </section>}
-      {home&&<section className="sun-client-strip" aria-label={es?'Trabajo con clientes e iniciativas':'Client work and initiatives'}><span>{es?'Clientes e iniciativas':'Clients & initiatives'}</span><Link to={projectPath('evo')}>EVO STUDIOS</Link><Link to="/case-studies/bosur">BOSUR</Link><Link to={projectPath('big-media')}>Big Media</Link><Link to={projectPath('campus')}>Cinematic AI</Link></section>}
       {home && <section id="about" className="ed-section ed-about ed-home-about" aria-labelledby="about-title">
         <div className={'ed-about-grid'+(!film.src&&!mediaPreview?' ed-about-no-film':'')}>
           <div className="ed-about-copy">
