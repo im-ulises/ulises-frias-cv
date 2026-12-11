@@ -27,3 +27,12 @@
 .case-print-url{display:none}
 @media(max-width:680px){.case-catalog,.case-detail,.case-flow{grid-template-columns:1fr}.case-flow{gap:22px}.case-flow-arrow{top:auto;right:50%;bottom:-21px;transform:translateX(50%) rotate(90deg)}}
 @media print{.case-resume-button{display:none!important}.case-print-url{display:inline!important;text-decoration:underline;font-size:9px}.ed-resume-case-studies{break-inside:avoid}.ed-resume-case-studies p{font-size:9px!important;margin:0 0 3px!important}}
+
+/* Single portfolio entry point; home highlights and complementary client case cards. */
+.case-client-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.case-client-grid .case-card h3{font-size:clamp(21px,2.3vw,29px);line-height:1.15;letter-spacing:-.035em;margin:0}
+.case-client-grid .case-card h3 a{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.case-client-grid .case-card h3 svg{flex-shrink:0}
+.case-all-link{margin-top:24px}
+@media(max-width:850px){.case-client-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.case-client-grid{grid-template-columns:1fr}}
