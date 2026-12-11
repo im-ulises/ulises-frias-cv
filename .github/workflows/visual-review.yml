@@ -27,6 +27,8 @@ jobs:
           npx --yes playwright@1.56.1 screenshot --browser chromium --viewport-size "390,844" --wait-for-timeout 1600 http://127.0.0.1:4173/ screenshots/mobile-first-fold.png
           npx --yes playwright@1.56.1 screenshot --browser chromium --viewport-size "1440,900" --wait-for-timeout 1600 --full-page http://127.0.0.1:4173/resume/deployment screenshots/resume-desktop.png
           npx --yes playwright@1.56.1 screenshot --browser chromium --viewport-size "390,844" --wait-for-timeout 1600 --full-page http://127.0.0.1:4173/resume/deployment screenshots/resume-mobile.png
+          npx --yes playwright@1.56.1 screenshot --browser chromium --viewport-size "1440,900" --wait-for-timeout 1600 --full-page http://127.0.0.1:4173/case-studies screenshots/case-studies-desktop.png
+          npx --yes playwright@1.56.1 screenshot --browser chromium --viewport-size "390,844" --wait-for-timeout 1600 --full-page http://127.0.0.1:4173/case-studies/bosur screenshots/case-study-mobile.png
       - uses: actions/upload-artifact@v4
         with:
           name: portfolio-visual-review
