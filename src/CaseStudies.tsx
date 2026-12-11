@@ -20,8 +20,8 @@ export const caseStudies: CaseStudy[] = [
       "Un operador de comedores industriales utilizaba bitácoras en papel para limpieza, recepción de alimentos, temperaturas e higiene. El objetivo no era copiar formularios en una pantalla, sino convertir procedimientos operativos en trabajo repetible y trazable."
     ],
     "role": [
-      "I led client discovery, commercial negotiation, workflow redesign and solution architecture. I directed AI-assisted software development, translating operational requirements into reusable data models, APIs and acceptance criteria.",
-      "Lideré el diagnóstico con el cliente, negociación comercial, rediseño de procesos y arquitectura de solución. Dirigí el desarrollo de software asistido por IA, convirtiendo requisitos operativos en modelos reutilizables, APIs y criterios de aceptación."
+      "I acquired the client, conducted paid discovery through visits to two plants and staff interviews, negotiated the enterprise engagement and led solution architecture and AI-assisted development. I translated operational requirements into reusable data models, APIs and acceptance criteria.",
+      "Conseguí el cliente, realicé un diagnóstico remunerado con visitas a dos plantas y entrevistas al personal, negocié el proyecto empresarial y lideré la arquitectura de solución y el desarrollo asistido por IA. Convertí requisitos operativos en modelos reutilizables, APIs y criterios de aceptación."
     ],
     "solution": [
       "A tablet-first Next.js/React workspace connects to a modular Python/FastAPI backend and PostgreSQL. A shared, versioned process engine turns 33 paper logbook sources into configurable activities and fields rather than separate services. Operators follow guided captures; supervisors open work, review submissions and track exceptions. The implemented foundation includes site/role authorization, schedules, deterministic rules, immutable audit events, private image evidence, idempotent retries, and worker signatures for a selected workflow.",
@@ -149,8 +149,8 @@ export const caseStudies: CaseStudy[] = [
       "Las pymes requieren recomendaciones de marketing fundamentadas en su identidad, contexto y objetivos."
     ],
     "role": [
-      "Product strategy, pilot discovery, onboarding design and AI-assisted engineering coordination.",
-      "Estrategia de producto, discovery de piloto, diseño de onboarding y coordinación de ingeniería asistida por IA."
+      "Founder-led product strategy, customer discovery, AI-assisted market research, onboarding design and engineering coordination. Rebuilt the agent engine after identifying technical debt.",
+      "Estrategia de producto como fundador, diagnóstico con clientes, investigación de mercado asistida por IA, diseño de onboarding y coordinación de ingeniería. Reconstruí el motor agéntico tras identificar deuda técnica."
     ],
     "solution": [
       "Brand identity, persistent memory and hybrid retrieval provide context for a marketing assistant before research and strategy are generated.",
