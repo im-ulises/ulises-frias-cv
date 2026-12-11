@@ -1,5 +1,6 @@
 import {Link} from 'react-router-dom';
-import {ArrowUpRight,Users,Target,Code2,Cloud,Network} from 'lucide-react';
+import {ArrowUpRight} from 'lucide-react';
+import {SkillsTools} from './SkillsTools';
 type Copy=[string,string];
 const steps:{title:Copy;description:Copy;to:string}[]=[
 {title:['Discover','Diagnosticar'],description:['Understand the customer’s goals, current workflows and pain points.','Entender objetivos, procesos actuales y problemas del cliente.'],to:'/case-studies/bosur'},
@@ -7,16 +8,9 @@ const steps:{title:Copy;description:Copy;to:string}[]=[
 {title:['Prototype','Prototipar'],description:['Use agent workflows, APIs and prototypes to test feasibility with stakeholders.','Usar agentes, APIs y prototipos para validar viabilidad con los interesados.'],to:'/case-studies/crobi-marketing'},
 {title:['Deploy','Implementar'],description:['Coordinate engineering, testing, security and readiness gates with the customer.','Coordinar ingeniería, pruebas, seguridad y preparación para producción con el cliente.'],to:'/case-studies/forma-university'},
 {title:['Drive adoption','Facilitar adopción'],description:['Train users, agree on success measures and iterate using feedback.','Capacitar usuarios, acordar medidas de éxito e iterar con retroalimentación.'],to:'/work/project/campus'}];
-const capabilities=[
-{Icon:Users,title:['Enterprise delivery','Entrega empresarial'],body:['Customer discovery, workflow mapping, commercial scoping and enablement.','Diagnóstico, mapeo de procesos, alcance comercial y capacitación.'],to:'/case-studies/bosur',proof:['BOSUR: contracted implementation','BOSUR: implementación contratada']},
-{Icon:Network,title:['Applied AI','IA aplicada'],body:['LLM workflows, agents, tool calling, MCP, retrieval and permissions.','Flujos con LLM, agentes, herramientas, MCP, recuperación y permisos.'],to:'/case-studies/crobi-chief',proof:['Governed agent prototypes','Prototipos de agentes gobernados']},
-{Icon:Code2,title:['Technical prototyping','Prototipado técnico'],body:['AI-assisted development using Python, FastAPI, REST APIs, TypeScript and React.','Desarrollo asistido por IA con Python, FastAPI, APIs REST, TypeScript y React.'],to:'/case-studies/crobi-marketing',proof:['AI marketing product pilot','Piloto de producto de marketing con IA']},
-{Icon:Cloud,title:['Deployment & infrastructure','Implementación e infraestructura'],body:['Cloudflare, Linux, CI/CD, persistent data and distributed workers.','Cloudflare, Linux, CI/CD, datos persistentes y workers distribuidos.'],to:'/case-studies/forma-university',proof:['Private cloud workspace & MCP','Espacio cloud privado y MCP']}
-] satisfies {Icon:typeof Users;title:Copy;body:Copy;to:string;proof:Copy}[];
 export function DeploymentApproach({es}:{es:boolean}){
 const t=(c:Copy)=>c[es?1:0];
 return <>
 <section className="ed-section sun-approach" aria-labelledby="approach-title"><div className="ed-section-heading"><div><span className="ed-kicker">{es?'METODOLOGÍA':'MY APPROACH'}</span><h2 id="approach-title">{es?'Cómo implemento IA':'How I deploy AI'}<span>.</span></h2><p className="ed-work-intro">{es?'Del problema de negocio a una solución validada. Este es mi enfoque de trabajo; los casos muestran las etapas alcanzadas.':'From customer problem to validated solution. This is my working approach; the cases show which stages have been reached.'}</p></div></div>
 <div className="sun-steps">{steps.map((s,i)=><article key={s.title[0]}><span className="sun-step-number">0{i+1}</span><h3>{t(s.title)}</h3><p>{t(s.description)}</p><Link to={s.to} className="ed-textlink">{es?'Ejemplo':'Example'} <ArrowUpRight size={13}/></Link></article>)}</div></section>
-<section className="ed-section sun-capabilities" aria-labelledby="capabilities-title"><div className="ed-section-heading"><div><span className="ed-kicker">{es?'CAPACIDADES':'CAPABILITIES'}</span><h2 id="capabilities-title">{es?'De negocio a tecnología':'Business meets technology'}<span>.</span></h2><p className="ed-work-intro">{es?'Experiencia aplicada, vinculada a casos concretos.':'Applied experience, linked to specific projects.'}</p></div></div>
-<div className="sun-capability-grid">{capabilities.map(({Icon,title,body,to,proof})=><article className="case-card" key={title[0]}><Icon size={23} strokeWidth={1.6}/><h3>{t(title)}</h3><p>{t(body)}</p><Link className="ed-textlink" to={to}>{t(proof)} <ArrowUpRight size={14}/></Link></article>)}</div></section></>}
+<SkillsTools es={es}/></>}
