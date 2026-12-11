@@ -8,58 +8,130 @@ export const caseStudies: CaseStudy[] = [
     "id": "bosur",
     "name": "BOSUR Operations",
     "category": [
-      "Enterprise deployment",
-      "Implementación empresarial"
+      "Enterprise workflow transformation",
+      "Transformación de procesos empresariales"
     ],
     "status": [
-      "Accepted in staging · implementation ongoing",
-      "Aceptado en staging · implementación en curso"
+      "Pilot testing · Tablet validated",
+      "Pruebas piloto · Validado en tablet"
     ],
     "challenge": [
-      "Industrial operations need standardized, auditable workflows instead of isolated digital forms.",
-      "Las operaciones industriales requieren flujos estandarizados y auditables, no formularios digitales aislados."
+      "An industrial food-service operator relied on paper logbooks for cleaning, food reception, temperature checks and hygiene. The objective was not to copy forms into a screen, but to turn operating procedures into repeatable, traceable work.",
+      "Un operador de comedores industriales utilizaba bitácoras en papel para limpieza, recepción de alimentos, temperaturas e higiene. El objetivo no era copiar formularios en una pantalla, sino convertir procedimientos operativos en trabajo repetible y trazable."
     ],
     "role": [
-      "Customer discovery, commercial scoping, workflow mapping, product definition and AI-assisted implementation coordination.",
-      "Discovery con cliente, alcance comercial, mapeo de procesos, definición de producto y coordinación de implementación asistida por IA."
+      "I led client discovery, commercial negotiation, workflow redesign and solution architecture. I directed AI-assisted software development, translating operational requirements into reusable data models, APIs and acceptance criteria.",
+      "Lideré el diagnóstico con el cliente, negociación comercial, rediseño de procesos y arquitectura de solución. Dirigí el desarrollo de software asistido por IA, convirtiendo requisitos operativos en modelos reutilizables, APIs y criterios de aceptación."
     ],
     "solution": [
-      "Versioned process templates generate daily tasks; workers capture evidence and deterministic signals surface operational exceptions.",
-      "Plantillas versionadas generan tareas diarias; los operadores registran evidencia y señales deterministas identifican excepciones."
+      "A tablet-first Next.js/React workspace connects to a modular Python/FastAPI backend and PostgreSQL. A shared, versioned process engine turns 33 paper logbook sources into configurable activities and fields rather than separate services. Operators follow guided captures; supervisors open work, review submissions and track exceptions. The implemented foundation includes site/role authorization, schedules, deterministic rules, immutable audit events, private image evidence, idempotent retries, and worker signatures for a selected workflow.",
+      "Un espacio de trabajo tablet-first con Next.js/React se conecta a un backend modular Python/FastAPI y PostgreSQL. Un motor compartido y versionado transforma 33 fuentes de bitácoras en actividades y campos configurables, no servicios separados. Los operadores siguen capturas guiadas; supervisión abre trabajo, revisa envíos y sigue excepciones. La base implementada incluye autorización por sitio/rol, horarios, reglas deterministas, auditoría inmutable, evidencia fotográfica privada, reintentos idempotentes y firmas de trabajador en un flujo específico."
     ],
     "stack": [
       "Next.js / React",
-      "Python / FastAPI",
+      "Python 3.12 / FastAPI",
+      "PostgreSQL / SQLAlchemy",
       "Alembic",
-      "HTTPS staging"
+      "S3-compatible storage",
+      "Railway",
+      "GitHub Actions CI"
     ],
     "flow": [
       [
-        "Tablet UI",
-        "Interfaz tablet"
+        "Paper procedures",
+        "Procedimientos en papel"
       ],
       [
-        "Process API",
-        "API de procesos"
+        "Versioned configuration",
+        "Configuración versionada"
       ],
       [
-        "Versioned workflows",
-        "Flujos versionados"
+        "FastAPI process engine",
+        "Motor de procesos FastAPI"
       ],
       [
-        "Evidence & alerts",
-        "Evidencia y alertas"
+        "Tablet tasks & guided capture",
+        "Tareas y captura guiada"
+      ],
+      [
+        "PostgreSQL & private evidence",
+        "PostgreSQL y evidencia privada"
+      ],
+      [
+        "Supervisor review & audit",
+        "Revisión y auditoría"
       ]
     ],
     "evidence": [
-      "M1 and M2 have documented functional acceptance in staging. Physical tablet validation, field pilot and production acceptance remain separate gates. The AI layer is planned, not a deployed feature.",
-      "M1 y M2 tienen aceptación funcional documentada en staging. La validación física, piloto y aceptación de producción son etapas distintas. La capa de IA está planeada, no desplegada."
+      "The platform has been validated on tablet and is currently in pilot testing. The documented catalogue covers 33 source logbooks, 202 configurable activities and 875 field definitions.",
+      "La plataforma está validada en tablet y actualmente en pruebas piloto. El catálogo documentado abarca 33 bitácoras fuente, 202 actividades configurables y 875 definiciones de campos."
     ],
     "lesson": [
-      "Use an engine rather than duplicating forms; keep acceptance criteria explicit and separate software verification from regulatory compliance.",
-      "Utilizar un motor en vez de duplicar formatos; distinguir criterios de aceptación técnica de cumplimiento normativo."
+      "The next AI integration is a custom Model Context Protocol (MCP) server designed to connect BOSUR with Claude and ChatGPT. It will expose authorized operational context and tools through controlled APIs while keeping business rules, permissions and audit history in the application.",
+      "La siguiente integración de IA es un servidor personalizado de Model Context Protocol (MCP) diseñado para conectar BOSUR con Claude y ChatGPT. Expondrá contexto operativo y herramientas autorizadas mediante APIs controladas, conservando las reglas de negocio, los permisos y la auditoría en la aplicación."
     ],
     "related": "/work/project/bosur"
+  },
+  {
+    "id": "hospitality-ai",
+    "name": "Hospitality & Wellness AI",
+    "category": [
+      "Conversational AI · Hospitality & wellness",
+      "IA conversacional · Hospitalidad y bienestar"
+    ],
+    "status": [
+      "In development",
+      "En desarrollo"
+    ],
+    "challenge": [
+      "Spas and boutique hotels rely on timely, personalized communication to turn inquiries into reservations and keep appointments organized. Repetitive calls, booking requests and confirmations can consume staff time and leave guests waiting.",
+      "Los spas y hoteles boutique dependen de una comunicación oportuna y personalizada para convertir consultas en reservas y organizar citas. Las llamadas, solicitudes de reserva y confirmaciones repetitivas pueden consumir tiempo del personal y dejar esperando a los huéspedes."
+    ],
+    "role": [
+      "Developing an AI-powered customer service and booking solution through EVO Studios, focused on defining hospitality use cases, conversational workflows and integration requirements.",
+      "Desarrollo de una solución de atención y reservas con IA a través de EVO Studios, enfocada en definir casos de uso de hospitalidad, flujos conversacionales y requisitos de integración."
+    ],
+    "solution": [
+      "A conversational AI assistant designed to handle incoming and outgoing calls, answer common guest questions, check availability, schedule appointments or reservations, send reminders and request confirmations. The intended workflow supports rescheduling, cancellations and escalation to staff when a request needs human attention.",
+      "Un asistente de IA conversacional diseñado para gestionar llamadas entrantes y salientes, responder preguntas frecuentes, consultar disponibilidad, agendar citas o reservas, enviar recordatorios y solicitar confirmaciones. El flujo previsto contempla cambios de horario, cancelaciones y transferencia al personal cuando se necesita atención humana."
+    ],
+    "stack": [
+      "Voice AI",
+      "Conversational agents",
+      "Booking integrations (planned)",
+      "Reminders & confirmations (planned)"
+    ],
+    "flow": [
+      [
+        "Guest inquiry or call",
+        "Consulta o llamada"
+      ],
+      [
+        "Conversational AI",
+        "IA conversacional"
+      ],
+      [
+        "Availability & booking",
+        "Disponibilidad y reservas"
+      ],
+      [
+        "Reminders & confirmations",
+        "Recordatorios y confirmaciones"
+      ],
+      [
+        "Staff handoff",
+        "Transferencia al personal"
+      ]
+    ],
+    "evidence": [
+      "Currently in development. The project targets spas and boutique hotels; booking, call and follow-up capabilities describe the intended scope. No live deployment or measured business outcomes are claimed.",
+      "Actualmente en desarrollo. El proyecto se dirige a spas y hoteles boutique; las capacidades de reservas, llamadas y seguimiento describen el alcance previsto. No se afirma un despliegue en producción ni resultados empresariales medidos."
+    ],
+    "lesson": [
+      "Design the assistant around the guest journey rather than isolated conversations. Booking availability and confirmations should come from authorized business systems, with clear escalation to staff and consent-based follow-up. Proposed success measures include booking completion, missed calls, confirmation rate and staff time saved.",
+      "Diseñar el asistente alrededor de la experiencia del huésped, no de conversaciones aisladas. La disponibilidad y confirmación deben provenir de sistemas empresariales autorizados, con transferencia clara al personal y seguimiento con consentimiento. Las métricas propuestas incluyen reservas completadas, llamadas perdidas, tasa de confirmación y tiempo ahorrado al personal."
+    ],
+    "related": ""
   },
   {
     "id": "crobi-marketing",
@@ -174,64 +246,6 @@ export const caseStudies: CaseStudy[] = [
       "Ver una herramienta no implica autorización; mantener límites explícitos y evidencia persistente entre runtimes."
     ],
     "related": "/work/project/agent-control-plane"
-  },
-  {
-    "id": "forge-link",
-    "name": "Forge Link & Forge Chat",
-    "category": [
-      "AI infrastructure",
-      "Infraestructura de IA"
-    ],
-    "status": [
-      "Private infrastructure · autonomy roadmap open",
-      "Infraestructura privada · autonomía en desarrollo"
-    ],
-    "challenge": [
-      "Coordinate software engineering tasks and heterogeneous compute without exposing local machines directly to inbound internet connections.",
-      "Coordinar tareas de ingeniería y cómputo heterogéneo sin exponer equipos locales directamente a conexiones entrantes de internet."
-    ],
-    "role": [
-      "Architecture direction, workflow design, deployment planning and AI-assisted implementation.",
-      "Dirección de arquitectura, diseño de flujos, planeación de despliegue e implementación asistida por IA."
-    ],
-    "solution": [
-      "A controller queues jobs for authenticated workers on a VPS and local hardware. It tracks execution and results; long-running missions with checkpoints and independent review are an evolving extension.",
-      "Un controlador encola trabajos para workers autenticados en VPS y hardware local. Registra ejecución y resultados; las misiones largas con checkpoints y revisión independiente siguen evolucionando."
-    ],
-    "stack": [
-      "Python",
-      "HTTP",
-      "SQLite",
-      "Linux / Windows",
-      "CPU / GPU"
-    ],
-    "flow": [
-      [
-        "Job request",
-        "Solicitud de trabajo"
-      ],
-      [
-        "Controller & queue",
-        "Controlador y cola"
-      ],
-      [
-        "VPS / local workers",
-        "Workers VPS / locales"
-      ],
-      [
-        "Result & review",
-        "Resultado y revisión"
-      ]
-    ],
-    "evidence": [
-      "Worker and job coordination are documented; the autonomous mission roadmap remains open. Full unattended delivery is not presented as completed.",
-      "Coordinación de workers y trabajos documentada; el roadmap de misiones autónomas permanece abierto. No se presenta como terminada la entrega desatendida."
-    ],
-    "lesson": [
-      "Separate compute placement from workload requirements and preserve independent review for agent-driven changes.",
-      "Separar ubicación del cómputo de requisitos del trabajo y preservar revisión independiente de cambios agénticos."
-    ],
-    "related": "/work/project/forge"
   },
   {
     "id": "forma-university",
@@ -350,6 +364,64 @@ export const caseStudies: CaseStudy[] = [
     "related": ""
   },
   {
+    "id": "forge-link",
+    "name": "Forge Link & Forge Chat",
+    "category": [
+      "AI infrastructure",
+      "Infraestructura de IA"
+    ],
+    "status": [
+      "Private infrastructure · autonomy roadmap open",
+      "Infraestructura privada · autonomía en desarrollo"
+    ],
+    "challenge": [
+      "Coordinate software engineering tasks and heterogeneous compute without exposing local machines directly to inbound internet connections.",
+      "Coordinar tareas de ingeniería y cómputo heterogéneo sin exponer equipos locales directamente a conexiones entrantes de internet."
+    ],
+    "role": [
+      "Architecture direction, workflow design, deployment planning and AI-assisted implementation.",
+      "Dirección de arquitectura, diseño de flujos, planeación de despliegue e implementación asistida por IA."
+    ],
+    "solution": [
+      "A controller queues jobs for authenticated workers on a VPS and local hardware. It tracks execution and results; long-running missions with checkpoints and independent review are an evolving extension.",
+      "Un controlador encola trabajos para workers autenticados en VPS y hardware local. Registra ejecución y resultados; las misiones largas con checkpoints y revisión independiente siguen evolucionando."
+    ],
+    "stack": [
+      "Python",
+      "HTTP",
+      "SQLite",
+      "Linux / Windows",
+      "CPU / GPU"
+    ],
+    "flow": [
+      [
+        "Job request",
+        "Solicitud de trabajo"
+      ],
+      [
+        "Controller & queue",
+        "Controlador y cola"
+      ],
+      [
+        "VPS / local workers",
+        "Workers VPS / locales"
+      ],
+      [
+        "Result & review",
+        "Resultado y revisión"
+      ]
+    ],
+    "evidence": [
+      "Worker and job coordination are documented; the autonomous mission roadmap remains open. Full unattended delivery is not presented as completed.",
+      "Coordinación de workers y trabajos documentada; el roadmap de misiones autónomas permanece abierto. No se presenta como terminada la entrega desatendida."
+    ],
+    "lesson": [
+      "Separate compute placement from workload requirements and preserve independent review for agent-driven changes.",
+      "Separar ubicación del cómputo de requisitos del trabajo y preservar revisión independiente de cambios agénticos."
+    ],
+    "related": "/work/project/forge"
+  },
+  {
     "id": "autonomous-os",
     "name": "Autonomous OS",
     "category": [
@@ -404,92 +476,27 @@ export const caseStudies: CaseStudy[] = [
       "Establecer flujos persistentes de proyectos y tareas antes de añadir acciones autónomas."
     ],
     "related": ""
-  },
-  {
-    "id": "forge-tools",
-    "name": "Forge Tools",
-    "category": [
-      "Computational engineering",
-      "Ingeniería computacional"
-    ],
-    "status": [
-      "Local tested prototype",
-      "Prototipo local probado"
-    ],
-    "challenge": [
-      "Agent-generated engineering artifacts require deterministic validation, not just plausible model output.",
-      "Los artefactos de ingeniería generados por agentes requieren validación determinista, no sólo resultados plausibles."
-    ],
-    "role": [
-      "Product direction, engineering workflow design and AI-assisted implementation.",
-      "Dirección de producto, diseño de flujos de ingeniería e implementación asistida por IA."
-    ],
-    "solution": [
-      "A CAD plugin validates numerical parameters, produces STEP and STL files with CadQuery, checks geometry against independent volume calculations and records SHA-256 integrity hashes.",
-      "Un plugin CAD valida parámetros, produce STEP y STL con CadQuery, compara geometría con cálculos de volumen independientes y registra hashes SHA-256."
-    ],
-    "stack": [
-      "Python",
-      "CadQuery",
-      "STEP / STL",
-      "SHA-256"
-    ],
-    "flow": [
-      [
-        "Validated dimensions",
-        "Dimensiones validadas"
-      ],
-      [
-        "CAD generation",
-        "Generación CAD"
-      ],
-      [
-        "Independent check",
-        "Comprobación independiente"
-      ],
-      [
-        "Artifact manifest",
-        "Manifiesto de artefactos"
-      ]
-    ],
-    "evidence": [
-      "Executable local prototype documented as tested; not yet integrated into the agent control plane or deployed to workers.",
-      "Prototipo local ejecutable documentado como probado; aún no integrado al plano de control ni desplegado en workers."
-    ],
-    "lesson": [
-      "Distinguish file integrity from reproducibility; reconcile incomplete runs rather than silently overwriting artifacts.",
-      "Distinguir integridad de archivos de reproducibilidad; reconciliar ejecuciones incompletas en vez de sobrescribir artefactos."
-    ],
-    "related": ""
   }
 ];
 
 export function CaseStudies({es,pathname}:{es:boolean;pathname:string}) {
   const t = (copy:Copy) => copy[es?1:0];
-  const index = pathname==='/case-studies';
   const item = caseStudies.find(c=>pathname==='/case-studies/'+c.id);
   return <section className="ed-section case-studies" aria-labelledby="case-title">
-    <div className="ed-breadcrumb"><Link to="/">{es?'Inicio':'Home'}</Link><span>/</span><Link to="/case-studies">{es?'Casos de estudio':'Case studies'}</Link>{item&&<><span>/</span><span>{item.name}</span></>}</div>
-    {index ? <>
-      <header className="ed-page-heading case-heading"><span className="ed-kicker">{es?'PORTAFOLIO TÉCNICO · IMPLEMENTACIÓN DE IA':'TECHNICAL PORTFOLIO · AI DEPLOYMENT'}</span><h1 id="case-title">{es?'Casos de estudio':'Case studies'}<span>.</span></h1><p>{es?'De necesidades empresariales a sistemas de IA, software e infraestructura. Cada caso distingue la contribución personal, arquitectura, estado de entrega y evidencia disponible.':'From business needs to AI systems, software and infrastructure. Each case separates my contribution, architecture, delivery status and available evidence.'}</p><Link className="ed-secondary" to="/resume/deployment">{es?'CV de implementación de IA':'AI deployment résumé'} <ArrowUpRight size={15}/></Link></header>
-      <div className="case-catalog">{caseStudies.map((c,i)=><article className="case-card" key={c.id}>
-        <div className="case-card-meta"><span className="ed-kicker">{String(i+1).padStart(2,'0')} / {t(c.category)}</span><span className="case-status">{t(c.status)}</span></div>
-        <h2><Link to={'/case-studies/'+c.id}>{c.name}<ArrowUpRight size={23}/></Link></h2><p>{t(c.challenge)}</p><p className="case-card-solution">{t(c.solution)}</p>
-        <div className="case-stack">{c.stack.map(s=><span key={s}>{s}</span>)}</div>
-        <Link className="ed-textlink" to={'/case-studies/'+c.id}>{es?'Ver caso de estudio':'Read case study'} <ArrowUpRight size={15}/></Link>
-      </article>)}</div>
-      <p className="case-disclaimer">{es?'Los estados reflejan la documentación disponible en diciembre de 2026. Los repositorios privados y materiales de clientes no se publican aquí; los prototipos no equivalen a despliegues de producción.':'Status reflects available documentation as of December 2026. Private repositories and customer materials are not published here; prototypes are not equivalent to production deployments.'}</p>
-    </> : item ? <>
+    <div className="ed-breadcrumb"><Link to="/">{es?'Inicio':'Home'}</Link><span>/</span><Link to="/#case-studies">{es?'Casos de estudio':'Case studies'}</Link>{item&&<><span>/</span><span>{item.name}</span></>}</div>
+    {item ? <>
       <header className="ed-page-heading case-heading"><span className="ed-kicker">{t(item.category)}</span><h1 id="case-title">{item.name}<span>.</span></h1><p>{t(item.challenge)}</p><span className="case-status">{t(item.status)}</span></header>
+      {item.id==='bosur'&&<div className="sun-bosur-metrics" aria-label={es?'Alcance técnico documentado':'Documented engineering scope'}>{[['33',es?'Bitácoras fuente':'Source logbooks'],['202',es?'Actividades configuradas':'Configured activities'],['875',es?'Definiciones de campos':'Field definitions'],['20',es?'Migraciones de esquema':'Schema migrations']].map(([n,label])=><article key={label}><strong>{n}</strong><span>{label}</span></article>)}</div>}
       <div className="case-detail">
         <section><h2>{es?'Mi contribución':'My contribution'}</h2><p>{t(item.role)}</p></section>
         <section><h2>{es?'La solución':'The solution'}</h2><p>{t(item.solution)}</p></section>
         <section className="case-architecture"><h2>{es?'Arquitectura conceptual':'Conceptual architecture'}</h2><p>{es?'Vista simplificada del flujo, no un diagrama de infraestructura en vivo.':'Simplified system flow, not a live infrastructure diagram.'}</p><ol className="case-flow">{item.flow.map((step,i)=><li key={step[0]}><span className="case-flow-number">{String(i+1).padStart(2,'0')}</span><strong>{t(step)}</strong>{i<item.flow.length-1&&<ArrowRight className="case-flow-arrow" size={18} aria-hidden="true"/>}</li>)}</ol><div className="case-stack">{item.stack.map(s=><span key={s}>{s}</span>)}</div></section>
-        <section><h2>{es?'Despliegue y evidencia':'Deployment & evidence'}</h2><p>{t(item.evidence)}</p></section>
-        <section><h2>{es?'Decisión de ingeniería':'Engineering decision'}</h2><p>{t(item.lesson)}</p></section>
+        <section><h2>{item.id==='bosur'?(es?'Estado de implementación':'Deployment status'):(es?'Despliegue y evidencia':'Deployment & evidence')}</h2><p>{t(item.evidence)}</p></section>
+        <section><h2>{item.id==='bosur'?(es?'Siguiente fase: integración de IA':'Next phase: AI integration'):(es?'Decisión de ingeniería':'Engineering decision')}</h2><p>{t(item.lesson)}</p></section>
       </div>
-      <nav className="case-detail-links" aria-label={es?'Más casos':'More case studies'}><Link className="ed-primary" to="/case-studies">{es?'Todos los casos':'All case studies'} <ArrowUpRight size={15}/></Link>{item.related&&<Link className="ed-secondary" to={item.related}>{es?'Ver detalles y demos adicionales':'Additional project details & demos'} <ArrowUpRight size={15}/></Link>}<Link className="ed-secondary" to="/resume/deployment">{es?'Ver CV':'View résumé'} <ArrowUpRight size={15}/></Link></nav>
+      <section className="sun-evidence-note"><h2>{es?'Evidencia y validación':'Evidence & validation'}</h2><p>{es?'La evidencia corresponde al alcance documentado, no a una auditoría independiente ni a resultados de negocio medidos. No se publican repositorios privados ni materiales de clientes sin autorización.':'Evidence reflects documented scope, not an independent audit or measured business outcomes. Private repositories and customer materials are not published without authorization.'}</p></section>
+      <nav className="case-detail-links" aria-label={es?'Más casos':'More case studies'}><Link className="ed-primary" to="/#case-studies">{es?'Todos los casos':'All case studies'} <ArrowUpRight size={15}/></Link>{item.related&&<Link className="ed-secondary" to={item.related}>{es?'Ver detalles y demos adicionales':'Additional project details & demos'} <ArrowUpRight size={15}/></Link>}<Link className="ed-secondary" to="/resume/deployment">{es?'Ver CV':'View résumé'} <ArrowUpRight size={15}/></Link></nav>
       <p className="case-disclaimer">{es?'Resumen público; no incluye datos privados de clientes, credenciales ni código propietario.':'Public summary; excludes private customer data, credentials and proprietary code.'}</p>
-    </> : <><h1 id="case-title">{es?'Caso no encontrado':'Case study not found'}</h1><Link className="ed-secondary" to="/case-studies">{es?'Todos los casos':'All case studies'}</Link></>}
+    </> : <><h1 id="case-title">{es?'Caso no encontrado':'Case study not found'}</h1><Link className="ed-secondary" to="/#case-studies">{es?'Todos los casos':'All case studies'}</Link></>}
   </section>;
 }

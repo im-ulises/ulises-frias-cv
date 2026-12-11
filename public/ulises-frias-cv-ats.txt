@@ -1,59 +1,50 @@
 ULISES FRÍAS
-Applied AI & Product Specialist | AI Deployment | Creative Technology
-English / Spanish
+Applied AI & Deployment Strategy
+Mexico | English / Spanish
 Email: hello@ulisesfrias.com
 Portfolio: https://ulisesfrias.com
+Case studies: https://ulisesfrias.com/#case-studies
 GitHub: https://github.com/im-ulises
 LinkedIn: https://www.linkedin.com/in/ulises-fr%C3%ADas-8a7790172/
 
 PROFESSIONAL SUMMARY
-Customer-facing applied AI and product specialist with experience in enterprise discovery, solution design, AI-assisted prototyping, generative AI production and delivery coordination. Co-founder of Evo Studios. Based in Mexico; open to international remote roles and relocation discussions.
-
-SELECTED PROJECTS
-BOSUR — Contracted Enterprise Software Implementation
-- Mapped operational and compliance workflows.
-- Defined a modular scope for operational workflows.
-- Designed a tablet-first solution approach covering structured data, audit evidence, alerts, IoT temperature monitoring and an agentic layer.
-- Software implementation in progress; AI layer planned.
-
-Independent AI Systems — Independent Agentic Systems R&D (2026–Present)
-- Prototyping agent workflow coordination and worker execution using Python, FastAPI and REST APIs.
-- Integrating tools via APIs and MCP, with memory and explicit human control points.
-- Designing permissions, approvals and execution traceability for controlled agent work.
-- Private R&D repository; no commercial deployment claim.
-
-Big Media — Customer-Facing AI Delivery
-- Translate campaign briefs into technically feasible AI-enabled workflows.
-- Work with commercial, creative and production stakeholders.
-- Deliver against real project timelines and operational constraints.
-
-Cinematic AI
-- Helped deliver paid practical generative-AI training to 40 business owners in Ciudad Juárez.
-- Explained applied generative-AI workflows to nontechnical business audiences.
+EVO Studios co-founder with business and client delivery experience since 2017. Identifies AI opportunities, scopes enterprise solutions, leads commercial conversations, designs agent and API prototypes, and coordinates implementation and user enablement across advertising, healthcare and entertainment.
 
 PROFESSIONAL EXPERIENCE
-Big Media | Client engagement through Evo Studios | Present
-- Collaborate across commercial, creative and production requirements.
-- Scope technically feasible AI workflows from ambiguous stakeholder requests.
-- Deliver within real commercial production deadlines.
+EVO Studios | Co-Founder, AI Solutions, Creative Strategy & Client Delivery | 2017–Present
+- Design purpose-built AI-enabled enterprise systems for customers in advertising, healthcare and entertainment.
+- Own customer discovery, commercial scoping, deal conversations, solution design, AI-assisted implementation and delivery.
+- Big Media (client): translate commercial campaign briefs into feasible AI-assisted advertising and digital out-of-home production workflows.
+- Launched EVO AI Campus in 2026; Cinematic AI brought 55+ business owners to a paid live session.
 
-Evo Studios | Co-Founder, Client Delivery & Creative Technology | 2017–Present
-- Co-founded a production and advertising company.
-- Led customer discovery, commercial conversations, scoping and end-to-end client delivery.
-- Expanded services into AI-powered creative workflows, implementation and education.
+Independent AI Systems R&D | AI Systems Builder | 2026–Present
+- Prototype controlled agent execution systems using Python, FastAPI and REST APIs with AI-assisted development.
+- Explore agent orchestration, MCP integrations, memory, permissions, approvals and traceability.
 
-Independent AI Systems | AI Systems Builder, Independent R&D | 2026–Present
-- Build and prototype controlled agent execution systems.
-- Work with agent orchestration, tool calling, memory, permissions, approvals and traces.
+Eco Innovación | Marketing Director | 2021–2022
+- Led rebranding, brand-system work and marketing direction.
+- Introduced practical ChatGPT workflows to the team shortly after launch.
 
-Eco Innovación | Marketing Director | 2022
-- Led rebranding and marketing direction.
-- Introduced practical generative-AI workflows to the team.
+SELECTED WORK
+BOSUR — Contracted enterprise software implementation
+- Led customer discovery, commercial negotiation, process redesign and AI-assisted implementation. Converted paper procedures into guided software workflows through a reusable FastAPI / PostgreSQL process engine.
+- M3 catalogue: 33 source logbooks, 202 configurable activities and 875 field definitions. Versioned workflows, role-based review, private evidence and audit history.
+- Validated on tablet; currently in pilot testing. Next phase: custom MCP server for Claude and ChatGPT.
 
-SKILLS
-AI systems: LLMs, agent orchestration, tool calling, MCP, memory, human-in-the-loop, agent workflows.
-AI-assisted engineering: Python, FastAPI, REST APIs, integrations, OpenAPI, Git, TypeScript, Next.js.
-Deployment: Customer discovery, workflow mapping, architecture, prototyping, implementation planning, technical demos.
-Business: Client communications, product strategy, technical sales, AI enablement, workshops.
+Big Media — Client delivery through EVO Studios
+- AI-assisted creative workflows, commercial requirements and real delivery deadlines.
 
-Portfolio contains additional project context. All project claims distinguish discovery, prototypes and delivered production work.
+Cinematic AI — AI enablement
+- Paid practical generative AI workshop for 55+ business owners in Ciudad Juárez.
+
+Private AI product and agent workflows
+- Agent prototypes, Python, FastAPI, REST APIs, tool calling, MCP, memory and explicit human controls.
+- Private R&D and pilot work; no production-scale or measured commercial adoption claims.
+
+CAPABILITIES
+Enterprise delivery: customer discovery, commercial scoping, workflow mapping, solution design, implementation planning, technical demos, user enablement.
+Applied AI: LLMs, agent orchestration, tool calling, MCP, memory, retrieval, permissions and human-in-the-loop systems.
+Technical prototyping: AI-assisted Python, FastAPI, REST APIs, Git, TypeScript and React.
+Deployment: Cloudflare, Linux, CI/CD, persistent data and distributed workers.
+
+Portfolio distinguishes contracted delivery, staging acceptance, pilots and prototypes.

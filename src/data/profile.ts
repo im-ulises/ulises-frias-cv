@@ -14,13 +14,13 @@ export const signals = [
     number: '01',
     name: 'BOSUR',
     label: 'CONTRACTED ENTERPRISE IMPLEMENTATION',
-    title: 'From discovery and deal-making to an enterprise software rollout.',
-    body: 'Contracted enterprise software project for an industrial food-service operator: customer discovery, workflow mapping, solution architecture and delivery planning. Reviewed and functionally classified 33 operational and compliance forms, consolidating them into approximately 8 modules and 18–20 workflows. The proposed tablet-first architecture covers structured data, audit evidence, alerts, IoT temperature sensing and an agentic layer. Implementation is in progress; the AI layer remains planned.',
+    title: 'From paper procedures to a reusable operational platform.',
+    body: 'Led customer discovery, commercial negotiation and AI-assisted implementation of a tablet-first operations platform. Converted paper procedures into guided, auditable software workflows through a shared FastAPI / PostgreSQL process engine. The documented M3 catalogue maps 33 source logbooks into 202 configurable activities and 875 field definitions. Validated on tablet and currently in pilot testing. A custom MCP server for Claude and ChatGPT is planned.',
     proof: [
       'Contracted enterprise software project; implementation in progress',
-      'Operational workflows classified and grouped into modules',
-      'Tablet-first architecture with structured data, audit evidence, alerts, IoT temperature sensing and an agentic layer',
-      'Implementation is in progress; the AI layer remains planned',
+      '33 source logbooks mapped to 202 configurable activities and 875 field definitions',
+      'FastAPI, PostgreSQL, versioned workflows, role-based review and private evidence',
+      'Pilot testing underway; tablet validated; custom MCP integration for Claude and ChatGPT planned',
     ],
   },
   {
@@ -79,13 +79,13 @@ export const signalsEs = [
     number: '01',
     name: 'BOSUR',
     label: 'IMPLEMENTACIÓN EMPRESARIAL CONTRATADA',
-    title: 'Del diagnóstico y la venta a una plataforma empresarial en implementación.',
-    body: 'Proyecto de software empresarial contratado para un operador de comedores industriales: discovery, mapeo de procesos, arquitectura de solución y planeación de entrega. Revisé y clasifiqué funcionalmente 33 formatos operativos y de cumplimiento, consolidándolos en aproximadamente 8 módulos y 18–20 workflows. La arquitectura propuesta es tablet-first e incluye datos estructurados, evidencia para auditoría, alertas, sensores IoT de temperatura y una capa agéntica. La implementación está en curso; la capa de IA sigue planeada.',
+    title: 'De procedimientos en papel a una plataforma operativa reutilizable.',
+    body: 'Lideré diagnóstico, negociación comercial e implementación asistida por IA de una plataforma operativa tablet-first. Transformé procedimientos en papel en flujos guiados y auditables mediante un motor compartido con FastAPI y PostgreSQL. El catálogo M3 documenta 33 bitácoras fuente, 202 actividades configurables y 875 definiciones de campos. Validado en tablet y actualmente en pruebas piloto. Servidor MCP personalizado para Claude y ChatGPT planeado.',
     proof: [
       'Proyecto de software empresarial contratado; implementación en curso',
-      'Flujos operativos clasificados y agrupados en módulos',
-      'Arquitectura tablet-first con datos estructurados, evidencia de auditoría, alertas, IoT de temperatura y capa agéntica',
-      'Implementación en curso; la capa de IA sigue planeada',
+      '33 bitácoras fuente mapeadas a 202 actividades configurables y 875 definiciones de campos',
+      'FastAPI, PostgreSQL, flujos versionados, revisión por roles y evidencia privada',
+      'Pruebas piloto en curso; tablet validada; integración MCP personalizada para Claude y ChatGPT planeada',
     ],
   },
   {
@@ -148,7 +148,7 @@ export const experience = [
     bullets: [
       'Design and develop purpose-built AI-enabled enterprise systems for clients in advertising, healthcare and entertainment, translating business objectives into workflows, software and integrations.',
       'Big Media (client): deliver AI-assisted advertising and digital out-of-home campaigns, aligning commercial requirements, creative direction and production workflows with real delivery deadlines.',
-      'Own customer discovery, commercial scoping, solution design, AI-assisted implementation and project delivery.',
+      'Own customer discovery, commercial scoping, deal conversations, solution design, AI-assisted implementation and project delivery.',
       'Launched EVO AI Campus in 2026; Cinematic AI brought 55+ business owners to a paid live session at approximately US$150 per attendee.',
     ],
   },
@@ -164,7 +164,7 @@ export const experience = [
     ],
   },
   {
-    year: '2022',
+    year: '2021 — 2022',
     role: 'Marketing Director',
     company: 'Eco Innovación · Ciudad Juárez',
     description: 'Led brand and marketing work for a local company, including a company rebrand and early adoption of generative AI tools.',
@@ -181,7 +181,7 @@ export const experienceEs = [
     bullets: [
       'Diseño y desarrollo sistemas empresariales con IA a la medida para clientes de publicidad, salud y entretenimiento, traduciendo objetivos de negocio en flujos de trabajo, software e integraciones.',
       'Big Media (cliente): entrego campañas publicitarias y de publicidad exterior digital asistidas por IA, alineando requerimientos comerciales, dirección creativa y procesos de producción con fechas reales de entrega.',
-      'Lidero el diagnóstico con clientes, alcance comercial, diseño de soluciones, implementación asistida por IA y entrega de proyectos.',
+      'Lidero el diagnóstico con clientes, alcance y conversaciones comerciales, diseño de soluciones, implementación asistida por IA y entrega de proyectos.',
       'Lanzamos EVO AI Campus en 2026; Cinematic AI reunió a 55+ dueños de negocio en una sesión pagada de aproximadamente US$150 por asistente.',
     ],
   },
@@ -197,7 +197,7 @@ export const experienceEs = [
     ],
   },
   {
-    year: '2022',
+    year: '2021 — 2022',
     role: 'Director de Marketing',
     company: 'Eco Innovación · Ciudad Juárez',
     description: 'Lideré marca y marketing para una empresa local, incluyendo un rebranding y adopción temprana de herramientas de IA generativa.',
