@@ -65,9 +65,9 @@ export const signals = [
     name: 'Cinematic AI',
     label: 'AI ENABLEMENT',
     title: 'Making practical AI workflows usable by business owners.',
-    body: 'Cinematic AI brought 40 business owners together in Ciudad Juárez for a paid live session at approximately US$150 per attendee, focused on practical generative AI workflows and applied enablement.',
+    body: 'Cinematic AI brought 55+ business owners together in Ciudad Juárez for a paid live session at approximately US$150 per attendee, focused on practical generative AI workflows and applied enablement.',
     proof: [
-      '40 business owners',
+      '55+ business owners',
       'Paid live session at approximately US$150 per attendee',
       'Practical generative AI workflows and applied enablement',
     ],
@@ -130,9 +130,9 @@ export const signalsEs = [
     name: 'Cinematic AI',
     label: 'CAPACITACIÓN EN IA',
     title: 'Hacer utilizables workflows prácticos de IA para dueños de negocio.',
-    body: 'Cinematic AI reunió a 40 dueños de negocio en Ciudad Juárez en una sesión presencial pagada de aproximadamente US$150 por asistente, enfocada en workflows prácticos de IA generativa y enablement aplicado.',
+    body: 'Cinematic AI reunió a 55+ dueños de negocio en Ciudad Juárez en una sesión presencial pagada de aproximadamente US$150 por asistente, enfocada en workflows prácticos de IA generativa y enablement aplicado.',
     proof: [
-      '40 dueños de negocio',
+      '55+ dueños de negocio',
       'Sesión presencial pagada de aproximadamente US$150 por asistente',
       'Workflows prácticos de IA generativa y enablement aplicado',
     ],
@@ -160,7 +160,7 @@ export const experience = [
       'Owned customer discovery, commercial conversations, scoping and delivery',
       'Led work from client brief through planning, production, branding and final delivery',
       'Later built and delivered AI-powered creative and production workflows',
-      'Launched EVO AI Campus in 2026; Cinematic AI brought 40 business owners to a paid live session at approximately US$150 per attendee',
+      'Launched EVO AI Campus in 2026; Cinematic AI brought 55+ business owners to a paid live session at approximately US$150 per attendee',
     ],
   },
   {
@@ -204,7 +204,7 @@ export const experienceEs = [
       'Responsabilidad sobre discovery, conversaciones comerciales, scoping y entrega',
       'Lideré trabajo desde el brief del cliente hasta planeación, producción, branding y entrega final',
       'Posteriormente construí y entregué workflows creativos y de producción impulsados por IA',
-      'Lanzamos EVO AI Campus en 2026; Cinematic AI reunió a 40 dueños de negocio en una sesión pagada de aproximadamente US$150 por asistente',
+      'Lanzamos EVO AI Campus en 2026; Cinematic AI reunió a 55+ dueños de negocio en una sesión pagada de aproximadamente US$150 por asistente',
     ],
   },
   {
