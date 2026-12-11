@@ -126,3 +126,85 @@
 @media screen{.sun-skills-bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.sun-skill-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px;background:white;border-radius:24px;min-width:0}.sun-skill-card>svg{color:var(--ed-accent);flex-shrink:0}.sun-skill-card h3{font-size:clamp(20px,2.1vw,25px);line-height:1.2;letter-spacing:-.035em;font-weight:600;margin:0}.sun-skill-card p{font-size:14px;line-height:1.55;color:var(--ed-muted);margin:0}.sun-skill-wide{grid-column:1/-1}.sun-skill-business{background:#20211f;color:white}.sun-skill-business>svg,.sun-skill-business p,.sun-skill-business a{color:#e4e7de!important}.sun-skill-business h3{font-size:clamp(24px,3vw,32px)}.sun-brand-grid{display:flex;flex-wrap:wrap;gap:9px;width:100%;margin:4px 0}.sun-brand-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:7px;width:76px;min-width:0}.sun-brand-tile>span{font-size:11px;color:var(--ed-muted);line-height:1.3;overflow-wrap:anywhere}.sun-brand-mark{display:grid;place-items:center;position:relative;background:#f3f2ef;width:58px;height:58px;border-radius:16px;transition:transform .2s,background .2s;overflow:hidden}.sun-brand-mark img{width:29px;height:29px;object-fit:contain}.sun-brand-mark .sun-brand-source{position:absolute;inset:0;margin:auto;opacity:0}.sun-brand-mark .sun-brand-source.loaded{opacity:1}.sun-brand-mark:has(.sun-brand-source.loaded) .sun-brand-fallback{visibility:hidden}.sun-brand-fallback{font-size:15px;font-weight:700;letter-spacing:-.045em}.sun-brand-tile:hover .sun-brand-mark{transform:translateY(-3px);background:#e7e6e2}.sun-skill-card>a{margin-top:auto;font-size:12px}.sun-language-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-size:14px;padding:12px 0;border-bottom:1px solid var(--ed-line)}.sun-language-row>span{color:var(--ed-muted);font-size:13px}.sun-education-metric{display:flex;align-items:center;gap:16px}.sun-education-metric strong{font-size:48px;line-height:1;letter-spacing:-.055em;font-weight:600}.sun-education-metric span{font-size:14px;line-height:1.4;color:var(--ed-muted)}@media(max-width:680px){.sun-skills-bento{grid-template-columns:1fr;gap:12px}.sun-skill-wide{grid-column:auto}.sun-skill-card{padding:22px}.sun-brand-tile{width:66px}.sun-brand-mark{width:52px;height:52px}}@media(prefers-reduced-motion:reduce){.sun-brand-mark{transition:none}}}
 
 @media screen{.sun-case-hospitality-ai{background:linear-gradient(135deg,#e9e2d8,#cfbcae);color:#493d35}.sun-featured-grid .case-card:has(.sun-case-hospitality-ai){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;column-gap:24px}.sun-featured-grid .case-card:has(.sun-case-hospitality-ai) .case-card-meta{grid-column:1/-1}.sun-featured-grid .case-card:has(.sun-case-hospitality-ai) .sun-case-visual{grid-row:span 5}.sun-featured-grid .case-card:has(.sun-case-hospitality-ai) .case-card-solution{margin:0}@media(max-width:680px){.sun-featured-grid .case-card:has(.sun-case-hospitality-ai){display:flex;grid-column:auto}}}
+
+
+/* Measured Sunroom reference: warm neutral tokens, responsive dimensions and original portfolio content. */
+@media screen{
+html:has(.editorial-site[data-theme=dark]),body:has(.editorial-site[data-theme=dark]){background:#0d0d0c}
+.editorial-site{--ed-bg:#efeeea;--ed-panel:#f4f3ef;--ed-line:#deddd7;--ed-text:#141413;--ed-muted:#6b6a66;--ed-accent:#52694f;--ed-display:Switzer,Arial,sans-serif;--ed-gutter:12px;--ed-section-space:80px;font-family:Switzer,Arial,sans-serif!important;letter-spacing:-.015em}
+.editorial-site .ed-main,.editorial-site .ed-footer{max-width:1144px}
+.editorial-site .sun-top{padding-inline:max(12px,calc((100vw - 1120px)/2))}
+.sun-hero{grid-template-columns:minmax(0,666fr) minmax(0,438fr);gap:16px}
+.sun-intro-card,.sun-portrait-card{min-height:540px;border-radius:32px}
+.sun-intro-card{padding:32px;gap:24px}
+.sun-identity{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.sun-avatar{width:56px;height:56px;font-size:20px}
+.sun-identity>div{flex:1;min-width:140px}
+.sun-identity>div strong{font:400 20px/1.25 var(--ed-display);letter-spacing:-.025em}
+.sun-identity>div span{font-size:14px;line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+.sun-availability{margin-left:auto;font-size:14px;line-height:18px;font-weight:500;padding:8px 14px 8px 12px;gap:8px;background:#e3f5e8;color:#17642f}
+.sun-availability i{width:8px;height:8px;background:#22a34a;flex-shrink:0}
+.sun-hero-copy h1{font:400 clamp(40px,4.6vw,60px)/1.02 var(--ed-display)!important;letter-spacing:-.055em;max-width:600px;margin-bottom:20px;text-wrap:wrap}
+.sun-hero-copy p{font-size:18px;line-height:1.5;max-width:500px;letter-spacing:-.015em}
+.editorial-site .ed-primary,.editorial-site .ed-secondary{font-size:15px;line-height:18px;font-weight:500;padding:14px 22px}
+.editorial-site .ed-primary{background:#141413;border-color:#141413}
+.editorial-site .ed-secondary{background:#f4f3ef;color:#141413}
+.sun-location{font-size:14px;padding:8px 14px 8px 10px;line-height:18px}
+.sun-metric{min-height:200px;padding:26px;border-radius:32px}
+.sun-metric>span,.sun-time-head span,.sun-time-foot span{font-size:14px;font-weight:500}
+.sun-metric strong,.sun-time-foot strong{font-family:var(--ed-display);font-weight:400}
+.sun-metric-dark{background:#141413}
+.sun-metric-dark strong{font-size:20px;line-height:1.25;font-weight:400}
+.editorial-site :is(.ed-section h2,.ed-page-heading h1,.ed-resume-hero h1,.ed-resume-section h2,.ed-resume-entry h3,.ed-project h3,.ed-about-copy h2,.case-card h2,.case-card h3){font-family:var(--ed-display)!important;font-weight:400!important;letter-spacing:-.04em!important}
+.editorial-site .ed-section-heading h2,.editorial-site .ed-about-copy h2{font-size:clamp(34px,4vw,44px);line-height:1.06}
+.editorial-site .ed-section{padding-block:clamp(36px,5.6vw,80px)}
+.editorial-site .ed-work-intro{font-size:16px;line-height:1.5}
+.editorial-site :is(.ed-about-grid,.case-card,.ed-project-wide,.ed-area-card,.case-detail section,.ed-contact,.ed-resume,.ed-history article,.sun-skill-card,.sun-steps article,.sun-bosur-metrics article){border-radius:32px}
+.sun-top-right{gap:12px}
+.sun-theme-toggle{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--ed-line);background:var(--ed-panel);color:var(--ed-text);border-radius:50%;flex:none}
+.sun-theme-toggle:hover{border-color:var(--ed-accent)}
+.editorial-site[data-theme=dark]{color-scheme:dark;--ed-bg:#0d0d0c;--ed-panel:#232321;--ed-line:#2b2b28;--ed-text:#f3f2ed;--ed-muted:#a3a29c;--ed-accent:#dad8d1;--sun-surface:#181817;--sun-raised:#232321}
+.editorial-site[data-theme=dark] :is(.sun-intro-card,.sun-metric,.sun-client-strip,.ed-about-grid,.case-card,.ed-project-wide,.ed-area-card,.case-detail section,.ed-contact,.ed-resume,.ed-history article,.sun-steps article,.sun-bosur-metrics article,.sun-skill-card){background:var(--sun-surface);color:var(--ed-text)}
+.editorial-site[data-theme=dark] :is(.sun-metric-dark,.sun-skill-business){background:#f3f2ed;color:#141413}
+.editorial-site[data-theme=dark] :is(.sun-metric>span,.case-card .case-card-solution,.sun-client-strip a){color:var(--ed-muted)!important}
+.editorial-site[data-theme=dark] :is(.sun-metric-dark>span,.sun-metric-dark p,.sun-metric-dark a,.sun-skill-business p,.sun-skill-business a,.sun-skill-business>svg){color:#6b6a66!important}
+.editorial-site[data-theme=dark] .sun-avatar{background:#232321;color:#f3f2ed}
+.editorial-site[data-theme=dark] .sun-availability{background:#14301d;color:#86e3a5}
+.editorial-site[data-theme=dark] .sun-availability i{background:#4ade80}
+.editorial-site[data-theme=dark] .ed-primary{background:#f3f2ed;border-color:#f3f2ed;color:#141413!important}
+.editorial-site[data-theme=dark] .ed-primary:hover{background:#dad8d1;border-color:#dad8d1;color:#141413!important}
+.editorial-site[data-theme=dark] .ed-secondary{background:#232321;color:#f3f2ed;border-color:transparent}
+.editorial-site[data-theme=dark] .ed-secondary:hover,.editorial-site[data-theme=dark] .ed-area-card:hover{background:#2b2b28;border-color:#72716c}
+.editorial-site[data-theme=dark] :is(.case-status,.case-stack span,.case-flow li){background:#232321;color:#a3a29c}
+.editorial-site[data-theme=dark] .sun-brand-mark{background:#f3f2ed;color:#141413}
+.editorial-site[data-theme=dark] .sun-brand-tile:hover .sun-brand-mark{background:#fff}
+.editorial-site[data-theme=dark] :is(.ed-film,.ed-about-film-placeholder){background:var(--ed-panel)}
+.editorial-site[data-theme=dark] :is(.sun-contact-form input,.sun-contact-form textarea){background:#232321;border-color:#2b2b28}
+.editorial-site[data-theme=dark] .sun-contact-form :is(input,textarea):focus{outline-color:#dad8d1}
+.editorial-site[data-theme=dark] .sun-form-success{color:#86e3a5!important}
+.editorial-site[data-theme=dark] .sun-form-error{color:#ffb1a7!important}
+.editorial-site[data-theme=dark] .sun-dock{background:#181817;border-color:#2b2b28;box-shadow:0 8px 30px #0005}
+.editorial-site[data-theme=dark] .sun-dock a{background:#232321;color:#f3f2ed}
+.editorial-site[data-theme=dark] .sun-dock a:hover{background:#343431}
+.editorial-site[data-theme=dark] .sun-dock a[aria-current=page]{background:#f3f2ed;color:#141413}
+.editorial-site[data-theme=dark] .sun-dock a[aria-current=page]:hover{background:#dad8d1}
+.editorial-site[data-theme=dark] .sun-day-arc path[stroke]{stroke:#72716c}
+.editorial-site[data-theme=dark] ::selection{background:#dad8d1;color:#141413}
+@media(max-width:900px){.sun-hero{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.sun-intro-card,.sun-portrait-card{min-height:480px}.sun-availability{margin-left:0}.sun-intro-card{padding:26px}}
+@media(max-width:680px){
+.sun-hero{grid-template-columns:1fr;gap:12px}
+.sun-intro-card{min-height:0;padding:22px;gap:28px}
+.sun-identity{gap:14px 16px}
+.sun-identity>div{flex-basis:calc(100% - 72px);min-width:0}
+.sun-availability{margin:0}
+.sun-hero-copy{padding-top:16px}
+.sun-hero-copy h1{font-size:40px!important;line-height:1.02;margin-bottom:16px}
+.sun-hero-copy p{font-size:16px;line-height:1.5}
+.sun-portrait-card{min-height:420px;aspect-ratio:auto}
+.sun-metric{min-height:176px;padding:20px;border-radius:28px}
+.sun-metric>span,.sun-time-head span,.sun-time-foot span{font-size:12px}
+.sun-metric-dark strong{font-size:20px}
+.editorial-site .ed-section-heading h2,.editorial-site .ed-about-copy h2{font-size:34px}
+.editorial-site .ed-primary,.editorial-site .ed-secondary{padding:14px 18px}
+}
+}
