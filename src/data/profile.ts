@@ -28,7 +28,7 @@ export const signals = [
     name: 'Big Media',
     label: 'REAL-WORLD AI DELIVERY',
     title: 'Turning commercial requirements into executable AI delivery.',
-    body: 'Customer-facing delivery inside a media and digital-out-of-home business in Ciudad Juárez. I work across commercial, creative and production stakeholders to translate campaign requirements into technically feasible AI workflows, then deliver within real production constraints and deadlines.',
+    body: 'Customer-facing AI delivery for Big Media, a media and digital-out-of-home client of EVO Studios in Ciudad Juárez. I work across commercial, creative and production stakeholders to translate campaign requirements into technically feasible AI workflows, then deliver within real production constraints and deadlines.',
     proof: [
       'Works across commercial, creative, production and stakeholder requirements',
       'Translates ambiguous requests into technically feasible AI workflow designs',
@@ -53,7 +53,7 @@ export const signals = [
     name: 'Evo Studios',
     label: 'CUSTOMER OWNERSHIP',
     title: 'Owning the customer from discovery through delivery.',
-    body: 'Co-founded a production and advertising company and spent years working directly with clients across discovery, commercial conversations, scoping and delivery. The company later evolved toward AI-powered workflows, implementation and education.',
+    body: 'Co-founded a production and advertising company and spent years working directly with clients across discovery, commercial conversations, scoping and delivery. The company expanded into AI-powered creative workflows, purpose-built enterprise systems for advertising, healthcare and entertainment clients, and AI education.',
     proof: [
       'Co-founded and operated a production / advertising company',
       'Owned discovery, commercial conversations, scoping and delivery',
@@ -93,7 +93,7 @@ export const signalsEs = [
     name: 'Big Media',
     label: 'ENTREGA DE IA EN EL MUNDO REAL',
     title: 'Convertir requerimientos comerciales en entregables ejecutables con IA.',
-    body: 'Trabajo customer-facing dentro de una empresa de medios y publicidad exterior digital en Ciudad Juárez. Trabajo entre stakeholders comerciales, creativos y de producción para convertir requerimientos de campaña en workflows de IA técnicamente viables y entregarlos bajo restricciones y fechas reales de producción.',
+    body: 'Entrega de IA para Big Media, cliente de EVO Studios dedicado a medios y publicidad exterior digital en Ciudad Juárez. Trabajo entre stakeholders comerciales, creativos y de producción para convertir requerimientos de campaña en workflows de IA técnicamente viables y entregarlos bajo restricciones y fechas reales de producción.',
     proof: [
       'Trabajo entre requerimientos comerciales, creativos, de producción y stakeholders',
       'Convierto solicitudes ambiguas en diseños de workflows de IA técnicamente viables',
@@ -118,7 +118,7 @@ export const signalsEs = [
     name: 'Evo Studios',
     label: 'RESPONSABILIDAD CON EL CLIENTE',
     title: 'Responsabilidad sobre el cliente desde discovery hasta entrega.',
-    body: 'Cofundé una productora y empresa de publicidad y durante años trabajé directamente con clientes en discovery, conversaciones comerciales, scoping y entrega. Posteriormente la empresa evolucionó hacia workflows impulsados por IA, implementación y educación.',
+    body: 'Cofundé una productora y empresa de publicidad y durante años trabajé directamente con clientes en discovery, conversaciones comerciales, scoping y entrega. La empresa evolucionó hacia flujos creativos con IA, sistemas empresariales a la medida para clientes de publicidad, salud y entretenimiento, y capacitación en IA.',
     proof: [
       'Cofundé y operé una productora / empresa de publicidad',
       'Responsabilidad sobre discovery, conversaciones comerciales, scoping y entrega',
@@ -141,26 +141,15 @@ export const signalsEs = [
 
 export const experience = [
   {
-    year: 'Present',
-    role: 'AI & Creative Technology',
-    company: 'Big Media · Client engagement through Evo Studios',
-    description: 'Customer-facing AI delivery across commercial, creative and production requirements in a real media environment.',
-    bullets: [
-      'Collaborate across commercial, creative, production and stakeholder requirements',
-      'Map ambiguous campaign needs into technically feasible AI workflows',
-      'Deliver against real production constraints and deadlines',
-    ],
-  },
-  {
     year: '2017 — Present',
-    role: 'Co-Founder · Creative Strategy & Client Delivery',
-    company: 'Evo Studios',
-    description: 'Co-founded and operated a production and advertising company; the business later evolved toward AI-powered workflows, implementation and education.',
+    role: 'Co-Founder · AI Solutions, Creative Strategy & Client Delivery',
+    company: 'EVO Studios',
+    description: 'Co-founded an advertising and production company that expanded into applied AI, enterprise software and AI enablement. Lead customer discovery, solution definition and delivery across client engagements.',
     bullets: [
-      'Owned customer discovery, commercial conversations, scoping and delivery',
-      'Led work from client brief through planning, production, branding and final delivery',
-      'Later built and delivered AI-powered creative and production workflows',
-      'Launched EVO AI Campus in 2026; Cinematic AI brought 55+ business owners to a paid live session at approximately US$150 per attendee',
+      'Design and develop purpose-built AI-enabled enterprise systems for clients in advertising, healthcare and entertainment, translating business objectives into workflows, software and integrations.',
+      'Big Media (client): deliver AI-assisted advertising and digital out-of-home campaigns, aligning commercial requirements, creative direction and production workflows with real delivery deadlines.',
+      'Own customer discovery, commercial scoping, solution design, AI-assisted implementation and project delivery.',
+      'Launched EVO AI Campus in 2026; Cinematic AI brought 55+ business owners to a paid live session at approximately US$150 per attendee.',
     ],
   },
   {
@@ -185,26 +174,15 @@ export const experience = [
 
 export const experienceEs = [
   {
-    year: 'Presente',
-    role: 'IA y Tecnología Creativa',
-    company: 'Big Media · Cliente de Evo Studios',
-    description: 'Entrega de IA customer-facing entre requerimientos comerciales, creativos y de producción dentro de un entorno real de medios.',
-    bullets: [
-      'Colaboración entre requerimientos comerciales, creativos, de producción y stakeholders',
-      'Mapeo de necesidades ambiguas de campaña hacia workflows de IA técnicamente viables',
-      'Entrega frente a restricciones y fechas reales de producción',
-    ],
-  },
-  {
     year: '2017 — Presente',
-    role: 'Cofundador · Estrategia creativa y entrega a clientes',
-    company: 'Evo Studios',
-    description: 'Cofundé y operé una productora y empresa de publicidad; posteriormente el negocio evolucionó hacia workflows impulsados por IA, implementación y educación.',
+    role: 'Cofundador · Soluciones de IA, estrategia creativa y entrega a clientes',
+    company: 'EVO Studios',
+    description: 'Cofundé una empresa de publicidad y producción que se expandió hacia la IA aplicada, el software empresarial y la capacitación en IA. Lidero el diagnóstico con clientes, la definición de soluciones y la entrega de proyectos.',
     bullets: [
-      'Responsabilidad sobre discovery, conversaciones comerciales, scoping y entrega',
-      'Lideré trabajo desde el brief del cliente hasta planeación, producción, branding y entrega final',
-      'Posteriormente construí y entregué workflows creativos y de producción impulsados por IA',
-      'Lanzamos EVO AI Campus en 2026; Cinematic AI reunió a 55+ dueños de negocio en una sesión pagada de aproximadamente US$150 por asistente',
+      'Diseño y desarrollo sistemas empresariales con IA a la medida para clientes de publicidad, salud y entretenimiento, traduciendo objetivos de negocio en flujos de trabajo, software e integraciones.',
+      'Big Media (cliente): entrego campañas publicitarias y de publicidad exterior digital asistidas por IA, alineando requerimientos comerciales, dirección creativa y procesos de producción con fechas reales de entrega.',
+      'Lidero el diagnóstico con clientes, alcance comercial, diseño de soluciones, implementación asistida por IA y entrega de proyectos.',
+      'Lanzamos EVO AI Campus en 2026; Cinematic AI reunió a 55+ dueños de negocio en una sesión pagada de aproximadamente US$150 por asistente.',
     ],
   },
   {
