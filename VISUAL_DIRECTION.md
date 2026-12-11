@@ -3,7 +3,10 @@
 Reference: https://sunroomtemplate.framer.website/ (visual inspiration only). Preserve the existing React/Vite application, content, routes, bilingual support, ATS export and printable résumé.
 
 - Warm grey canvas, white rounded modular cards, restrained dark contrast, sans-serif typography.
-- Split hero, role and availability, technical illustration until an approved portrait is supplied. Set VITE_PORTRAIT_URL to an authorized image URL to display the portrait; never use the reference model's photograph.
+- Split hero, role and availability, neutral portrait-only card until an approved portrait is supplied. Set VITE_PORTRAIT_URL to an authorized image URL to display the portrait; never use the reference model's photograph.
 - Four fact-based metrics, compact client/initiative strip, About before featured cases, diagram covers explicitly labeled conceptual. Existing approved video environment variables still work.
 - One navigation dock and one case study catalog. No invented metrics or testimonials.
 - Preview first; production merge only after owner review of the new visual direction.
+
+- Contact form: `/contact` uses `/api/contact` (Cloudflare Pages Function). Configure `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `CONTACT_FROM` (verified sender) and `CONTACT_TO` (owner inbox, e.g. hello@ulisesfrias.com) in Pages runtime variables/secrets. Configure Turnstile for the actual hostnames. Secret keys must never be VITE variables or committed. The form explicitly falls back to opening an email draft until configuration is complete. Verify real delivery with a controlled test after setup.
+- Local time uses the America/Ciudad_Juarez timezone, with an approximate daylight trajectory computed using fixed city coordinates. Experience is calendar years since 2017. Systems built counts eight selected projects, not eight production deployments.

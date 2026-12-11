@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { ArrowUpRight, Download, Film, Home, UserRound, LayoutGrid, Mail, FileText, MapPin, Network, Layers3, Server, Workflow } from 'lucide-react';
+import { ArrowUpRight, Download, Film, Home, UserRound, LayoutGrid, Mail, FileText, MapPin } from 'lucide-react';
+import { LocalTimeCard } from './LocalTimeCard';
+import { ContactForm } from './ContactForm';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { experience, experienceEs, profile } from './data/profile';
 import './portfolio-v2.css';
@@ -120,13 +122,14 @@ export default function PortfolioV2({language,setLanguage,resume}:Props) {
   const isCases = pathname === '/case-studies' || pathname.startsWith('/case-studies/');
   const isAbout = pathname === '/about';
   const isResume = /^\/resume(?:\/|$)/.test(pathname);
-  const unknown = !home && !project && !isAbout && !isResume && !isCases;
+  const isContact = pathname === '/contact';
+  const unknown = !home && !project && !isAbout && !isResume && !isCases && !isContact;
   const links = [
     {to:'/',label:es?'Inicio':'Home',Icon:Home,active:home&&!location.hash},
     {to:'/about',label:es?'Acerca de':'About',Icon:UserRound,active:isAbout},
     {to:'/case-studies',label:es?'Casos':'Case studies',Icon:LayoutGrid,active:isCases||!!project},
     {to:'/resume/deployment',label:es?'CV':'Résumé',Icon:FileText,active:isResume},
-    {to:'/#contact',label:es?'Contacto':'Contact',Icon:Mail,active:home&&location.hash==='#contact'},
+    {to:'/contact',label:es?'Contacto':'Contact',Icon:Mail,active:isContact||(home&&location.hash==='#contact')},
   ];
   const portrait = import.meta.env.VITE_PORTRAIT_URL as string | undefined;
   const history = es ? experienceEs : experience;
@@ -135,8 +138,7 @@ export default function PortfolioV2({language,setLanguage,resume}:Props) {
   if (pathname==='/notes') return <Navigate to="/about" replace/>;
   return <div className="editorial-site" id="top">
     <header className="ed-header sun-top">
-      <Link to="/" className="ed-brand">Ulises Frías<span>.</span></Link>
-      <div className="sun-top-right"><span className="sun-top-caption">{es?'IA aplicada e implementación':'Applied AI & deployment'}</span><div className="ed-language" aria-label={es?'Idioma':'Language'}><button type="button" aria-pressed={!es} onClick={()=>setLanguage('en')}>EN</button><span>/</span><button type="button" aria-pressed={es} onClick={()=>setLanguage('es')}>ES</button></div></div>
+      <div className="sun-top-right"><div className="ed-language" aria-label={es?'Idioma':'Language'}><button type="button" aria-pressed={!es} onClick={()=>setLanguage('en')}>EN</button><span>/</span><button type="button" aria-pressed={es} onClick={()=>setLanguage('es')}>ES</button></div></div>
     </header>
     <nav className="sun-dock" aria-label={es?'Navegación principal':'Main navigation'}>
       {links.map(({to,label,Icon,active})=><Link key={to} to={to} aria-current={active?'page':undefined} aria-label={label} title={label}><Icon size={19} aria-hidden="true"/><span>{label}</span></Link>)}
@@ -152,18 +154,18 @@ export default function PortfolioV2({language,setLanguage,resume}:Props) {
         <div className="sun-intro-card">
           <div className="sun-identity"><span className="sun-avatar">{portrait?<img src={portrait} alt=""/>:'UF'}</span><div><strong>Ulises Frías</strong><span>{es?'Cofundador · IA aplicada':'Co-founder · Applied AI'}</span></div><span className="sun-availability"><i/>{es?'Abierto a oportunidades':'Open to opportunities'}</span></div>
           <div className="sun-hero-copy"><h1 id="hero-title">{es?'Convierto objetivos de negocio en sistemas de IA.':'Turning business objectives into AI systems.'}</h1><p>{es?'Soy Ulises, cofundador de EVO Studios. Diseño productos, sistemas empresariales e integraciones de IA para resolver necesidades reales de clientes.':'I’m Ulises, co-founder of EVO Studios. I design products, enterprise systems and AI integrations around real customer needs.'}</p></div>
-          <div className="ed-hero-links"><Link to="/case-studies" className="ed-primary">{es?'Ver casos de estudio':'Explore case studies'} <ArrowUpRight size={17}/></Link><Link to="/resume/deployment" className="ed-secondary">{es?'Ver CV':'View résumé'} <ArrowUpRight size={17}/></Link></div>
+          <div className="ed-hero-links"><Link to="/contact" className="ed-primary">{es?'Contacto':'Contact'} <ArrowUpRight size={17}/></Link><Link to="/resume/deployment" className="ed-secondary">{es?'Ver CV':'View résumé'} <ArrowUpRight size={17}/></Link></div>
         </div>
         <div className={'sun-portrait-card'+(portrait?' has-portrait':'')}>
-          {portrait?<img className="sun-portrait" src={portrait} alt="Ulises Frías" loading="eager"/>:<div className="sun-system-art" aria-label={es?'Ilustración conceptual: necesidades, sistemas y entrega':'Conceptual illustration: needs, systems and delivery'}><div className="sun-art-label"><span>UF / 01</span><span>{es?'IA APLICADA':'APPLIED AI'}</span></div><div className="sun-orbit"><div className="sun-orbit-ring"/><div className="sun-orbit-ring second"/><div className="sun-core"><Network size={49} strokeWidth={1.3}/></div><div className="sun-orbit-node top"><Workflow size={22}/></div><div className="sun-orbit-node left"><Layers3 size={22}/></div><div className="sun-orbit-node right"><Server size={22}/></div></div><div className="sun-art-wordmark">{es?'De la idea al sistema.':'From intent to systems.'}</div></div>}
-          <span className="sun-location"><MapPin size={15}/> Ciudad Juárez, MX</span>
+          {portrait&&<img className="sun-portrait" src={portrait} alt="Ulises Frías" loading="eager"/>}
+          <span className="sun-location"><MapPin size={15}/> Ciudad Juárez, México</span>
         </div>
       </section>}
       {home&&<section className="sun-proof" aria-label={es?'Experiencia seleccionada':'Experience highlights'}>
-        <article className="sun-metric"><span>{es?'Experiencia empresarial':'Entrepreneurial experience'}</span><strong>2017</strong><p>{es?'Cofundé EVO Studios':'Co-founded EVO Studios'}</p></article>
-        <article className="sun-metric"><span>{es?'Proyectos técnicos':'Technical projects'}</span><strong>{selectedAIRepositories.length}</strong><Link to="/case-studies">{es?'Explorar casos':'Explore cases'} <ArrowUpRight size={14}/></Link></article>
-        <article className="sun-metric sun-metric-dark"><span>{es?'Enfoque actual':'Current focus'}</span><strong>{es?'Implementación de IA':'AI deployment'}</strong><p>{es?'Sistemas empresariales y agentes':'Enterprise systems & agents'}</p></article>
-        <article className="sun-metric"><span>Cinematic AI</span><strong>55+</strong><Link to={projectPath('campus')}>{es?'Dueños de negocio':'Business owners'} <ArrowUpRight size={14}/></Link></article>
+        <LocalTimeCard es={es}/>
+        <article className="sun-metric"><span>{es?'Experiencia':'Experience'}</span><div className="sun-metric-value"><strong>{Math.max(0,new Date().getFullYear()-2017)}</strong> <span>{es?'años':'years'}</span></div><p>{es?'Desde 2017 · EVO Studios':'Since 2017 · EVO Studios'}</p></article>
+        <article className="sun-metric sun-metric-dark"><span>{es?'Actualmente':'Currently'}</span><strong>{es?'Construyendo Crobi y sistemas empresariales con IA en EVO Studios.':'Building Crobi and enterprise AI systems at EVO Studios.'}</strong></article>
+        <article className="sun-metric"><span>{es?'Sistemas desarrollados':'Systems built'}</span><div className="sun-metric-value"><strong>{selectedAIRepositories.length}</strong> <span>{es?'proyectos':'projects'}</span></div><Link to="/case-studies">{es?'Entregados y en desarrollo':'Delivered & in development'} <ArrowUpRight size={14}/></Link></article>
       </section>}
       {home&&<section className="sun-client-strip" aria-label={es?'Trabajo con clientes e iniciativas':'Client work and initiatives'}><span>{es?'Clientes e iniciativas':'Clients & initiatives'}</span><Link to={projectPath('evo')}>EVO STUDIOS</Link><Link to="/case-studies/bosur">BOSUR</Link><Link to={projectPath('big-media')}>Big Media</Link><Link to={projectPath('campus')}>Cinematic AI</Link></section>}
       {(home||isAbout) && <section id="about" className="ed-section ed-about ed-home-about" aria-labelledby="about-title">
@@ -201,7 +203,7 @@ export default function PortfolioV2({language,setLanguage,resume}:Props) {
       </section>}
       
       {unknown && <section className="ed-section"><h2>{es?'Página no encontrada':'Page not found'}</h2><Link to="/case-studies" className="ed-secondary">{es?'Ver casos de estudio':'Explore case studies'}</Link></section>}
-      <section className="ed-section ed-contact" id="contact" aria-labelledby="contact-title"><span className="ed-kicker">{es?'CONTACTO':'CONTACT'}</span><h2 id="contact-title">{es?'Hablemos':'Let’s talk'}<span>.</span></h2><p>{es?'Abierto a puestos de implementación de IA, producto, soluciones empresariales y tecnología creativa. Base en México · Remoto internacional · Abierto a conversar sobre reubicación.':'Open to roles in AI deployment, product, enterprise solutions and creative technology. Based in Mexico · International remote opportunities · Open to discussing relocation.'}</p><div className="ed-contact-links"><a href={'mailto:'+profile.email}>{profile.email} <ArrowUpRight size={16}/></a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16}/></a><a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a></div></section>
+      <section className={"ed-section ed-contact"+(isContact?" sun-contact-page":"")} id="contact" aria-labelledby="contact-title"><span className="ed-kicker">{es?'CONTACTO':'CONTACT'}</span><h2 id="contact-title">{es?'Hablemos':'Let’s talk'}<span>.</span></h2><p>{es?'Abierto a puestos de implementación de IA, producto, soluciones empresariales y tecnología creativa. Base en México · Remoto internacional · Abierto a conversar sobre reubicación.':'Open to roles in AI deployment, product, enterprise solutions and creative technology. Based in Mexico · International remote opportunities · Open to discussing relocation.'}</p>{isContact&&<ContactForm es={es} email={profile.email}/>}<div className="ed-contact-links">{!isContact&&<Link className="ed-primary" to="/contact">{es?'Enviar mensaje':'Send a message'} <ArrowUpRight size={15}/></Link>}<a href={'mailto:'+profile.email}>{profile.email} <ArrowUpRight size={16}/></a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16}/></a><a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a></div></section>
     </main>
     <footer className="ed-footer"><span>© 2026 Ulises Frías</span><a href="#top">{es?'Volver arriba':'Back to top'} ↑</a></footer>
   </div>;

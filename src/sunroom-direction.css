@@ -74,3 +74,28 @@
 @media(prefers-reduced-motion:reduce){.editorial-site .sun-dock a{transition:none}}
 }
 @media print{.sun-dock,.sun-top{display:none!important}}
+
+@media screen{
+.editorial-site .sun-top{justify-content:flex-end;min-height:44px}
+.sun-portrait-card{background:#e3e1dd}
+.sun-metric-value{display:flex;align-items:baseline;gap:6px;margin-top:auto}
+.sun-metric-value>span{font-size:16px;color:var(--ed-muted)}
+.sun-metric-value>strong{margin:0}
+.sun-metric-dark strong{font-size:clamp(18px,1.8vw,24px);font-weight:550;line-height:1.2}
+.sun-time{gap:4px}.sun-time-head,.sun-time-foot{display:flex;justify-content:space-between;align-items:baseline;width:100%;gap:5px}
+.sun-time-head span,.sun-time-foot span{font-size:12px;color:var(--ed-muted)}
+.sun-time-foot strong{font-variant-numeric:tabular-nums;font-weight:550;font-size:clamp(31px,3.4vw,42px);letter-spacing:-.05em;margin:0}
+.sun-day-arc{display:block;width:100%;height:auto;max-height:65px;overflow:visible}
+.sun-contact-page{max-width:800px;margin-inline:auto!important}
+.sun-contact-form{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin:30px 0;max-width:680px}
+.sun-contact-form label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;width:100%;color:var(--ed-text)}
+.sun-contact-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.sun-contact-form input,.sun-contact-form textarea{font:inherit;color:var(--ed-text);border:1px solid #deddd8;background:#f6f5f3;border-radius:12px;padding:13px;width:100%;outline-offset:3px}
+.sun-contact-form textarea{resize:vertical;min-height:120px}
+.sun-contact-form input:focus,.sun-contact-form textarea:focus{outline:2px solid #52694f}
+.sun-contact-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.editorial-site .sun-contact-form p{font-size:13px;line-height:1.5;margin:0}
+.sun-contact-form button:disabled{opacity:.5;cursor:not-allowed}
+.sun-form-success{color:#285e39!important}.sun-form-error{color:#9b3333!important}
+@media(max-width:680px){.editorial-site .sun-top{min-height:42px}.sun-time-head span,.sun-time-foot span{font-size:10px}.sun-time-foot strong{font-size:31px}.sun-metric-dark strong{font-size:18px}.sun-contact-fields{grid-template-columns:1fr}.sun-metric-value>span{font-size:13px}}
+}
