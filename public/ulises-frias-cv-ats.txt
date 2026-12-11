@@ -8,43 +8,53 @@ GitHub: https://github.com/im-ulises
 LinkedIn: https://www.linkedin.com/in/ulises-fr%C3%ADas-8a7790172/
 
 PROFESSIONAL SUMMARY
-EVO Studios co-founder with business and client delivery experience since 2017. Identifies AI opportunities, scopes enterprise solutions, leads commercial conversations, designs agent and API prototypes, and coordinates implementation and user enablement across advertising, healthcare and entertainment.
+Applied AI and deployment strategist with commercial and client delivery experience since 2015. Lead enterprise discovery, paid solution design, negotiation and AI-assisted implementation from business problem to pilot. Combine executive communication, modular API-first architecture and agent integration to translate business needs into practical systems.
 
 PROFESSIONAL EXPERIENCE
-EVO Studios | Co-Founder, AI Solutions, Creative Strategy & Client Delivery | 2017–Present
-- Design purpose-built AI-enabled enterprise systems for customers in advertising, healthcare and entertainment.
-- Own customer discovery, commercial scoping, deal conversations, solution design, AI-assisted implementation and delivery.
-- Big Media (client): translate commercial campaign briefs into feasible AI-assisted advertising and digital out-of-home production workflows.
-- Launched EVO AI Campus in 2026; Cinematic AI brought 55+ business owners to a paid live session.
+EVO Studios | Co-Founder (since 2017) · Applied AI, Business Strategy & Client Delivery | 2015 — Present
+Started in sales and client acquisition in 2015; co-founded the studio in 2017. Own commercial discovery, solution design and AI-assisted delivery across Mexico and the United States.
+- Contributed to a studio portfolio of 200+ commercial productions; coordinated multidisciplinary production teams of up to 40 people.
+- Originated and closed the BOSUR enterprise engagement (approximately MXN 450,000); led paid discovery, operational assessment, solution design and ongoing implementation.
+- Expanded the studio into AI-enabled production and enterprise solutions; selected commercial workflows went from about one month to one day, enabling single-operator production where 5–10 people were previously needed.
+- Manage recurring client accounts and concurrent creative and software projects with a two-person core team; present and negotiate with owners, operations directors, investors and boards in English and Spanish.
+- Designed and delivered two Cinematic AI workshops for approximately 55 participants.
 
-Independent AI Systems R&D | AI Systems Builder | 2026–Present
-- Prototype controlled agent execution systems using Python, FastAPI and REST APIs with AI-assisted development.
-- Explore agent orchestration, MCP integrations, memory, permissions, approvals and traceability.
+Crobi & independent AI systems | AI Product Builder · Independent R&D | 2026 — Present
+Developing a conversational AI marketing product and model-agnostic engineering infrastructure through AI-assisted development.
+- Translated early customer interest and market research into Crobi Marketing's private pilot; exploring agent-as-a-service distribution and familiar conversational interfaces.
+- Coordinated specialized agents for implementation, review, research and security testing; preserved project context through GitHub roadmaps, issues, PRs and documentation.
+- Rebuilt an agent engine after identifying technical debt; resolved a difficult MCP integration through direct protocol diagnostics using MCP Inspector.
 
-Eco Innovación | Marketing Director | 2021–2022
-- Led rebranding, brand-system work and marketing direction.
+Eco Innovación · Ciudad Juárez | Marketing Director | 2021 — 2022
+Led brand and marketing work for a local company, including rebranding.
+- Led rebranding and brand-system work.
+- Owned marketing direction and execution.
 - Introduced practical ChatGPT workflows to the team shortly after launch.
+
+Independent startup | Founder · Influencer platform | 2021
+Built an early-stage influencer platform and led fundraising and commercial experiments.
+- Raised approximately USD 20,000 in external investment through investor pitches and negotiations.
+- Onboarded approximately 20–30 creators and coordinated a team of around 30 people.
+- Tested monetization; venture discontinued after failing to establish a sustainable revenue model.
 
 SELECTED WORK
 BOSUR — Contracted enterprise software implementation
-- Led customer discovery, commercial negotiation, process redesign and AI-assisted implementation. Converted paper procedures into guided software workflows through a reusable FastAPI / PostgreSQL process engine.
-- M3 catalogue: 33 source logbooks, 202 configurable activities and 875 field definitions. Versioned workflows, role-based review, private evidence and audit history.
-- Validated on tablet; currently in pilot testing. Next phase: custom MCP server for Claude and ChatGPT.
+- Originated the client engagement, expanded a paper digitization request through paid discovery, on-site assessment at two plants and staff interviews.
+- Designed a reusable FastAPI / PostgreSQL workflow engine. Documented M3 catalogue: 33 source logbooks, 202 configurable activities and 875 field definitions.
+- Tablet validation completed; pilot testing underway. AI, IoT and ERP integrations are future directions.
 
 Big Media — Client delivery through EVO Studios
-- AI-assisted creative workflows, commercial requirements and real delivery deadlines.
+- Identified opportunities to improve creative agency operations using AI, translating commercial briefs into feasible production workflows.
+
+Crobi Marketing — Private product pilot
+- Customer discovery and AI-assisted market research informed a conversational marketing product; early demand signals, not demonstrated product-market fit.
+- Model-agnostic engineering workflows with specialized agents, persistent context, GitHub roadmaps, issues, pull requests and review evidence.
 
 Cinematic AI — AI enablement
-- Paid practical generative AI workshop for 55+ business owners in Ciudad Juárez.
-
-Private AI product and agent workflows
-- Agent prototypes, Python, FastAPI, REST APIs, tool calling, MCP, memory and explicit human controls.
-- Private R&D and pilot work; no production-scale or measured commercial adoption claims.
+- Two hands-on workshops with approximately 55 participants; live demonstrations and collaborative exercises.
 
 CAPABILITIES
-Enterprise delivery: customer discovery, commercial scoping, workflow mapping, solution design, implementation planning, technical demos, user enablement.
-Applied AI: LLMs, agent orchestration, tool calling, MCP, memory, retrieval, permissions and human-in-the-loop systems.
-Technical prototyping: AI-assisted Python, FastAPI, REST APIs, Git, TypeScript and React.
-Deployment: Cloudflare, Linux, CI/CD, persistent data and distributed workers.
-
-Portfolio distinguishes contracted delivery, staging acceptance, pilots and prototypes.
+Enterprise delivery: paid discovery, consultative sales, commercial scoping, workflow mapping, solution architecture, executive presentations, negotiation, implementation planning and user enablement.
+Applied AI: LLMs, agent orchestration, tool calling, MCP, memory, permissions, approvals and traceability.
+AI-assisted engineering: Python, FastAPI, PostgreSQL, REST APIs, Git, TypeScript, React, Cloudflare, Linux and CI/CD.
+Product and leadership: market research, product strategy, fundraising, multidisciplinary coordination and cross-border client delivery.
