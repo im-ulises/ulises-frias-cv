@@ -350,63 +350,6 @@ export const caseStudies: CaseStudy[] = [
     "related": ""
   },
   {
-    "id": "dev-factory",
-    "name": "Dev Factory",
-    "category": [
-      "Developer infrastructure",
-      "Infraestructura de desarrollo"
-    ],
-    "status": [
-      "Engineering prototype",
-      "Prototipo de ingeniería"
-    ],
-    "challenge": [
-      "Make agent-driven software changes inspectable from specification to verification and proposed pull request.",
-      "Hacer inspeccionables los cambios de software agénticos desde especificación hasta verificación y PR propuesto."
-    ],
-    "role": [
-      "System design, prioritization and AI-assisted development coordination.",
-      "Diseño de sistema, priorización y coordinación de desarrollo asistido por IA."
-    ],
-    "solution": [
-      "Separate an operator console and control plane from execution workers, artifacts and validation. The documented architecture includes routing, checkpoints and cost telemetry.",
-      "Separar consola y plano de control de workers, artefactos y validación. La arquitectura documentada incluye routing, checkpoints y telemetría de costos."
-    ],
-    "stack": [
-      "TypeScript / Node.js",
-      "Next.js",
-      "Prisma / PostgreSQL",
-      "Redis"
-    ],
-    "flow": [
-      [
-        "Task spec",
-        "Especificación"
-      ],
-      [
-        "Control plane",
-        "Plano de control"
-      ],
-      [
-        "Execution workers",
-        "Workers"
-      ],
-      [
-        "Verification & PR",
-        "Verificación y PR"
-      ]
-    ],
-    "evidence": [
-      "Repository documents the pipeline and module layout; production operation and end-to-end performance were not independently verified.",
-      "El repositorio documenta el pipeline y sus módulos; no se verificó operación productiva ni rendimiento integral."
-    ],
-    "lesson": [
-      "Make agent-generated changes reviewable and keep execution separate from the operator interface.",
-      "Hacer revisables los cambios agénticos y separar ejecución de la interfaz."
-    ],
-    "related": ""
-  },
-  {
     "id": "autonomous-os",
     "name": "Autonomous OS",
     "category": [
@@ -459,62 +402,6 @@ export const caseStudies: CaseStudy[] = [
     "lesson": [
       "Establish persistent project and task workflows before adding autonomous actions.",
       "Establecer flujos persistentes de proyectos y tareas antes de añadir acciones autónomas."
-    ],
-    "related": ""
-  },
-  {
-    "id": "evo-film-ai",
-    "name": "EVO Film AI",
-    "category": [
-      "Creative AI integration",
-      "Integración de IA creativa"
-    ],
-    "status": [
-      "Early prototype",
-      "Prototipo inicial"
-    ],
-    "challenge": [
-      "Generative film production needs shot-level organization, reference roles and visibility into generation costs.",
-      "La producción cinematográfica generativa necesita organización por toma, roles de referencias y visibilidad de costos."
-    ],
-    "role": [
-      "Production workflow design, product direction and AI-assisted prototyping.",
-      "Diseño de flujos de producción, dirección de producto y prototipado asistido por IA."
-    ],
-    "solution": [
-      "A production-oriented interface models projects, shots, references and generation history, with a server-side reference-to-video integration.",
-      "Una interfaz de producción modela proyectos, tomas, referencias e historial de generación, con integración reference-to-video del lado servidor."
-    ],
-    "stack": [
-      "Next.js",
-      "Supabase",
-      "Video generation API"
-    ],
-    "flow": [
-      [
-        "Project / shot",
-        "Proyecto / toma"
-      ],
-      [
-        "References",
-        "Referencias"
-      ],
-      [
-        "Server integration",
-        "Integración servidor"
-      ],
-      [
-        "Generation record",
-        "Registro de generación"
-      ]
-    ],
-    "evidence": [
-      "Initial integration and schema documented; complete production CRUD and polling are described as next steps.",
-      "Integración inicial y esquema documentados; CRUD completo y polling figuran como próximos pasos."
-    ],
-    "lesson": [
-      "Keep provider credentials server-side and model the production workflow before automating generation.",
-      "Mantener credenciales del proveedor en servidor y modelar el flujo antes de automatizar generación."
     ],
     "related": ""
   },
