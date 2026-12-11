@@ -148,7 +148,7 @@ export const experience = [
     bullets: [
       'Design and develop purpose-built AI-enabled enterprise systems for clients in advertising, healthcare and entertainment, translating business objectives into workflows, software and integrations.',
       'Big Media (client): deliver AI-assisted advertising and digital out-of-home campaigns, aligning commercial requirements, creative direction and production workflows with real delivery deadlines.',
-      'Own customer discovery, commercial scoping, solution design, AI-assisted implementation and project delivery.',
+      'Own customer discovery, commercial scoping, deal conversations, solution design, AI-assisted implementation and project delivery.',
       'Launched EVO AI Campus in 2026; Cinematic AI brought 55+ business owners to a paid live session at approximately US$150 per attendee.',
     ],
   },
@@ -181,7 +181,7 @@ export const experienceEs = [
     bullets: [
       'Diseño y desarrollo sistemas empresariales con IA a la medida para clientes de publicidad, salud y entretenimiento, traduciendo objetivos de negocio en flujos de trabajo, software e integraciones.',
       'Big Media (cliente): entrego campañas publicitarias y de publicidad exterior digital asistidas por IA, alineando requerimientos comerciales, dirección creativa y procesos de producción con fechas reales de entrega.',
-      'Lidero el diagnóstico con clientes, alcance comercial, diseño de soluciones, implementación asistida por IA y entrega de proyectos.',
+      'Lidero el diagnóstico con clientes, alcance y conversaciones comerciales, diseño de soluciones, implementación asistida por IA y entrega de proyectos.',
       'Lanzamos EVO AI Campus en 2026; Cinematic AI reunió a 55+ dueños de negocio en una sesión pagada de aproximadamente US$150 por asistente.',
     ],
   },

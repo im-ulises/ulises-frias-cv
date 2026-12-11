@@ -12,3 +12,5 @@ Reference: https://sunroomtemplate.framer.website/ (visual inspiration only). Pr
 - Local time uses the America/Ciudad_Juarez timezone, with an approximate daylight trajectory computed using fixed city coordinates. Experience is calendar years since 2017. Systems built counts seven selected projects, not seven production deployments.
 
 - Home is the one-page portfolio, with About, all seven technical cases, complementary client cases and contact form. `/about`, `/contact`, `/work` and `/case-studies` redirect to corresponding anchors. Case detail and résumé routes remain shareable. Dock labels expand on hover or keyboard focus; touch targets remain directly tappable.
+
+- Deployment Strategist positioning: client delivery and commercial scope since 2017, role-specific resume, case priority BOSUR/EVO/Big Media/Cinematic AI before technical R&D, linked capabilities and a five-step deployment approach. No voice-agent project added; no private contract amount, invented results or unverified proficiency claims. Static ATS aligned with the current profile.

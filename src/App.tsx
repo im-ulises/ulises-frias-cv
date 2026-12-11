@@ -359,18 +359,18 @@ function Resume() {
   const displayedSignals = es ? signalsEs : signals;
   const displayedExperience = es ? experienceEs : experience;
   const displayedSkills = es ? skillsEs : skills;
-  const focus = track === 'creative' ? [3,1,4] : track === 'product' ? [0,2,3] : track === 'deployment' ? [0,2,4] : [3,0,2];
+  const focus = track === 'creative' ? [3,1,4] : track === 'product' ? [0,2,3] : track === 'deployment' ? [0,1,4,2] : [3,0,2];
   const primaryWork = focus.map(i => displayedSignals[i]);
   const titles: Record<string, [string,string]> = {
     general: ['Applied AI & Product Specialist','Especialista en IA aplicada y producto'],
     creative: ['Creative Technology & Applied AI','Tecnología creativa e IA aplicada'],
-    deployment: ['AI Deployment & Enterprise Solutions','Implementación de IA y soluciones empresariales'],
+    deployment: ['Applied AI & Deployment Strategy','IA aplicada y estrategia de implementación'],
     product: ['AI Product & Strategy','Producto y estrategia de IA'],
   };
   const title = (titles[track] || titles.general)[es ? 1 : 0];
   const summaries: Record<string, [string,string]> = {
     creative: ['Evo Studios co-founder with experience in brand strategy, client-facing advertising, creative production and applied AI. From client briefs and commercial scoping to creative direction and delivery.','Cofundador de Evo Studios con experiencia en estrategia de marca, publicidad, producción creativa e IA aplicada. Desde briefs y alcance comercial hasta dirección creativa y entrega.'],
-    deployment: ['EVO Studios co-founder with customer-facing experience designing purpose-built enterprise AI systems, mapping workflows and coordinating AI-assisted implementation across advertising, healthcare and entertainment. Owns discovery through delivery and user enablement.','Cofundador de EVO Studios con experiencia directa con clientes en diseño de sistemas empresariales con IA a la medida, mapeo de procesos e implementación asistida por IA en publicidad, salud y entretenimiento. Lidera desde el diagnóstico hasta la entrega y capacitación.'],
+    deployment: ['EVO Studios co-founder with business and client delivery experience since 2017. Identifies AI opportunities, scopes enterprise solutions, leads commercial conversations, designs agent and API prototypes, and coordinates implementation and user enablement across advertising, healthcare and entertainment.','Cofundador de EVO Studios con experiencia empresarial y de entrega a clientes desde 2017. Identifica oportunidades de IA, define soluciones empresariales, lidera conversaciones comerciales, diseña prototipos con agentes y APIs y coordina implementación y capacitación en publicidad, salud y entretenimiento.'],
     product: ['Experience in product discovery, commercial scoping, creative strategy and AI product development. Translates customer problems into scoped products and coordinates execution.','Experiencia en discovery de producto, alcance comercial, estrategia creativa y desarrollo de productos con IA. Convierte necesidades de clientes en productos y coordina su ejecución.'],
     general: ['Customer-facing product and applied AI specialist with a background in enterprise discovery, AI-assisted prototyping, creative production and end-to-end client delivery. Co-founder of Evo Studios.','Especialista en producto e IA aplicada con experiencia en discovery empresarial, prototipado asistido por IA, producción creativa y entrega integral a clientes. Cofundador de Evo Studios.'],
   };
@@ -393,7 +393,7 @@ function Resume() {
 
   const tracks = [
     ['general', es?'General':'General'],
-    ['deployment', es?'Implementación de IA':'AI Deployment'],
+    ['deployment', es?'Estrategia de implementación':'Deployment Strategy'],
     ['product', es?'Producto y estrategia':'Product & Strategy'],
     ['creative', es?'Tecnología creativa':'Creative Technology'],
   ];
@@ -486,7 +486,7 @@ export default function App() {
     const onResume = /^\/resume(?:\/|$)/.test(location.pathname);
     const title = onResume
       ? `Ulises Frías — ${language === 'es' ? 'CV' : 'Résumé'}`
-      : location.pathname.startsWith('/case-studies') ? 'Ulises Frías — AI Deployment Case Studies' : 'Ulises Frías — Applied AI & Product Specialist';
+      : location.pathname.startsWith('/case-studies') ? 'Ulises Frías — AI Deployment Case Studies' : 'Ulises Frías — Applied AI & Deployment Strategy';
     const description = language === 'es'
       ? 'IA aplicada, desarrollo de producto, implementación empresarial y tecnología creativa.'
       : 'Applied AI, product development, enterprise deployment and creative technology.';

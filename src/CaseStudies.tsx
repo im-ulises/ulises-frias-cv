@@ -20,8 +20,8 @@ export const caseStudies: CaseStudy[] = [
       "Las operaciones industriales requieren flujos estandarizados y auditables, no formularios digitales aislados."
     ],
     "role": [
-      "Customer discovery, commercial scoping, workflow mapping, product definition and AI-assisted implementation coordination.",
-      "Discovery con cliente, alcance comercial, mapeo de procesos, definición de producto y coordinación de implementación asistida por IA."
+      "Owned customer discovery, commercial scoping, deal negotiation, workflow mapping and solution definition; coordinated AI-assisted implementation and acceptance planning.",
+      "Lideré el diagnóstico con el cliente, el alcance comercial, la negociación, el mapeo de procesos y la definición de la solución; coordiné la implementación asistida por IA y la planeación de aceptación."
     ],
     "solution": [
       "Versioned process templates generate daily tasks; workers capture evidence and deterministic signals surface operational exceptions.",
@@ -52,8 +52,8 @@ export const caseStudies: CaseStudy[] = [
       ]
     ],
     "evidence": [
-      "M1 and M2 have documented functional acceptance in staging. Physical tablet validation, field pilot and production acceptance remain separate gates. The AI layer is planned, not a deployed feature.",
-      "M1 y M2 tienen aceptación funcional documentada en staging. La validación física, piloto y aceptación de producción son etapas distintas. La capa de IA está planeada, no desplegada."
+      "33 forms mapped into approximately 8 modules and 18–20 workflows. Contracted implementation; M1 and M2 have documented functional acceptance in staging. Physical tablet validation, field pilot and production acceptance remain separate gates. The AI layer is planned, not a deployed feature.",
+      "33 formatos mapeados en aproximadamente 8 módulos y 18–20 flujos. Implementación contratada; M1 y M2 cuentan con aceptación funcional documentada en staging. La validación física de tabletas, el piloto y la aceptación en producción siguen siendo etapas separadas. La capa de IA está planeada, no desplegada."
     ],
     "lesson": [
       "Use an engine rather than duplicating forms; keep acceptance criteria explicit and separate software verification from regulatory compliance.",
@@ -176,64 +176,6 @@ export const caseStudies: CaseStudy[] = [
     "related": "/work/project/agent-control-plane"
   },
   {
-    "id": "forge-link",
-    "name": "Forge Link & Forge Chat",
-    "category": [
-      "AI infrastructure",
-      "Infraestructura de IA"
-    ],
-    "status": [
-      "Private infrastructure · autonomy roadmap open",
-      "Infraestructura privada · autonomía en desarrollo"
-    ],
-    "challenge": [
-      "Coordinate software engineering tasks and heterogeneous compute without exposing local machines directly to inbound internet connections.",
-      "Coordinar tareas de ingeniería y cómputo heterogéneo sin exponer equipos locales directamente a conexiones entrantes de internet."
-    ],
-    "role": [
-      "Architecture direction, workflow design, deployment planning and AI-assisted implementation.",
-      "Dirección de arquitectura, diseño de flujos, planeación de despliegue e implementación asistida por IA."
-    ],
-    "solution": [
-      "A controller queues jobs for authenticated workers on a VPS and local hardware. It tracks execution and results; long-running missions with checkpoints and independent review are an evolving extension.",
-      "Un controlador encola trabajos para workers autenticados en VPS y hardware local. Registra ejecución y resultados; las misiones largas con checkpoints y revisión independiente siguen evolucionando."
-    ],
-    "stack": [
-      "Python",
-      "HTTP",
-      "SQLite",
-      "Linux / Windows",
-      "CPU / GPU"
-    ],
-    "flow": [
-      [
-        "Job request",
-        "Solicitud de trabajo"
-      ],
-      [
-        "Controller & queue",
-        "Controlador y cola"
-      ],
-      [
-        "VPS / local workers",
-        "Workers VPS / locales"
-      ],
-      [
-        "Result & review",
-        "Resultado y revisión"
-      ]
-    ],
-    "evidence": [
-      "Worker and job coordination are documented; the autonomous mission roadmap remains open. Full unattended delivery is not presented as completed.",
-      "Coordinación de workers y trabajos documentada; el roadmap de misiones autónomas permanece abierto. No se presenta como terminada la entrega desatendida."
-    ],
-    "lesson": [
-      "Separate compute placement from workload requirements and preserve independent review for agent-driven changes.",
-      "Separar ubicación del cómputo de requisitos del trabajo y preservar revisión independiente de cambios agénticos."
-    ],
-    "related": "/work/project/forge"
-  },
-  {
     "id": "forma-university",
     "name": "Forma University",
     "category": [
@@ -350,6 +292,64 @@ export const caseStudies: CaseStudy[] = [
     "related": ""
   },
   {
+    "id": "forge-link",
+    "name": "Forge Link & Forge Chat",
+    "category": [
+      "AI infrastructure",
+      "Infraestructura de IA"
+    ],
+    "status": [
+      "Private infrastructure · autonomy roadmap open",
+      "Infraestructura privada · autonomía en desarrollo"
+    ],
+    "challenge": [
+      "Coordinate software engineering tasks and heterogeneous compute without exposing local machines directly to inbound internet connections.",
+      "Coordinar tareas de ingeniería y cómputo heterogéneo sin exponer equipos locales directamente a conexiones entrantes de internet."
+    ],
+    "role": [
+      "Architecture direction, workflow design, deployment planning and AI-assisted implementation.",
+      "Dirección de arquitectura, diseño de flujos, planeación de despliegue e implementación asistida por IA."
+    ],
+    "solution": [
+      "A controller queues jobs for authenticated workers on a VPS and local hardware. It tracks execution and results; long-running missions with checkpoints and independent review are an evolving extension.",
+      "Un controlador encola trabajos para workers autenticados en VPS y hardware local. Registra ejecución y resultados; las misiones largas con checkpoints y revisión independiente siguen evolucionando."
+    ],
+    "stack": [
+      "Python",
+      "HTTP",
+      "SQLite",
+      "Linux / Windows",
+      "CPU / GPU"
+    ],
+    "flow": [
+      [
+        "Job request",
+        "Solicitud de trabajo"
+      ],
+      [
+        "Controller & queue",
+        "Controlador y cola"
+      ],
+      [
+        "VPS / local workers",
+        "Workers VPS / locales"
+      ],
+      [
+        "Result & review",
+        "Resultado y revisión"
+      ]
+    ],
+    "evidence": [
+      "Worker and job coordination are documented; the autonomous mission roadmap remains open. Full unattended delivery is not presented as completed.",
+      "Coordinación de workers y trabajos documentada; el roadmap de misiones autónomas permanece abierto. No se presenta como terminada la entrega desatendida."
+    ],
+    "lesson": [
+      "Separate compute placement from workload requirements and preserve independent review for agent-driven changes.",
+      "Separar ubicación del cómputo de requisitos del trabajo y preservar revisión independiente de cambios agénticos."
+    ],
+    "related": "/work/project/forge"
+  },
+  {
     "id": "autonomous-os",
     "name": "Autonomous OS",
     "category": [
@@ -421,6 +421,7 @@ export function CaseStudies({es,pathname}:{es:boolean;pathname:string}) {
         <section><h2>{es?'Despliegue y evidencia':'Deployment & evidence'}</h2><p>{t(item.evidence)}</p></section>
         <section><h2>{es?'Decisión de ingeniería':'Engineering decision'}</h2><p>{t(item.lesson)}</p></section>
       </div>
+      <section className="sun-evidence-note"><h2>{es?'Evidencia y validación':'Evidence & validation'}</h2><p>{es?'La evidencia corresponde al alcance documentado, no a una auditoría independiente ni a resultados de negocio medidos. No se publican repositorios privados ni materiales de clientes sin autorización.':'Evidence reflects documented scope, not an independent audit or measured business outcomes. Private repositories and customer materials are not published without authorization.'}</p></section>
       <nav className="case-detail-links" aria-label={es?'Más casos':'More case studies'}><Link className="ed-primary" to="/#case-studies">{es?'Todos los casos':'All case studies'} <ArrowUpRight size={15}/></Link>{item.related&&<Link className="ed-secondary" to={item.related}>{es?'Ver detalles y demos adicionales':'Additional project details & demos'} <ArrowUpRight size={15}/></Link>}<Link className="ed-secondary" to="/resume/deployment">{es?'Ver CV':'View résumé'} <ArrowUpRight size={15}/></Link></nav>
       <p className="case-disclaimer">{es?'Resumen público; no incluye datos privados de clientes, credenciales ni código propietario.':'Public summary; excludes private customer data, credentials and proprietary code.'}</p>
     </> : <><h1 id="case-title">{es?'Caso no encontrado':'Case study not found'}</h1><Link className="ed-secondary" to="/#case-studies">{es?'Todos los casos':'All case studies'}</Link></>}
