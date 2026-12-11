@@ -46,7 +46,7 @@ Independent AI Systems | AI Systems Builder, Independent R&D | 2026–Present
 - Build and prototype controlled agent execution systems.
 - Work with agent orchestration, tool calling, memory, permissions, approvals and traces.
 
-Eco Innovación | Marketing Director | 2022
+Eco Innovación | Marketing Director | 2021–2022
 - Led rebranding and marketing direction.
 - Introduced practical generative-AI workflows to the team.
 

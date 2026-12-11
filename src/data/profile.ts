@@ -164,7 +164,7 @@ export const experience = [
     ],
   },
   {
-    year: '2022',
+    year: '2021 — 2022',
     role: 'Marketing Director',
     company: 'Eco Innovación · Ciudad Juárez',
     description: 'Led brand and marketing work for a local company, including a company rebrand and early adoption of generative AI tools.',
@@ -197,7 +197,7 @@ export const experienceEs = [
     ],
   },
   {
-    year: '2022',
+    year: '2021 — 2022',
     role: 'Director de Marketing',
     company: 'Eco Innovación · Ciudad Juárez',
     description: 'Lideré marca y marketing para una empresa local, incluyendo un rebranding y adopción temprana de herramientas de IA generativa.',

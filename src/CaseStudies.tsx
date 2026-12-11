@@ -404,63 +404,6 @@ export const caseStudies: CaseStudy[] = [
       "Establecer flujos persistentes de proyectos y tareas antes de añadir acciones autónomas."
     ],
     "related": ""
-  },
-  {
-    "id": "forge-tools",
-    "name": "Forge Tools",
-    "category": [
-      "Computational engineering",
-      "Ingeniería computacional"
-    ],
-    "status": [
-      "Local tested prototype",
-      "Prototipo local probado"
-    ],
-    "challenge": [
-      "Agent-generated engineering artifacts require deterministic validation, not just plausible model output.",
-      "Los artefactos de ingeniería generados por agentes requieren validación determinista, no sólo resultados plausibles."
-    ],
-    "role": [
-      "Product direction, engineering workflow design and AI-assisted implementation.",
-      "Dirección de producto, diseño de flujos de ingeniería e implementación asistida por IA."
-    ],
-    "solution": [
-      "A CAD plugin validates numerical parameters, produces STEP and STL files with CadQuery, checks geometry against independent volume calculations and records SHA-256 integrity hashes.",
-      "Un plugin CAD valida parámetros, produce STEP y STL con CadQuery, compara geometría con cálculos de volumen independientes y registra hashes SHA-256."
-    ],
-    "stack": [
-      "Python",
-      "CadQuery",
-      "STEP / STL",
-      "SHA-256"
-    ],
-    "flow": [
-      [
-        "Validated dimensions",
-        "Dimensiones validadas"
-      ],
-      [
-        "CAD generation",
-        "Generación CAD"
-      ],
-      [
-        "Independent check",
-        "Comprobación independiente"
-      ],
-      [
-        "Artifact manifest",
-        "Manifiesto de artefactos"
-      ]
-    ],
-    "evidence": [
-      "Executable local prototype documented as tested; not yet integrated into the agent control plane or deployed to workers.",
-      "Prototipo local ejecutable documentado como probado; aún no integrado al plano de control ni desplegado en workers."
-    ],
-    "lesson": [
-      "Distinguish file integrity from reproducibility; reconcile incomplete runs rather than silently overwriting artifacts.",
-      "Distinguir integridad de archivos de reproducibilidad; reconciliar ejecuciones incompletas en vez de sobrescribir artefactos."
-    ],
-    "related": ""
   }
 ];
 
