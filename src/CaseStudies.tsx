@@ -8,56 +8,67 @@ export const caseStudies: CaseStudy[] = [
     "id": "bosur",
     "name": "BOSUR Operations",
     "category": [
-      "Enterprise deployment",
-      "Implementación empresarial"
+      "Enterprise workflow transformation",
+      "Transformación de procesos empresariales"
     ],
     "status": [
-      "Accepted in staging · implementation ongoing",
-      "Aceptado en staging · implementación en curso"
+      "M1/M2 accepted in HTTPS staging · M3 implemented in code, refinements pending",
+      "M1/M2 aceptados en staging HTTPS · M3 en código, refinamientos pendientes"
     ],
     "challenge": [
-      "Industrial operations need standardized, auditable workflows instead of isolated digital forms.",
-      "Las operaciones industriales requieren flujos estandarizados y auditables, no formularios digitales aislados."
+      "An industrial food-service operator relied on paper logbooks for cleaning, food reception, temperature checks and hygiene. The objective was not to copy forms into a screen, but to turn operating procedures into repeatable, traceable work.",
+      "Un operador de comedores industriales utilizaba bitácoras en papel para limpieza, recepción de alimentos, temperaturas e higiene. El objetivo no era copiar formularios en una pantalla, sino convertir procedimientos operativos en trabajo repetible y trazable."
     ],
     "role": [
-      "Owned customer discovery, commercial scoping, deal negotiation, workflow mapping and solution definition; coordinated AI-assisted implementation and acceptance planning.",
-      "Lideré el diagnóstico con el cliente, el alcance comercial, la negociación, el mapeo de procesos y la definición de la solución; coordiné la implementación asistida por IA y la planeación de aceptación."
+      "I led client discovery, commercial negotiation, workflow redesign and solution architecture. I directed AI-assisted software development, translating operational requirements into reusable data models, APIs and acceptance criteria.",
+      "Lideré el diagnóstico con el cliente, negociación comercial, rediseño de procesos y arquitectura de solución. Dirigí el desarrollo de software asistido por IA, convirtiendo requisitos operativos en modelos reutilizables, APIs y criterios de aceptación."
     ],
     "solution": [
-      "Versioned process templates generate daily tasks; workers capture evidence and deterministic signals surface operational exceptions.",
-      "Plantillas versionadas generan tareas diarias; los operadores registran evidencia y señales deterministas identifican excepciones."
+      "A tablet-first Next.js/React workspace connects to a modular Python/FastAPI backend and PostgreSQL. A shared, versioned process engine turns 33 paper logbook sources into configurable activities and fields rather than separate services. Operators follow guided captures; supervisors open work, review submissions and track exceptions. The implemented foundation includes site/role authorization, schedules, deterministic rules, immutable audit events, private image evidence, idempotent retries, and worker signatures for a selected workflow.",
+      "Un espacio de trabajo tablet-first con Next.js/React se conecta a un backend modular Python/FastAPI y PostgreSQL. Un motor compartido y versionado transforma 33 fuentes de bitácoras en actividades y campos configurables, no servicios separados. Los operadores siguen capturas guiadas; supervisión abre trabajo, revisa envíos y sigue excepciones. La base implementada incluye autorización por sitio/rol, horarios, reglas deterministas, auditoría inmutable, evidencia fotográfica privada, reintentos idempotentes y firmas de trabajador en un flujo específico."
     ],
     "stack": [
       "Next.js / React",
-      "Python / FastAPI",
+      "Python 3.12 / FastAPI",
+      "PostgreSQL / SQLAlchemy",
       "Alembic",
-      "HTTPS staging"
+      "S3-compatible storage",
+      "Railway / HTTPS staging",
+      "GitHub Actions CI"
     ],
     "flow": [
       [
-        "Tablet UI",
-        "Interfaz tablet"
+        "Paper procedures",
+        "Procedimientos en papel"
       ],
       [
-        "Process API",
-        "API de procesos"
+        "Versioned configuration",
+        "Configuración versionada"
       ],
       [
-        "Versioned workflows",
-        "Flujos versionados"
+        "FastAPI process engine",
+        "Motor de procesos FastAPI"
       ],
       [
-        "Evidence & alerts",
-        "Evidencia y alertas"
+        "Tablet tasks & guided capture",
+        "Tareas y captura guiada"
+      ],
+      [
+        "PostgreSQL & private evidence",
+        "PostgreSQL y evidencia privada"
+      ],
+      [
+        "Supervisor review & audit",
+        "Revisión y auditoría"
       ]
     ],
     "evidence": [
-      "33 forms mapped into approximately 8 modules and 18–20 workflows. Contracted implementation; M1 and M2 have documented functional acceptance in staging. Physical tablet validation, field pilot and production acceptance remain separate gates. The AI layer is planned, not a deployed feature.",
-      "33 formatos mapeados en aproximadamente 8 módulos y 18–20 flujos. Implementación contratada; M1 y M2 cuentan con aceptación funcional documentada en staging. La validación física de tabletas, el piloto y la aceptación en producción siguen siendo etapas separadas. La capa de IA está planeada, no desplegada."
+      "The documented M3 catalogue contains 33 source logbooks, 202 configurable activities and 875 field definitions. Main contains 20 Alembic migrations and passed CI at the Dec 8, 2026 repository snapshot. M1/M2 have documented functional acceptance in HTTPS test/demo staging; M2 recorded 215 API and 99 frontend tests passed plus real HTTPS browser checks. M3 refinements, physical tablet validation, formal field pilot and production acceptance remain open. These are engineering results, not measured customer ROI or regulatory certification.",
+      "El catálogo M3 documenta 33 bitácoras fuente, 202 actividades configurables y 875 definiciones de campos. Main contiene 20 migraciones Alembic y CI aprobado en el corte del 8 de diciembre de 2026. M1/M2 tienen aceptación funcional documentada en staging HTTPS de prueba/demo; M2 registró 215 pruebas API y 99 frontend aprobadas, además de verificaciones reales en navegador HTTPS. Siguen abiertos refinamientos de M3, validación física en tablet, piloto formal y aceptación en producción. Son resultados de ingeniería, no ROI medido ni certificación normativa."
     ],
     "lesson": [
-      "Use an engine rather than duplicating forms; keep acceptance criteria explicit and separate software verification from regulatory compliance.",
-      "Utilizar un motor en vez de duplicar formatos; distinguir criterios de aceptación técnica de cumplimiento normativo."
+      "AI accelerated development, analysis and implementation; the operational runtime intentionally uses deterministic rules for compliance-critical decisions. A future governed AI layer can consume controlled APIs and structured events without replacing authorization, source data or audit history.",
+      "La IA aceleró el análisis, desarrollo e implementación; el runtime operativo usa deliberadamente reglas deterministas para decisiones críticas de cumplimiento. Una futura capa gobernada de IA podrá consumir APIs controladas y eventos estructurados sin sustituir autorización, datos fuente ni historial de auditoría."
     ],
     "related": "/work/project/bosur"
   },
@@ -414,6 +425,7 @@ export function CaseStudies({es,pathname}:{es:boolean;pathname:string}) {
     <div className="ed-breadcrumb"><Link to="/">{es?'Inicio':'Home'}</Link><span>/</span><Link to="/#case-studies">{es?'Casos de estudio':'Case studies'}</Link>{item&&<><span>/</span><span>{item.name}</span></>}</div>
     {item ? <>
       <header className="ed-page-heading case-heading"><span className="ed-kicker">{t(item.category)}</span><h1 id="case-title">{item.name}<span>.</span></h1><p>{t(item.challenge)}</p><span className="case-status">{t(item.status)}</span></header>
+      {item.id==='bosur'&&<div className="sun-bosur-metrics" aria-label={es?'Alcance técnico documentado':'Documented engineering scope'}>{[['33',es?'Bitácoras fuente':'Source logbooks'],['202',es?'Actividades configuradas':'Configured activities'],['875',es?'Definiciones de campos':'Field definitions'],['20',es?'Migraciones de esquema':'Schema migrations']].map(([n,label])=><article key={label}><strong>{n}</strong><span>{label}</span></article>)}</div>}
       <div className="case-detail">
         <section><h2>{es?'Mi contribución':'My contribution'}</h2><p>{t(item.role)}</p></section>
         <section><h2>{es?'La solución':'The solution'}</h2><p>{t(item.solution)}</p></section>

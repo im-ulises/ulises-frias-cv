@@ -27,8 +27,9 @@ Eco Innovación | Marketing Director | 2021–2022
 
 SELECTED WORK
 BOSUR — Contracted enterprise software implementation
-- Customer discovery, commercial negotiation, 33 operational and compliance forms mapped into approximately 8 modules and 18–20 workflows.
-- Tablet-first architecture; M1/M2 documented functional acceptance in staging. Field pilot and production acceptance pending; AI layer planned.
+- Led customer discovery, commercial negotiation, process redesign and AI-assisted implementation. Converted paper procedures into guided software workflows through a reusable FastAPI / PostgreSQL process engine.
+- M3 catalogue: 33 source logbooks, 202 configurable activities and 875 field definitions. Versioned workflows, role-based review, private evidence and audit history.
+- M1/M2 documented functional acceptance in HTTPS staging; main CI passed at the Dec 8, 2026 snapshot. M3 refinements, physical-tablet validation, field pilot and production acceptance pending; runtime AI layer planned.
 
 Big Media — Client delivery through EVO Studios
 - AI-assisted creative workflows, commercial requirements and real delivery deadlines.
