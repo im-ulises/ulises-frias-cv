@@ -1,3 +1,4 @@
+import { BosurGallery } from './BosurGallery';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -487,6 +488,7 @@ export function CaseStudies({es,pathname}:{es:boolean;pathname:string}) {
     {item ? <>
       <header className="ed-page-heading case-heading"><span className="ed-kicker">{t(item.category)}</span><h1 id="case-title">{item.name}<span>.</span></h1><p>{t(item.challenge)}</p><span className="case-status">{t(item.status)}</span></header>
       {item.id==='bosur'&&<div className="sun-bosur-metrics" aria-label={es?'Alcance técnico documentado':'Documented engineering scope'}>{[['33',es?'Bitácoras fuente':'Source logbooks'],['202',es?'Actividades configuradas':'Configured activities'],['875',es?'Definiciones de campos':'Field definitions'],['20',es?'Migraciones de esquema':'Schema migrations']].map(([n,label])=><article key={label}><strong>{n}</strong><span>{label}</span></article>)}</div>}
+      {item.id==='bosur'&&<BosurGallery es={es}/>}
       <div className="case-detail">
         <section><h2>{es?'Mi contribución':'My contribution'}</h2><p>{t(item.role)}</p></section>
         <section><h2>{es?'La solución':'The solution'}</h2><p>{t(item.solution)}</p></section>
