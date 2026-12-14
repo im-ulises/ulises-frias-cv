@@ -215,3 +215,7 @@ html:has(.editorial-site[data-theme=dark]),body:has(.editorial-site[data-theme=d
 .editorial-site .sun-bosur-preview .sun-bosur-preview-caption{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;font-size:12px;letter-spacing:0;border-top:1px solid var(--ed-line)}
 .editorial-site .sun-bosur-preview:hover,.editorial-site .sun-bosur-preview:focus-visible{border-color:var(--ed-accent)}
 @media(prefers-reduced-motion:no-preference){.editorial-site .sun-bosur-preview:hover img{transform:scale(1.015)}}
+
+/* Profile portrait: preserve headroom in the responsive card and center the avatar on the face. */
+.sun-portrait{object-position:50% 35%}
+.sun-avatar img{object-position:50% 22%}

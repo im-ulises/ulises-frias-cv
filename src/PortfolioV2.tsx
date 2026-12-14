@@ -138,7 +138,7 @@ export default function PortfolioV2({language,setLanguage,resume}:Props) {
     {to:'/resume/deployment',label:es?'CV':'Résumé',Icon:FileText,active:isResume},
     {to:'/#contact',label:es?'Contacto':'Contact',Icon:Mail,active:home&&location.hash==='#contact'},
   ];
-  const portrait = '/ulises-portrait-20261213.webp';
+  const portrait = '/ulises-portrait-ivory.webp';
   const history = es ? experienceEs : experience;
   // Preserve inbound links to the old index and category pages.
   if (workIndex || group || pathname==='/case-studies') return <Navigate to={'/'+location.search+'#case-studies'} replace/>;
