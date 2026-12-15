@@ -474,6 +474,7 @@ function Resume() {
             gap:12px;
           }
           .editorial-site .ed-resume .ed-resume-toolbar .ed-resume-downloads { flex-shrink:0; }
+          .editorial-site .ed-resume .ed-resume-downloads > .ed-primary { font-size:13px; border:1px solid var(--ed-text); text-decoration:none; }
           .editorial-site .ed-resume .ed-resume-content { display:grid; gap:16px; }
           .editorial-site .ed-resume .ed-resume-section {
             display:grid;
@@ -557,7 +558,7 @@ function Resume() {
       </div>
       <div className="ed-resume-downloads">
         <button className="ed-secondary" type="button" onClick={downloadATS}>{es?'Texto ATS':'ATS text'} <Download size={15}/></button>
-        <button className="ed-primary" type="button" onClick={()=>window.print()}>{es?'Guardar PDF':'Save PDF'} <Download size={15}/></button>
+        <a className="ed-primary" href={`/cv/ulises-frias-${Object.prototype.hasOwnProperty.call(titles, track) ? track : 'general'}-${language}.pdf`} download={`ulises-frias-${Object.prototype.hasOwnProperty.call(titles, track) ? track : 'general'}-${language}.pdf`}>{es?'Descargar PDF':'Download PDF'} <Download size={15}/></a>
       </div>
     </div>
     <div className="ed-resume-content">
