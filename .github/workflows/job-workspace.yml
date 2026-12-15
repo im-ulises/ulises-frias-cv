@@ -1,0 +1,31 @@
+name: Job workspace smoke test
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  workspace:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install chromium --with-deps
+      - name: Exercise encrypted workspace and CV
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/vite-workspace.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node tests/job-workspace.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: job-workspace-smoke
+          path: workspace-artifacts/
+          if-no-files-found: warn
