@@ -422,24 +422,132 @@ function Resume() {
         <a href={profile.linkedin}>LinkedIn <ArrowUpRight size={13}/></a>
         <a href={profile.github}>GitHub <ArrowUpRight size={13}/></a>
       </div>
-      <img className="ed-resume-print-portrait" src="/ulises-portrait-ivory.webp" alt="Ulises Frías" width={1055} height={1411} loading="eager" style={{display:'none'}} />
-      <style media="print">{`
-        .editorial-site .ed-resume-hero {
-          position:relative !important;
-          padding-right:92pt !important;
-          min-height:112pt;
-          break-inside:avoid;
+      <img className="ed-resume-print-portrait" src="/ulises-portrait-ivory.webp" alt="Ulises Frías" width={1055} height={1411} loading="eager" />
+      <style>{`
+        @media screen {
+          .editorial-site .ed-resume {
+            background:transparent !important;
+            padding:0 !important;
+            border-radius:0;
+            margin-top:10px;
+          }
+          .editorial-site .ed-resume .ed-resume-hero,
+          .editorial-site .ed-resume .ed-resume-toolbar,
+          .editorial-site .ed-resume .ed-resume-entry,
+          .editorial-site .ed-resume .ed-resume-case-studies,
+          .editorial-site .ed-resume .ed-resume-skills > div {
+            background:var(--sun-surface,#fff);
+            border:1px solid var(--ed-line);
+            border-radius:28px;
+            min-width:0;
+          }
+          .editorial-site .ed-resume .ed-resume-hero {
+            position:relative;
+            padding:clamp(24px,4vw,44px);
+            padding-right:clamp(136px,19vw,218px);
+            min-height:168px;
+          }
+          .editorial-site .ed-resume .ed-resume-hero h1 {
+            font-size:clamp(40px,5.5vw,76px);
+            margin:12px 0;
+            overflow-wrap:normal;
+          }
+          .editorial-site .ed-resume .ed-resume-title { margin-bottom:14px; }
+          .editorial-site .ed-resume .ed-resume-summary { max-width:72ch; margin-bottom:20px; }
+          .editorial-site .ed-resume .ed-resume-print-portrait {
+            display:block;
+            position:absolute;
+            right:clamp(24px,4vw,44px);
+            top:clamp(24px,4vw,44px);
+            width:clamp(88px,12vw,144px);
+            height:auto;
+            aspect-ratio:1;
+            object-fit:cover;
+            object-position:50% 23%;
+            border-radius:50%;
+            border:1px solid var(--ed-line);
+          }
+          .editorial-site .ed-resume .ed-resume-toolbar {
+            margin:12px 0 0;
+            padding:14px 18px;
+            border-radius:22px;
+            gap:12px;
+          }
+          .editorial-site .ed-resume .ed-resume-toolbar .ed-resume-downloads { flex-shrink:0; }
+          .editorial-site .ed-resume .ed-resume-content { display:grid; gap:16px; }
+          .editorial-site .ed-resume .ed-resume-section {
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:12px;
+            padding:24px 0 0;
+            border:0;
+          }
+          .editorial-site .ed-resume .ed-resume-section > h2 {
+            grid-column:1/-1;
+            font-size:clamp(28px,3.5vw,44px);
+            margin:4px 0 6px;
+          }
+          .editorial-site .ed-resume .ed-resume-entry {
+            display:flex;
+            flex-direction:column;
+            gap:12px;
+            padding:clamp(20px,3vw,30px);
+          }
+          .editorial-site .ed-resume .ed-resume-entry > div { max-width:none; min-width:0; }
+          .editorial-site .ed-resume .ed-resume-entry h3 { font-size:clamp(22px,2.5vw,32px); }
+          .editorial-site .ed-resume .ed-resume-entry :is(.ed-year,.ed-kicker) {
+            align-self:flex-start;
+            padding:6px 10px;
+            border-radius:999px;
+            background:var(--ed-panel);
+            color:var(--ed-muted);
+            font-size:10px;
+          }
+          .editorial-site .ed-resume .ed-resume-content > section:first-child > .ed-resume-entry:nth-child(2) {
+            grid-column:1/-1;
+            display:grid;
+            grid-template-columns:minmax(110px,20%) minmax(0,1fr);
+            gap:24px;
+          }
+          .editorial-site .ed-resume .ed-resume-case-studies {
+            display:block;
+            padding:clamp(22px,3vw,32px);
+            margin-top:12px;
+          }
+          .editorial-site .ed-resume .ed-resume-case-studies h2 { margin-bottom:12px; }
+          .editorial-site .ed-resume .ed-resume-capabilities { display:block; }
+          .editorial-site .ed-resume .ed-resume-skills { gap:12px; margin-top:14px; }
+          .editorial-site .ed-resume .ed-resume-skills > div { padding:24px; }
+          @media (max-width:680px) {
+            .editorial-site .ed-resume .ed-resume-hero { padding:22px; }
+            .editorial-site .ed-resume .ed-resume-hero > .ed-kicker { display:block; padding-right:78px; }
+            .editorial-site .ed-resume .ed-resume-hero h1 { font-size:clamp(32px,8vw,44px); padding-right:78px; }
+            .editorial-site .ed-resume .ed-resume-title { padding-right:78px; min-height:28px; font-size:20px; }
+            .editorial-site .ed-resume .ed-resume-print-portrait { top:22px; right:18px; width:70px; }
+            .editorial-site .ed-resume .ed-resume-section { grid-template-columns:1fr; }
+            .editorial-site .ed-resume .ed-resume-content > section:first-child > .ed-resume-entry:nth-child(2) { display:flex; gap:12px; }
+            .editorial-site .ed-resume .ed-resume-toolbar { padding:12px; }
+            .editorial-site .ed-resume .ed-resume-skills { grid-template-columns:1fr; }
+          }
         }
-        .editorial-site .ed-resume-hero > .ed-resume-print-portrait {
-          display:block !important;
-          position:absolute !important;
-          top:0;
-          right:0;
-          width:80pt !important;
-          height:107pt !important;
-          object-fit:cover;
-          object-position:center;
-          border-radius:0 !important;
+        @media print {
+          .editorial-site .ed-resume-hero {
+            position:relative !important;
+            padding-right:92pt !important;
+            min-height:88pt;
+            break-inside:avoid;
+          }
+          .editorial-site .ed-resume-hero > .ed-resume-print-portrait {
+            display:block !important;
+            position:absolute !important;
+            top:0;
+            right:0;
+            width:80pt !important;
+            height:80pt !important;
+            object-fit:cover;
+            object-position:50% 23%;
+            border-radius:50% !important;
+          }
         }
       `}</style>
     </header>
