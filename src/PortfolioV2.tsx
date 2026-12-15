@@ -64,7 +64,7 @@ const projects: Project[] = [
 
 const groups: {id:string; title:Copy; description:Copy; items:string[]; track:string}[] = [
   {id:'ai-technology',title:['AI & Technology','IA y tecnología'],description:['AI agents, tool integrations, controlled execution and AI-assisted technical prototyping.','Agentes de IA, integraciones, ejecución controlada y prototipado técnico asistido por IA.'],items:['crobi','forge','voice-agent'],track:'deployment'},
-  {id:'products',title:['Product & Business','Producto y negocio'],description:['From customer discovery and commercial deals to product strategy, private pilots and enterprise implementation.','Desde discovery y venta consultiva hasta estrategia de producto, pilotos privados e implementación empresarial.'],items:['bosur','ai-marketing'],track:'product'},
+  {id:'products',title:['Product & Business','Producto y negocio'],description:['From customer discovery and commercial deals to product strategy, private pilots and enterprise implementation.','Desde discovery y venta consultiva hasta estrategia de producto, pilotos privados e implementación empresarial.'],items:['bosur','ai-marketing'],track:'deployment'},
   {id:'creative-business',title:['Creative Technology','Tecnología creativa'],description:['Generative AI, cinematic production, advertising and customer-facing creative workflows.','IA generativa, producción cinematográfica, publicidad y flujos creativos para clientes.'],items:['evo','big-media','campus'],track:'creative'},
 ];
 const scope: Record<string,{current:Copy[]; direction:Copy}> = {

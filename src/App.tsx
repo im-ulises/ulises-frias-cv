@@ -353,41 +353,32 @@ function Home() {
 
 function Resume() {
   const location = useLocation();
-  const track = location.pathname.split('/')[2] || 'general';
+  const track = location.pathname.split('/')[2] === 'creative' ? 'creative' : 'deployment';
   const { language } = useLanguage();
   const es = language === 'es';
   const displayedSignals = es ? signalsEs : signals;
   const displayedExperience = es ? experienceEs : experience;
   const displayedSkills = es ? skillsEs : skills;
-  const focus = track === 'creative' ? [3,1,4] : track === 'product' ? [2,0,3] : track === 'deployment' ? [0,1,2,4] : [0,3,2];
+  const focus = track === 'creative' ? [3,1,4] : [0,1,2,4];
   const primaryWork = focus.map(i => displayedSignals[i]);
   const titles: Record<string, [string,string]> = {
-    general: ['Applied AI & Product Specialist','Especialista en IA aplicada y producto'],
-    creative: ['Creative Technology & Applied AI','Tecnología creativa e IA aplicada'],
-    deployment: ['Applied AI & Deployment Strategy','IA aplicada y estrategia de implementación'],
-    product: ['AI Product & Strategy','Producto y estrategia de IA'],
+    creative: ['AI Creative Technologist','Especialista en tecnología creativa e IA'],
+    deployment: ['AI Deployment & Solutions','Implementación y soluciones de IA'],
   };
-  const title = (titles[track] || titles.general)[es ? 1 : 0];
+  const title = titles[track][es ? 1 : 0];
   const summaries: Record<string, [string,string]> = {
   "creative": [
-    "EVO Studios co-founder. My client-facing commercial and creative career began in 2015 across Mexico and the US. I later introduced AI-enabled production workflows, reducing selected commercial timelines from about one month to one day, and have coordinated multidisciplinary teams.",
-    "Cofundador de EVO Studios. Mi trayectoria comercial y creativa con clientes comenzó en 2015 en México y EE. UU. Posteriormente incorporé flujos con IA que redujeron determinados plazos de producción de un mes a un día, y he coordinado equipos multidisciplinarios."
+    "AI creative technologist and EVO Studios co-founder. My creative and client-facing career began in 2015. I combine cinematic production, AI-assisted prototyping, product demonstrations and practical AI education. Introduced AI workflows that reduced selected production timelines from about one month to one day.",
+    "Especialista en tecnología creativa e IA y cofundador de EVO Studios. Mi trayectoria creativa y con clientes comenzó en 2015. Combino producción cinematográfica, prototipado asistido por IA, demos de producto y capacitación práctica. Incorporé flujos de IA que redujeron determinados plazos de producción de un mes a un día."
   ],
   "deployment": [
     "Applied AI and deployment strategist. My background in entrepreneurship, business strategy and client delivery dates back to 2015. Currently focused on enterprise AI implementation, API-first solution architecture and agent integration. Lead customer discovery, paid solution design, negotiation and implementation from business problem to pilot.",
     "Estratega de IA aplicada e implementación. Mi trayectoria en emprendimiento, estrategia empresarial y entrega a clientes comenzó en 2015. Actualmente me enfoco en implementación empresarial de IA, arquitectura de soluciones basada en APIs e integración de agentes. Lidero el diagnóstico, diseño remunerado de soluciones, negociación e implementación desde el problema hasta el piloto."
   ],
-  "product": [
-    "Founder and AI product builder combining customer discovery, commercial strategy and AI-assisted technical execution. Raised approximately USD 20,000 for an early-stage venture and now develop conversational AI products informed by market research, early demand signals and adoption friction.",
-    "Fundador y desarrollador de productos de IA que combina diagnóstico con clientes, estrategia comercial y ejecución técnica asistida por IA. Levanté aproximadamente $20,000 USD para un emprendimiento temprano y desarrollo productos conversacionales a partir de investigación, señales iniciales de demanda y barreras de adopción."
-  ],
-  "general": [
-    "EVO Studios co-founder with a business and client delivery background dating back to 2015. My current focus is applied AI and product development, combining consultative sales, enterprise solution design, AI-assisted engineering and multidisciplinary leadership across Mexico and the US.",
-    "Cofundador de EVO Studios. Mi trayectoria empresarial y de trabajo con clientes comenzó en 2015. Actualmente me enfoco en IA aplicada y desarrollo de producto, combinando venta consultiva, diseño de soluciones empresariales, ingeniería asistida por IA y liderazgo multidisciplinario en México y EE. UU."
-  ]
+
 };
-  const summary = (summaries[track] || summaries.general)[es ? 1 : 0];
-  const order = track === 'creative' ? [0,2,3,1] : track === 'product' ? [0,1,3,2] : [0,1,2,3];
+  const summary = summaries[track][es ? 1 : 0];
+  const order = track === 'creative' ? [0,2,3,1] : [0,1,2,3];
   const orderedExperience = order.map(i => displayedExperience[i]);
   const downloadATS = () => {
     const sections = ['Ulises Frías', title, profile.email, profile.portfolio, profile.linkedin, profile.github, summary,
@@ -404,10 +395,8 @@ function Resume() {
   };
 
   const tracks = [
-    ['general', es?'General':'General'],
-    ['deployment', es?'Estrategia de implementación':'Deployment Strategy'],
-    ['product', es?'Producto y estrategia':'Product & Strategy'],
-    ['creative', es?'Tecnología creativa':'Creative Technology'],
+    ['deployment', es?'Implementación y soluciones de IA':'AI Deployment & Solutions'],
+    ['creative', es?'Tecnología creativa e IA':'AI Creative Technologist'],
   ];
   return <article className="ed-resume" aria-labelledby="resume-title">
     <header className="ed-resume-hero">
@@ -554,11 +543,11 @@ function Resume() {
     </header>
     <div className="ed-resume-toolbar">
       <div className="ed-resume-tracks" aria-label={es?'Enfoque del CV':'Résumé focus'}>
-        {tracks.map(([id,label])=><Link key={id} to={id==='general'?'/resume':'/resume/'+id} aria-current={track===id?'page':undefined}>{label}</Link>)}
+        {tracks.map(([id,label])=><Link key={id} to={'/resume/'+id} aria-current={track===id?'page':undefined}>{label}</Link>)}
       </div>
       <div className="ed-resume-downloads">
         <button className="ed-secondary" type="button" onClick={downloadATS}>{es?'Texto ATS':'ATS text'} <Download size={15}/></button>
-        <a className="ed-primary" href={`/cv/ulises-frias-${Object.prototype.hasOwnProperty.call(titles, track) ? track : 'general'}-${language}.pdf`} download={`ulises-frias-${Object.prototype.hasOwnProperty.call(titles, track) ? track : 'general'}-${language}.pdf`}>{es?'Descargar PDF':'Download PDF'} <Download size={15}/></a>
+        <a className="ed-primary" href={`/cv/ulises-frias-${track}-${language}.pdf`} download={`ulises-frias-${track}-${language}.pdf`}>{es?'Descargar PDF':'Download PDF'} <Download size={15}/></a>
       </div>
     </div>
     <div className="ed-resume-content">

@@ -60,10 +60,10 @@ async function generate(app,profile,photo) {
   let end=Math.max(header(null)+pad,y+sz+2*pad);rect(pg,M,y,C,end-y,16,warm);header(pg);photoCircle(pg,M+C-pad-sz,y+pad,sz);y=end+8*scale;
   const z=8*scale;let x=M+3;const country=es?"México · Inglés / Español":"Mexico · English / Spanish";text(pg,x,y,country,z,false,muted);x+=bw(country,z)+11;
   x=link(pg,x,y,pro.email,"mailto:"+pro.email,z);x=link(pg,x,y,"ulisesfrias.com",pro.portfolio,z);x=link(pg,x,y,"LinkedIn",pro.linkedin,z);link(pg,x,y,"GitHub",pro.github,z);
-  y+=18*scale;y=section(pg,y,es?"Experiencia.":"Experience.",scale);const order=track==="creative"?[0,2,3,1]:track==="product"?[0,1,3,2]:[0,1,2,3];const ex=es?d.experienceEs:d.experience;
+  y+=18*scale;y=section(pg,y,es?"Experiencia.":"Experience.",scale);const order=track==="creative"?[0,2,3,1]:[0,1,2,3];const ex=es?d.experienceEs:d.experience;
   for(const i of order){const v=ex[i];y=card(pg,M,y,C,{label:v.year,name:v.company,sub:v.role,body:v.description,bullets:v.bullets},scale)+6*scale}
   }else{const z=10*scale;text(pg,M,y,"Ulises Frías.",13*scale,400,dark);text(pg,M+C-bw(title,z),y+2*scale,title,z,false,muted);y+=23*scale;
-  y=section(pg,y,es?"Proyectos seleccionados.":"Selected work.",scale);const fo=track==="creative"?[3,1,4]:track==="product"?[2,0,3]:track==="deployment"?[0,1,2,4]:[0,3,2];const sig=es?d.signalsEs:d.signals;const gap=7*scale,cw=(C-gap)/2;for(let n=0;n<fo.length;n+=2){const v=sig[fo[n]],e={label:v.label,name:v.name,sub:v.title,body:v.body,bullets:v.proof};let a=card(pg,M,y,n+1<fo.length?cw:C,e,scale,true),b=a;if(n+1<fo.length){const v=sig[fo[n+1]];b=card(pg,M+cw+gap,y,cw,{label:v.label,name:v.name,sub:v.title,body:v.body,bullets:v.proof},scale,true)}y=Math.max(a,b)+gap}
+  y=section(pg,y,es?"Proyectos seleccionados.":"Selected work.",scale);const fo=track==="creative"?[3,1,4]:[0,1,2,4];const sig=es?d.signalsEs:d.signals;const gap=7*scale,cw=(C-gap)/2;for(let n=0;n<fo.length;n+=2){const v=sig[fo[n]],e={label:v.label,name:v.name,sub:v.title,body:v.body,bullets:v.proof};let a=card(pg,M,y,n+1<fo.length?cw:C,e,scale,true),b=a;if(n+1<fo.length){const v=sig[fo[n+1]];b=card(pg,M+cw+gap,y,cw,{label:v.label,name:v.name,sub:v.title,body:v.body,bullets:v.proof},scale,true)}y=Math.max(a,b)+gap}
   const caseTitle=es?"Proyectos de IA e ingeniería":"Selected AI & engineering projects";const caseBody=es?"Software empresarial, agentes con gobernanza, infraestructura distribuida e integraciones de IA. Explora el problema, mi contribución, arquitectura, despliegue y evidencia de cada caso.":"Enterprise workflow software, governed AI agents, distributed infrastructure and applied AI integrations. Explore the challenge, my contribution, architecture, deployment and evidence for each project.";let end=block(null,M+10*scale,y+8*scale,caseTitle,C-20*scale,9.5*scale,true,green)+3*scale;end=block(null,M+10*scale,end,caseBody,C-20*scale,8.5*scale,false,muted)+14*scale;rect(pg,M,y,C,end-y+5*scale,9,"#e9eee5","#e9eee5");let q=block(pg,M+10*scale,y+8*scale,caseTitle,C-20*scale,9.5*scale,true,green)+3*scale;q=block(pg,M+10*scale,q,caseBody,C-20*scale,8.5*scale,false,muted);link(pg,M+10*scale,q,"ulisesfrias.com/#case-studies","https://ulisesfrias.com/#case-studies",8*scale);y=end+12*scale;
   y=section(pg,y,es?"Capacidades.":"Capabilities.",scale);const entries=Object.entries(es?d.skillsEs:d.skills);for(let n=0;n<entries.length;n+=2){let a=skill(pg,M,y,cw,...entries[n],scale),b=a;if(entries[n+1])b=skill(pg,M+cw+gap,y,cw,...entries[n+1],scale);y=Math.max(a,b)+gap}}
   pg.bottom=Math.max(y,pg.max);return pg;
@@ -94,7 +94,7 @@ async function generate(app,profile,photo) {
   console.log('CV PDF:',track,lang,pages.map(p=>+p.scale.toFixed(3)),pages.map(p=>+p.bottom.toFixed(1)));
  }
  mkdirSync('public/cv',{recursive:true});
- for(const track of ["general","deployment","product","creative"])for(const lang of ["en","es"])await output(track,lang);
+ for(const track of ["deployment","creative"])for(const lang of ["en","es"])await output(track,lang);
  measurement.end();
 }
 const app=readFileSync('src/App.tsx','utf8');
