@@ -410,7 +410,31 @@ function Resume() {
     ['creative', es?'Tecnología creativa':'Creative Technology'],
   ];
   return <article className="ed-resume" aria-labelledby="resume-title">
+    <style>{`
+      .ed-resume-header-copy { display:contents; }
+      .ed-resume-print-portrait { display:none; }
+      @media print {
+        .editorial-site .ed-resume-hero {
+          display:grid !important;
+          grid-template-columns:minmax(0,1fr) 80pt;
+          gap:12pt;
+          align-items:start;
+          break-inside:avoid;
+        }
+        .ed-resume-header-copy { display:block; min-width:0; }
+        .ed-resume-print-portrait {
+          display:block !important;
+          width:80pt;
+          height:auto;
+          aspect-ratio:3 / 4;
+          object-fit:cover;
+          object-position:center;
+          border-radius:0;
+        }
+      }
+    `}</style>
     <header className="ed-resume-hero">
+      <div className="ed-resume-header-copy">
       <span className="ed-kicker">{es?'EXPERIENCIA PROFESIONAL':'PROFESSIONAL EXPERIENCE'}</span>
       <h1 id="resume-title">Ulises Frías<span>.</span></h1>
       <p className="ed-resume-title">{title}</p>
@@ -422,6 +446,8 @@ function Resume() {
         <a href={profile.linkedin}>LinkedIn <ArrowUpRight size={13}/></a>
         <a href={profile.github}>GitHub <ArrowUpRight size={13}/></a>
       </div>
+      </div>
+      <img className="ed-resume-print-portrait" src="/ulises-portrait-ivory.webp" alt="Ulises Frías" width={1055} height={1411} loading="eager" />
     </header>
     <div className="ed-resume-toolbar">
       <div className="ed-resume-tracks" aria-label={es?'Enfoque del CV':'Résumé focus'}>
