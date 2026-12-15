@@ -53,7 +53,7 @@ export const signals = [
     name: 'Evo Studios',
     label: 'CUSTOMER OWNERSHIP',
     title: 'Owning the customer from discovery through delivery.',
-    body: 'Started in client acquisition and sales at EVO Studios in 2015; co-founded the business in 2017. Expanded audiovisual production into applied AI and enterprise software while retaining creative services.',
+    body: 'Started in client acquisition and sales at EVO Studios in 2015; co-founded the business in 2017. Later expanded audiovisual production into applied AI and enterprise software while retaining creative services.',
     proof: [
       '200+ commercial productions delivered by the studio since 2015',
       'Selected AI-enabled commercial workflows reduced from approximately one month to one day; formerly required 5–10 people',
@@ -118,7 +118,7 @@ export const signalsEs = [
     name: 'Evo Studios',
     label: 'RESPONSABILIDAD CON EL CLIENTE',
     title: 'Responsabilidad sobre el cliente desde discovery hasta entrega.',
-    body: 'Comencé en ventas y adquisición de clientes de EVO Studios en 2015; cofundé la empresa en 2017. Amplié la producción audiovisual hacia IA aplicada y software empresarial, conservando los servicios creativos.',
+    body: 'Comencé en ventas y adquisición de clientes de EVO Studios en 2015; cofundé la empresa en 2017. Posteriormente amplié la producción audiovisual hacia IA aplicada y software empresarial, conservando los servicios creativos.',
     proof: [
       '200+ producciones comerciales realizadas por el estudio desde 2015',
       'Determinados flujos comerciales con IA reducidos de aproximadamente un mes a un día; antes requerían 5–10 personas',
@@ -142,9 +142,9 @@ export const signalsEs = [
 export const experience = [
   {
     "year": "2015 — Present",
-    "role": "Co-Founder (since 2017) · Applied AI, Business Strategy & Client Delivery",
+    "role": "Co-Founder (since 2017) · Business Strategy & Client Delivery",
     "company": "EVO Studios",
-    "description": "Started in sales and client acquisition in 2015; co-founded the studio in 2017. Own commercial discovery, solution design and AI-assisted delivery across Mexico and the United States.",
+    "description": "Started in sales and client acquisition in 2015 and co-founded the studio in 2017. Later expanded into applied AI and enterprise solutions. Currently lead commercial discovery, solution design and AI-assisted delivery across Mexico and the United States.",
     "bullets": [
       "Contributed to a studio portfolio of 200+ commercial productions; coordinated multidisciplinary production teams of up to 40 people.",
       "Originated and closed the BOSUR enterprise engagement (approximately MXN 450,000); led paid discovery, operational assessment, solution design and ongoing implementation.",
@@ -191,9 +191,9 @@ export const experience = [
 export const experienceEs = [
   {
     "year": "2015 — Presente",
-    "role": "Cofundador (desde 2017) · IA aplicada, estrategia de negocio y entrega",
+    "role": "Cofundador (desde 2017) · Estrategia de negocio y entrega a clientes",
     "company": "EVO Studios",
-    "description": "Comencé en ventas y adquisición de clientes en 2015; cofundé el estudio en 2017. Lidero diagnóstico comercial, diseño de soluciones y entrega asistida por IA en México y EE. UU.",
+    "description": "Comencé en ventas y adquisición de clientes en 2015 y cofundé el estudio en 2017. Posteriormente amplié los servicios hacia IA aplicada y soluciones empresariales. Actualmente lidero diagnóstico comercial, diseño de soluciones y entrega asistida por IA en México y EE. UU.",
     "bullets": [
       "Contribuí a un portafolio de más de 200 producciones comerciales del estudio; coordiné equipos multidisciplinarios de hasta 40 personas.",
       "Conseguí y cerré el contrato empresarial de BOSUR (aprox. $450,000 MXN); lideré el diagnóstico remunerado, evaluación operativa, diseño de solución e implementación en curso.",

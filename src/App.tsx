@@ -370,20 +370,20 @@ function Resume() {
   const title = (titles[track] || titles.general)[es ? 1 : 0];
   const summaries: Record<string, [string,string]> = {
   "creative": [
-    "EVO Studios co-founder with client-facing experience since 2015 across Mexico and the US. Led commercial and creative delivery, coordinated multidisciplinary teams, and introduced AI-enabled production workflows that reduced selected commercial timelines from about one month to one day.",
-    "Cofundador de EVO Studios con experiencia directa con clientes desde 2015 en México y EE. UU. Lideré entrega comercial y creativa, coordiné equipos multidisciplinarios e incorporé flujos con IA que redujeron determinados plazos de producción de un mes a un día."
+    "EVO Studios co-founder. My client-facing commercial and creative career began in 2015 across Mexico and the US. I later introduced AI-enabled production workflows, reducing selected commercial timelines from about one month to one day, and have coordinated multidisciplinary teams.",
+    "Cofundador de EVO Studios. Mi trayectoria comercial y creativa con clientes comenzó en 2015 en México y EE. UU. Posteriormente incorporé flujos con IA que redujeron determinados plazos de producción de un mes a un día, y he coordinado equipos multidisciplinarios."
   ],
   "deployment": [
-    "Applied AI and deployment strategist with commercial and client delivery experience since 2015. Lead enterprise discovery, paid solution design, negotiation and AI-assisted implementation from business problem to pilot. Combine executive communication, modular API-first architecture and agent integration to translate business needs into practical systems.",
-    "Estratega de IA aplicada e implementación con experiencia comercial y de entrega desde 2015. Lidero diagnóstico empresarial, diseño remunerado de soluciones, negociación e implementación asistida por IA desde el problema hasta el piloto. Combino comunicación ejecutiva, arquitectura modular basada en APIs e integración de agentes para traducir necesidades en sistemas prácticos."
+    "Applied AI and deployment strategist. My background in entrepreneurship, business strategy and client delivery dates back to 2015. Currently focused on enterprise AI implementation, API-first solution architecture and agent integration. Lead customer discovery, paid solution design, negotiation and implementation from business problem to pilot.",
+    "Estratega de IA aplicada e implementación. Mi trayectoria en emprendimiento, estrategia empresarial y entrega a clientes comenzó en 2015. Actualmente me enfoco en implementación empresarial de IA, arquitectura de soluciones basada en APIs e integración de agentes. Lidero el diagnóstico, diseño remunerado de soluciones, negociación e implementación desde el problema hasta el piloto."
   ],
   "product": [
     "Founder and AI product builder combining customer discovery, commercial strategy and AI-assisted technical execution. Raised approximately USD 20,000 for an early-stage venture and now develop conversational AI products informed by market research, early demand signals and adoption friction.",
     "Fundador y desarrollador de productos de IA que combina diagnóstico con clientes, estrategia comercial y ejecución técnica asistida por IA. Levanté aproximadamente $20,000 USD para un emprendimiento temprano y desarrollo productos conversacionales a partir de investigación, señales iniciales de demanda y barreras de adopción."
   ],
   "general": [
-    "Customer-facing applied AI and product professional with business experience since 2015. EVO Studios co-founder, combining consultative sales, enterprise solution design, AI-assisted engineering and multidisciplinary leadership. Work across Mexico and the US, from commercial discovery through implementation and adoption.",
-    "Profesional de IA aplicada y producto con experiencia empresarial desde 2015. Cofundador de EVO Studios, combino venta consultiva, diseño de soluciones empresariales, ingeniería asistida por IA y liderazgo multidisciplinario. Trabajo en México y EE. UU. desde el diagnóstico comercial hasta la implementación y adopción."
+    "EVO Studios co-founder with a business and client delivery background dating back to 2015. My current focus is applied AI and product development, combining consultative sales, enterprise solution design, AI-assisted engineering and multidisciplinary leadership across Mexico and the US.",
+    "Cofundador de EVO Studios. Mi trayectoria empresarial y de trabajo con clientes comenzó en 2015. Actualmente me enfoco en IA aplicada y desarrollo de producto, combinando venta consultiva, diseño de soluciones empresariales, ingeniería asistida por IA y liderazgo multidisciplinario en México y EE. UU."
   ]
 };
   const summary = (summaries[track] || summaries.general)[es ? 1 : 0];
