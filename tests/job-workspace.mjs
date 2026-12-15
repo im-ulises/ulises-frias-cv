@@ -28,7 +28,8 @@ try{
  await page.getByRole('button',{name:'CV Builder',exact:true}).click();
  await page.getByLabel('Headline').fill('Synthetic Creative Technologist');
  await page.getByRole('button',{name:'Preview CV',exact:true}).click();
- await page.locator('.jw-preview .ed-resume-title').getByText('Synthetic Creative Technologist',{exact:true}).waitFor();
+ await page.locator('.jw-preview .ed-resume-title').waitFor();
+ assert.equal(await page.locator('.jw-preview .ed-resume-title').textContent(),'Synthetic Creative Technologist');
  await page.pdf({path:'workspace-artifacts/custom-cv.pdf',format:'A4',printBackground:true});
  assert.ok((await readFile('workspace-artifacts/custom-cv.pdf')).length>10000);
  await page.screenshot({path:'workspace-artifacts/desktop.png',fullPage:true});
@@ -59,4 +60,4 @@ try{
  await mobile.screenshot({path:'workspace-artifacts/mobile.png',fullPage:true});
  await other.close();
  console.log('Workspace smoke test passed.');
-}finally{await browser.close()}
+}catch(e){await page.screenshot({path:'workspace-artifacts/failure.png',fullPage:true}).catch(()=>{});throw e}finally{await browser.close()}
