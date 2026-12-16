@@ -62,7 +62,7 @@ Never commit keys. `.env` is ignored.
 ## Notes
 
 - The site describes experience and projects as they are, including what is private, in progress or unproven. It does not publish client material without authorization.
-- Most of the code was written with AI assistance and reviewed by the author.
+- Most of the code was written with AI assistance.
 
 ## Licence
 
