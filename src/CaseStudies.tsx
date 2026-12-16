@@ -3,7 +3,7 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 type Copy = [string,string];
-type CaseStudy = {id:string;name:string;category:Copy;status:Copy;challenge:Copy;role:Copy;solution:Copy;stack:string[];flow:Copy[];evidence:Copy;lesson:Copy;related:string};
+type CaseStudy = {id:string;name:string;category:Copy;status:Copy;challenge:Copy;role:Copy;solution:Copy;stack:string[];flow:Copy[];evidence:Copy;lesson:Copy;related:string;repo?:string};
 export const caseStudies: CaseStudy[] = [
   {
     "id": "bosur",
@@ -372,8 +372,8 @@ export const caseStudies: CaseStudy[] = [
       "Infraestructura de IA"
     ],
     "status": [
-      "Private infrastructure · autonomy roadmap open",
-      "Infraestructura privada · autonomía en desarrollo"
+      "Open source (sanitized public edition) · autonomy roadmap open",
+      "Código abierto (edición pública saneada) · autonomía en desarrollo"
     ],
     "challenge": [
       "Coordinate software engineering tasks and heterogeneous compute without exposing local machines directly to inbound internet connections.",
@@ -413,14 +413,15 @@ export const caseStudies: CaseStudy[] = [
       ]
     ],
     "evidence": [
-      "Worker and job coordination are documented; the autonomous mission roadmap remains open. Full unattended delivery is not presented as completed.",
-      "Coordinación de workers y trabajos documentada; el roadmap de misiones autónomas permanece abierto. No se presenta como terminada la entrega desatendida."
+      "A sanitized public edition, forge-agents, is published on GitHub under the MIT licence: about 980 automated tests, continuous integration on Python 3.11 and 3.12, and written security limits. Most of the implementation was AI-assisted; the repository documents the process. Client material was removed and the original private repository remains the source of truth. The autonomous mission roadmap remains open, and full unattended delivery is not presented as completed.",
+      "Edición pública saneada, forge-agents, publicada en GitHub con licencia MIT: unas 980 pruebas automatizadas, integración continua en Python 3.11 y 3.12 y límites de seguridad documentados. Gran parte de la implementación fue asistida por IA; el repositorio documenta el proceso. Se retiró todo material de clientes y el repositorio privado original sigue siendo la fuente de verdad. El roadmap de misiones autónomas permanece abierto y no se presenta como terminada la entrega desatendida."
     ],
     "lesson": [
       "Separate compute placement from workload requirements and preserve independent review for agent-driven changes.",
       "Separar ubicación del cómputo de requisitos del trabajo y preservar revisión independiente de cambios agénticos."
     ],
-    "related": "/work/project/forge"
+    "related": "/work/project/forge",
+    "repo": "https://github.com/im-ulises/forge-agents"
   },
   {
     "id": "autonomous-os",
@@ -497,7 +498,7 @@ export function CaseStudies({es,pathname}:{es:boolean;pathname:string}) {
         <section><h2>{item.id==='bosur'?(es?'Siguiente fase: integración de IA':'Next phase: AI integration'):(es?'Decisión de ingeniería':'Engineering decision')}</h2><p>{t(item.lesson)}</p></section>
       </div>
       <section className="sun-evidence-note"><h2>{es?'Evidencia y validación':'Evidence & validation'}</h2><p>{es?'La evidencia corresponde al alcance documentado, no a una auditoría independiente ni a resultados de negocio medidos. No se publican repositorios privados ni materiales de clientes sin autorización.':'Evidence reflects documented scope, not an independent audit or measured business outcomes. Private repositories and customer materials are not published without authorization.'}</p></section>
-      <nav className="case-detail-links" aria-label={es?'Más casos':'More case studies'}><Link className="ed-primary" to="/#case-studies">{es?'Todos los casos':'All case studies'} <ArrowUpRight size={15}/></Link><Link className="ed-secondary" to="/resume/deployment">{es?'Ver CV':'View résumé'} <ArrowUpRight size={15}/></Link></nav>
+      <nav className="case-detail-links" aria-label={es?'Más casos':'More case studies'}><Link className="ed-primary" to="/#case-studies">{es?'Todos los casos':'All case studies'} <ArrowUpRight size={15}/></Link><Link className="ed-secondary" to="/resume/deployment">{es?'Ver CV':'View résumé'} <ArrowUpRight size={15}/></Link>{item.repo&&<a className="ed-secondary" href={item.repo} target="_blank" rel="noopener noreferrer">{es?'Ver código en GitHub':'View code on GitHub'} <ArrowUpRight size={15}/></a>}</nav>
       <p className="case-disclaimer">{es?'Resumen público; no incluye datos privados de clientes, credenciales ni código propietario.':'Public summary; excludes private customer data, credentials and proprietary code.'}</p>
     </> : <><h1 id="case-title">{es?'Caso no encontrado':'Case study not found'}</h1><Link className="ed-secondary" to="/#case-studies">{es?'Todos los casos':'All case studies'}</Link></>}
   </section>;

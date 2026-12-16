@@ -161,7 +161,8 @@ export const experience = [
     "bullets": [
       "Translated early customer interest and market research into Crobi Marketing's private pilot; exploring agent-as-a-service distribution and familiar conversational interfaces.",
       "Coordinated specialized agents for implementation, review, research and security testing; preserved project context through GitHub roadmaps, issues, PRs and documentation.",
-      "Rebuilt an agent engine after identifying technical debt; resolved a difficult MCP integration through direct protocol diagnostics using MCP Inspector."
+      "Rebuilt an agent engine after identifying technical debt; resolved a difficult MCP integration through direct protocol diagnostics using MCP Inspector.",
+      "Published forge-agents, an open-source job controller and multi-agent coordination layer (Python, MIT licence, about 980 tests, CI), with a documented security model; AI-assisted implementation."
     ]
   },
   {
@@ -210,7 +211,8 @@ export const experienceEs = [
     "bullets": [
       "Convertí el interés inicial de clientes y la investigación de mercado en el piloto privado de Crobi Marketing; exploro agentes como servicio e interfaces conversacionales familiares.",
       "Coordiné agentes especializados en implementación, revisión, investigación y pruebas de seguridad; conservé el contexto mediante roadmaps, issues, PR y documentación en GitHub.",
-      "Reconstruí un motor agéntico al identificar deuda técnica; resolví una integración MCP compleja mediante diagnóstico directo del protocolo con MCP Inspector."
+      "Reconstruí un motor agéntico al identificar deuda técnica; resolví una integración MCP compleja mediante diagnóstico directo del protocolo con MCP Inspector.",
+      "Publiqué forge-agents, un controlador de trabajos y capa de coordinación multiagente de código abierto (Python, licencia MIT, unas 980 pruebas, CI) con modelo de seguridad documentado; implementación asistida por IA."
     ]
   },
   {

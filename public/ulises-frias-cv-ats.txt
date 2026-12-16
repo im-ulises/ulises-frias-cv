@@ -24,6 +24,7 @@ Developing a conversational AI marketing product and model-agnostic engineering 
 - Translated early customer interest and market research into Crobi Marketing's private pilot; exploring agent-as-a-service distribution and familiar conversational interfaces.
 - Coordinated specialized agents for implementation, review, research and security testing; preserved project context through GitHub roadmaps, issues, PRs and documentation.
 - Rebuilt an agent engine after identifying technical debt; resolved a difficult MCP integration through direct protocol diagnostics using MCP Inspector.
+- Published forge-agents (https://github.com/im-ulises/forge-agents), an open-source job controller and multi-agent coordination layer (Python, MIT licence, about 980 tests, CI) with a documented security model; AI-assisted implementation.
 
 Eco Innovación · Ciudad Juárez | Marketing Director | 2021 — 2022
 Led brand and marketing work for a local company, including rebranding.
